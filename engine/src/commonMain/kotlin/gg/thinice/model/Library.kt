@@ -26,8 +26,8 @@ class Library(private val base: Archive, private val record: SeasonRecord, priva
     }
 
     private fun priorsOf(packer: Packer, rosters: Map<Int, List<Int>>): List<PriorGames> {
-        val roles = rosters.values.flatMap { five -> five.withIndex().map { it.value to it.index } }.toMap()
-        val champions = base.catalog.champions.withIndex().associate { it.value to it.index }
+        val roles = rosters.values.flatMap { five -> five.withIndex().map { [role, player] -> player to role } }.toMap()
+        val champions = base.catalog.champions.withIndex().associate { [index, champion] -> champion to index }
         return secondDivision.lineSequence().filter(String::isNotBlank).flatMap { line ->
             val [name, record] = line.split('|')
             val player = packer.playerOf(name)

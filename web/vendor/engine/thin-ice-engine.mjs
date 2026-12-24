@@ -1192,11 +1192,13 @@ class NameIndex {
     var _iterator__ex2g4s = tmp0.p3();
     while (_iterator__ex2g4s.q3()) {
       var element = _iterator__ex2g4s.r3();
+      var index = element.ui();
+      var name = element.vi();
       // Inline function 'kotlin.text.lowercase' call
       // Inline function 'kotlin.js.asDynamic' call
-      var tmp$ret$3 = element.ti_1.toLowerCase();
+      var tmp$ret$3 = name.toLowerCase();
       // Inline function 'kotlin.collections.plusAssign' call
-      var pair = to(tmp$ret$3, element.si_1);
+      var pair = to(tmp$ret$3, index);
       destination.e6(pair.dj_1, pair.ej_1);
     }
     this.p1x_1 = destination;
@@ -8083,7 +8085,9 @@ function Library$priorsOf($this, packer, rosters) {
     var _iterator__ex2g4s_0 = this_0.p3();
     while (_iterator__ex2g4s_0.q3()) {
       var item = _iterator__ex2g4s_0.r3();
-      var tmp$ret$5 = to(item.ti_1, item.si_1);
+      var role = item.ui();
+      var player = item.vi();
+      var tmp$ret$5 = to(player, role);
       destination_0.f4(tmp$ret$5);
     }
     var list = destination_0;
@@ -8098,8 +8102,10 @@ function Library$priorsOf($this, packer, rosters) {
   var _iterator__ex2g4s_1 = this_1.p3();
   while (_iterator__ex2g4s_1.q3()) {
     var element_0 = _iterator__ex2g4s_1.r3();
+    var index = element_0.ui();
+    var champion = element_0.vi();
     // Inline function 'kotlin.collections.plusAssign' call
-    var pair = to(element_0.ti_1, element_0.si_1);
+    var pair = to(champion, index);
     destination_1.e6(pair.dj_1, pair.ej_1);
   }
   var champions = destination_1;

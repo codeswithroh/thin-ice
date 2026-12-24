@@ -74,7 +74,8 @@ class Briefing(private val archive: Archive, private val season: Season? = null)
         }.orEmpty()
         return ForecastView(
             expected = outlooks.chunked(ROLES) { side -> Array(request.bestOf) { game -> side.sumOf { it.thin[game] } } }.toTypedArray(),
-            checked = checks.groupBy { it.game }.map { [game, picks] -> GameCheck(game, picks.size, picks.count { it.thin }, picks.sumOf { it.forecast }) }.toTypedArray(),
+            checked = checks.groupBy { it.game }.map { [game, picks] -> GameCheck(game, picks.size, picks.count { it.thin }, picks.sumOf { it.forecast }) }
+                .toTypedArray(),
             error = checks.sumOf { it.error },
         )
     }

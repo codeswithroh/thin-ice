@@ -62,6 +62,8 @@ The "worst bans against you" list on the Live screen was the first feature built
 
 One thing we did not automate: IntelliJ asks a person before a connected agent may run anything. The agent does not get to press Allow on its own request, and we left that check on. The agent's request was denied, and runs were started from the Run menu instead.
 
+The Season screen and the challenge came later. IntelliJ's inspections went over that new Kotlin too and found a value `Study.kt` no longer used, three places to destructure, a test parameter that never changed and one file with untidy formatting. All are fixed, and the study's numbers did not move.
+
 **Lesson:** give the agent the IDE's knowledge, and keep the IDE's brakes.
 
 ## 4. One model, two machines
@@ -70,7 +72,13 @@ The study that proves the idea and the planner a coach uses are the same Kotlin 
 
 Without Kotlin Multiplatform we would have had to write the model twice, or run a server and ask teams to send it their plans.
 
-## 5. Rules we gave the agent
+## 5. A bug that only showed up in new data
+
+Loading the 2027 lineups showed that Leaguepedia writes some names with different capitals. Eleven players had been counted as two people each, so their experience was split. We merged them, re-ran the whole study and updated every published number. The main result kept its size: 3.4 points, now over 633 games instead of 632.
+
+**Lesson:** keep the study one command away, so fixing a fact is cheaper than defending it.
+
+## 6. Rules we gave the agent
 
 - State the sample size and the range, not just the headline.
 - Say "went with", never "caused".

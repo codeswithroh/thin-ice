@@ -37,7 +37,7 @@ private fun feedRow(number: Int, day: Int = 15) = """
 class LibraryTest {
     private val library = Library(archive(), readRecords<SeasonRecord>(NEW_SEASON), "rookie|Champion 9 12 26-09-07,Champion 8 2 26-08-01\nStranger|Champion 1 3 26-08-01")
 
-    private fun play(vararg numbers: Int) = library.update(readRecords<List<GameRecord>>(numbers.joinToString(",", "[", "]") { feedRow(it) }), emptyList())
+    private fun playSeries() = library.update(readRecords<List<GameRecord>>((1..3).joinToString(",", "[", "]") { feedRow(it) }), emptyList())
 
     @Test
     fun countsDaysLikeACalendar() {
@@ -60,7 +60,7 @@ class LibraryTest {
     @Test
     fun keepsKnownNamesWhenNewGamesArrive() {
         val rookie = library.season.rosters.getValue(1)[2]
-        play(1, 2, 3)
+        playSeries()
         val [north, south] = library.archive.series.last().games.first().lineups
         assertEquals(listOf(0, 1), listOf(north.team, south.team))
         assertEquals(rookie, south.players[2])
@@ -81,15 +81,15 @@ class LibraryTest {
 
     @Test
     fun readingTheFeedTwiceAddsNothing() {
-        play(1, 2, 3)
+        playSeries()
         val once = library.archive.series.size
-        play(1, 2, 3)
+        playSeries()
         assertEquals(once, library.archive.series.size)
     }
 
     @Test
     fun forecastsAreCheckedAgainstTheLateGames() {
-        play(1, 2, 3)
+        playSeries()
         val series = library.archive.series.last()
         val request = BriefRequest(
             teams = series.teams.toTypedArray(),

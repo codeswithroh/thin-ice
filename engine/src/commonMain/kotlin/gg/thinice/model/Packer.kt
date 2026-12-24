@@ -2,7 +2,7 @@ package gg.thinice.model
 
 private class NameIndex(known: List<String>, private val renames: Map<String, String> = emptyMap()) {
     val names = known.toMutableList()
-    private val ids = known.withIndex().associateTo(mutableMapOf()) { it.value.lowercase() to it.index }
+    private val ids = known.withIndex().associateTo(mutableMapOf()) { [index, name] -> name.lowercase() to index }
 
     fun idOf(name: String): Int {
         val original = renames[name] ?: name

@@ -187,7 +187,6 @@ private fun checkSeries(snapshot: SeriesSnapshot): List<SeatCheck> {
     val teamMeta = rosters.flatMap { roster -> popularThinPicks(roster, exposure, snapshot).take(TEAM_BLOCKS) }.toSet()
     val resumed = (LATE_FROM until snapshot.series.games.size).associateWith { exposureBefore(snapshot, it) }
     return (0 until SEATS).flatMap { index ->
-        val seat = exposure.seat(index)
         val outlook = exposure.outlook(index)
         val planned = planner.options.getValue(index).take(LIST_LENGTH).map { it.champion }
         val popular = popularThinPicks(index..index, exposure, snapshot).take(LIST_LENGTH).map { it.second }
