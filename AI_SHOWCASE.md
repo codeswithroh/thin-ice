@@ -21,7 +21,7 @@ The same data showed something narrower and stronger: barely played picks did no
 
 ## 2. IntelliJ reviewed the agent's code
 
-An agent marking its own work is a weak check, so IntelliJ IDEA ran its full inspection profile over the engine from the command line. [`scripts/inspect.sh`](scripts/inspect.sh) is the exact command and both reports are in [`docs/intellij`](docs/intellij).
+An agent marking its own work is a weak check, so IntelliJ IDEA ran its default inspection profile over the engine from the command line. [`scripts/inspect.sh`](scripts/inspect.sh) is the exact command and both reports are in [`docs/intellij`](docs/intellij).
 
 | Finding | Count | What we did |
 |---|---|---|
