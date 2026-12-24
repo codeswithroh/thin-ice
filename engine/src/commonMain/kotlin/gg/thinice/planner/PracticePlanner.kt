@@ -13,6 +13,8 @@ class PracticeChoice(
     val lateChance: Double,
     val before: Double,
     val after: Double,
+    val thinBefore: DoubleArray,
+    val thinAfter: DoubleArray,
 ) {
     val saved: Double get() = before - after
 }
@@ -41,8 +43,8 @@ class PracticePlanner(private val exposure: Exposure, private val seats: IntRang
             .sortedByDescending { exposure.lateChance(outlook, it) }
             .take(CANDIDATES)
             .map { champion ->
-                val after = exposure.lateSum(exposure.thinByGame(index, Route(seat.practise(champion, SCRIM_GAMES))))
-                PracticeChoice(index, champion, exposure.lateChance(outlook, champion), before, after)
+                val practised = exposure.thinByGame(index, Route(seat.practise(champion, SCRIM_GAMES)))
+                PracticeChoice(index, champion, exposure.lateChance(outlook, champion), before, exposure.lateSum(practised), outlook.thin, practised)
             }
             .sortedByDescending { it.saved }
             .toList()

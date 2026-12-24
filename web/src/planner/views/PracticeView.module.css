@@ -61,8 +61,18 @@
   box-shadow: inset 0 0 0 2px var(--signal);
 }
 
-.list li > div {
+.list .asked {
+  background: var(--blue);
+  color: var(--sand-light);
+}
+
+.asked .done {
+  box-shadow: inset 0 0 0 1.5px var(--sand);
+}
+
+.ask {
   display: grid;
+  text-align: left;
   line-height: 1.3;
   font-size: 15px;
 }
@@ -71,6 +81,18 @@
   font-size: 19px;
   font-weight: 540;
   letter-spacing: -0.025em;
+}
+
+.ask::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.list li > span:last-child {
+  position: relative;
+  z-index: 1;
 }
 
 .order {

@@ -11,6 +11,7 @@ import { Stepper } from '@/ui/Stepper'
 import { Tooltip } from '@/ui/Tooltip'
 import { ScrimBook } from '../parts/ScrimBook'
 import { ScrimSchedule } from '../parts/ScrimSchedule'
+import { WhyPick } from '../parts/WhyPick'
 import { usePlanner } from '../state/PlannerContext'
 import { MAX_BLOCKS, PLANNING_AHEAD } from '../state/usePlan'
 import type { ReadyViewProps } from './types'
@@ -23,6 +24,7 @@ const COPIED_MS = 1600
 export const PracticeView = ({ brief }: ReadyViewProps) => {
   const { names, plan, update, addScrims } = usePlanner()
   const [hovered, setHovered] = useState<number>()
+  const [asked, setAsked] = useState('')
   const [copied, setCopied] = useState(false)
   const start = sum(brief.sides[0].seats.map(({ lateThin }) => lateThin))
   const stairs = brief.plan.map((step) => ({
@@ -32,6 +34,8 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
     experience: step.experience,
     saved: step.before - step.after,
   }))
+  const explained = Math.max(0, stairs.findIndex(({ key }) => key === asked))
+  const step = brief.plan[explained]
   const removed = sum(stairs.map(({ saved }) => saved))
   const editable = plan.series === PLANNING_AHEAD
   const copyPlan = async () => {
@@ -70,7 +74,7 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
       <ol className={styles.list}>
         <AnimatePresence mode="popLayout" initial={false}>
           {stairs.map((stair, index) => {
-            const step = brief.plan[index]
+            const { role, experience, player, champion } = brief.plan[index]
             return (
               <motion.li
                 key={stair.key}
@@ -79,24 +83,24 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
                 initial={{ opacity: 0, scale: 0.94 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.9 }}
-                className={hovered === index ? styles.lit : ''}
+                className={`${hovered === index ? styles.lit : ''} ${explained === index ? styles.asked : ''}`}
                 onPointerEnter={() => setHovered(index)}
                 onPointerLeave={() => setHovered(undefined)}
               >
                 <b className={styles.order}>{index + 1}</b>
                 <ChampionTile name={stair.champion} size={62} />
-                <div>
+                <button className={styles.ask} aria-pressed={explained === index} aria-label={`Why ${stair.champion} for ${stair.player}`} onClick={() => setAsked(stair.key)}>
                   <strong>{stair.champion}</strong>
                   <span>
-                    {stair.player}, {ROLES[step.role].toLowerCase()}
+                    {stair.player}, {ROLES[role].toLowerCase()}
                   </span>
                   <span>
-                    {plural(step.experience, 'game')} so far
+                    {plural(experience, 'game')} so far
                   </span>
-                </div>
+                </button>
                 {editable && (
                   <Tooltip label={`Log ${BLOCK_GAMES} scrim games and update the plan`}>
-                    <button className={styles.done} aria-label={`Mark ${stair.champion} for ${stair.player} as scrimmed`} onClick={() => addScrims(step.player, step.champion)}>
+                    <button className={styles.done} aria-label={`Mark ${stair.champion} for ${stair.player} as scrimmed`} onClick={() => addScrims(player, champion)}>
                       <CheckIcon weight="bold" />
                     </button>
                   </Tooltip>
@@ -106,6 +110,7 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
           })}
         </AnimatePresence>
       </ol>
+      {step && <WhyPick step={step} seat={brief.sides[0].seats[step.role]} bestOf={brief.bestOf} />}
       <ScrimSchedule scrims={brief.scrims} players={brief.sides[0].seats.map(({ player }) => player)} editable={editable} />
       {editable && <ScrimBook seats={brief.sides[0].seats} />}
       <div className={styles.lower}>

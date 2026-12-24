@@ -41,9 +41,9 @@ class Briefing(private val archive: Archive) {
             bestOf = request.bestOf,
             reach = exposure.reach.toTypedArray(),
             sides = matchup.sides.mapIndexed { index, side -> sideView(side, index * ROLES, exposure, day, request.checkIns) }.toTypedArray(),
-            plan = plan.map { stepView(it, exposure) }.toTypedArray(),
+            plan = plan.map { stepView(it, exposure, day) }.toTypedArray(),
             scrims = ScrimScheduler(matchup.sides.first().seats, ledger.pairings).schedule(plan).map(::scrimView).toTypedArray(),
-            options = planner.options.values.flatten().map { stepView(it, exposure) }.toTypedArray(),
+            options = planner.options.values.flatten().map { stepView(it, exposure, day) }.toTypedArray(),
             skips = ROSTER_A.flatMap { planner.skips(it, recentPicks(exposure.seat(it), day)) }
                 .map { SkipView(exposure.seat(it.seat).player, it.seat, it.champion, it.reason == SkipReason.SETTLED, it.experience, it.lateChance) }
                 .toTypedArray(),
@@ -127,14 +127,16 @@ class Briefing(private val archive: Archive) {
                     scrims = checkIns.filter { it.player == seat.player && it.champion == champion }.sumOf { it.games },
                     lastPlayedDaysAgo = lastPlayed[champion]?.let { (day - it).toInt() } ?: NEVER,
                     byGame = Array(MAX_GAMES) { outlook.picks[it][champion] },
+                    open = Array(MAX_GAMES) { outlook.open[it][champion] },
                     lateChance = exposure.lateChance(outlook, champion),
                 )
             }.sortedByDescending { it.lateChance }.toTypedArray(),
         )
     }
 
-    private fun stepView(choice: PracticeChoice, exposure: Exposure): PracticeStep {
+    private fun stepView(choice: PracticeChoice, exposure: Exposure, day: Double): PracticeStep {
         val seat = exposure.seat(choice.seat)
+        val [worldwide, region, recent, habit] = ledger.affinityOf(seat.player, seat.role, day).sharesOf(choice.champion)
         return PracticeStep(
             seat.player,
             seat.role,
@@ -142,7 +144,10 @@ class Briefing(private val archive: Archive) {
             seat.experience[choice.champion],
             choice.lateChance,
             choice.before,
-            choice.after
+            choice.after,
+            choice.thinBefore.toTypedArray(),
+            choice.thinAfter.toTypedArray(),
+            SourcesView(worldwide, region, recent, habit),
         )
     }
 

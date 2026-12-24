@@ -108,7 +108,7 @@ private class Replay(archive: Archive) {
                     snapshots += SeriesSnapshot(
                         series = series,
                         matchup = Matchup.of(ledger, series.day, lineups.map { it.team }, lineups.map { it.players }),
-                        rolePopularity = List(ROLES) { ledger.affinityOf(NEWCOMER, it, series.day) },
+                        rolePopularity = List(ROLES) { ledger.affinityOf(NEWCOMER, it, series.day).total() },
                     )
                 }
             }

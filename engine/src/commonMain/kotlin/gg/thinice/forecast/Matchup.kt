@@ -76,7 +76,7 @@ class Matchup(val sides: List<Side>, val gameWinChance: Double, val score: Score
         fun of(ledger: Ledger, day: Double, teams: List<Int>, players: List<List<Int>>): Matchup {
             val sides = teams.zip(players) { team, five ->
                 val seats = five.mapIndexed { role, player ->
-                    Seat(player, role, ledger.affinityOf(player, role, day), ledger.experienceOf(player), ledger.appealOf(role))
+                    Seat(player, role, ledger.affinityOf(player, role, day).total(), ledger.experienceOf(player), ledger.appealOf(role))
                 }
                 Side(team, seats, ledger.bansOf(team))
             }

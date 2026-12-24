@@ -55,6 +55,24 @@ class BriefingTest {
     }
 
     @Test
+    fun everySuggestionShowsItsReasons() {
+        val plan = briefing.brief(request(before = 3)).plan
+        assertTrue(plan.isNotEmpty())
+        plan.forEach { step ->
+            val sources = with(step.sources) { listOf(worldwide, region, recent, habit) }
+            assertEquals(1.0, sources.sum(), 1e-9)
+            assertTrue(step.thinAfter[4] < step.thinBefore[4])
+        }
+    }
+
+    @Test
+    fun championsAreOpenAtLeastAsOftenAsTheyArePicked() {
+        briefing.brief(request()).sides.flatMap { it.seats.toList() }.flatMap { it.champions.toList() }.forEach { champion ->
+            champion.open.zip(champion.byGame).forEach { [open, picked] -> assertTrue(open <= 1.0 + 1e-9 && picked <= open + 1e-9) }
+        }
+    }
+
+    @Test
     fun directoryShortensNames() {
         val directory = directoryOf(archive)
         assertTrue(directory.players.any { it.name == "Player 0" })

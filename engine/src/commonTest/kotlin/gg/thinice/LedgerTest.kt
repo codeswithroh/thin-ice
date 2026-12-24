@@ -20,7 +20,7 @@ class LedgerTest {
         val ledger = Ledger(CHAMPIONS)
         ledger.recordDraft(game(0, 0), 20000.0)
         ledger.recordDraft(game(1, 0), 20240.0)
-        val pool = ledger.affinityOf(0, 0, 20240.0)
+        val pool = ledger.affinityOf(0, 0, 20240.0).total()
         assertTrue(pool[10] > pool[0])
     }
 
@@ -32,7 +32,7 @@ class LedgerTest {
 
     @Test
     fun unknownPlayersFallBackToTheRoleMeta() {
-        val pool = ledger().affinityOf(999, 1, 20100.0)
+        val pool = ledger().affinityOf(999, 1, 20100.0).total()
         assertTrue(pool.sum() > 0)
         assertEquals(0.0, pool[0])
     }

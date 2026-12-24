@@ -29,13 +29,18 @@ class Ledger(private val championCount: Int, private val eventRegions: List<Regi
 
     fun ratingOf(team: Int): Double = ratings[team] ?: STARTING_RATING
 
-    fun affinityOf(player: Int, role: Int, day: Double): DoubleArray {
+    fun affinityOf(player: Int, role: Int, day: Double): Affinity {
         val meta = roleMeta[role].shares()
         val home = homes[player]?.let { regionMeta.getValue(it)[role].shares() } ?: meta
-        val affinity = DoubleArray(championCount) { META_WEIGHT * meta[it] + REGION_WEIGHT * home[it] }
+        val affinity = Affinity(championCount)
+        repeat(championCount) {
+            affinity.worldwide[it] = META_WEIGHT * meta[it]
+            affinity.region[it] = REGION_WEIGHT * home[it]
+        }
         appearancesOf(player).filter { it.role == role }.forEach {
             val age = day - it.day
-            affinity[it.champion] += halved(age, FORM_HALF_LIFE) + HABIT_WEIGHT * halved(age, HABIT_HALF_LIFE)
+            affinity.recent[it.champion] += halved(age, FORM_HALF_LIFE)
+            affinity.habit[it.champion] += HABIT_WEIGHT * halved(age, HABIT_HALF_LIFE)
         }
         return affinity
     }

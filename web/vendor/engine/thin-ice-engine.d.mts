@@ -53,12 +53,13 @@ export declare namespace BriefRequest {
     }
 }
 export declare class ChampionOutlook {
-    constructor(champion: number, experience: number, scrims: number, lastPlayedDaysAgo: number, byGame: Array<number>, lateChance: number);
+    constructor(champion: number, experience: number, scrims: number, lastPlayedDaysAgo: number, byGame: Array<number>, open: Array<number>, lateChance: number);
     get champion(): number;
     get experience(): number;
     get scrims(): number;
     get lastPlayedDaysAgo(): number;
     get byGame(): Array<number>;
+    get open(): Array<number>;
     get lateChance(): number;
 }
 export declare namespace ChampionOutlook {
@@ -95,7 +96,7 @@ export declare namespace SideView {
     }
 }
 export declare class PracticeStep {
-    constructor(player: number, role: number, champion: number, experience: number, lateChance: number, before: number, after: number);
+    constructor(player: number, role: number, champion: number, experience: number, lateChance: number, before: number, after: number, thinBefore: Array<number>, thinAfter: Array<number>, sources: SourcesView);
     get player(): number;
     get role(): number;
     get champion(): number;
@@ -103,11 +104,27 @@ export declare class PracticeStep {
     get lateChance(): number;
     get before(): number;
     get after(): number;
+    get thinBefore(): Array<number>;
+    get thinAfter(): Array<number>;
+    get sources(): SourcesView;
 }
 export declare namespace PracticeStep {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
     namespace $metadata$ {
         const constructor: abstract new () => PracticeStep;
+    }
+}
+export declare class SourcesView {
+    constructor(worldwide: number, region: number, recent: number, habit: number);
+    get worldwide(): number;
+    get region(): number;
+    get recent(): number;
+    get habit(): number;
+}
+export declare namespace SourcesView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => SourcesView;
     }
 }
 export declare class ScrimView {

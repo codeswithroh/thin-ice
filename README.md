@@ -63,8 +63,14 @@ A team has a handful of scrim blocks before a series. Thin Ice helps decide who 
 <td width="50%"><img src="docs/images/them.jpg" alt="The opposing five on the ice with two of the top laner's champions struck out"></td>
 </tr>
 <tr>
-<td><strong>Scrims.</strong> Say how many champions there is time to practise. The plan ranks them by how much late-series risk each one removes, then builds drafts for all five players so nobody sits out a block. Bring in your own scrim sheet as a CSV.</td>
+<td><strong>Scrims.</strong> Say how many champions there is time to practise. The plan ranks them by how much late-series risk each one removes, then builds drafts for all five players so nobody sits out a block. Click any of them to see why: which settled champions run out by then, what the forecast is built from, and how much risk the scrims remove in each game. Bring in your own scrim sheet as a CSV.</td>
 <td><strong>Them.</strong> Take champions away from an opponent and see how much thinner their late games get.</td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/images/why.jpg" alt="The reasons behind one suggestion: which champions are still open in each game, what the forecast is built from, and the risk removed by practice"></td>
+</tr>
+<tr>
+<td colspan="2"><strong>Why.</strong> Every suggestion shows its reasons, so a coach can disagree with it.</td>
 </tr>
 <tr>
 <td colspan="2"><img src="docs/images/record.jpg" alt="A past Cloud9 series with every draft shown against the plan made before it"></td>

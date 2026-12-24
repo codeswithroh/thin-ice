@@ -1,0 +1,93 @@
+.grid {
+  width: 100%;
+  border-spacing: 4px;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+
+.grid thead th {
+  font-size: 14px;
+  font-weight: 450;
+}
+
+.grid thead th:first-child {
+  width: 34%;
+  text-align: left;
+}
+
+.grid thead span {
+  padding-left: 44px;
+}
+
+.grid tbody th {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font-weight: 450;
+}
+
+.grid tbody b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.grid i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 38px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--blue-night) 55%, transparent);
+  font-size: 14px;
+  font-style: normal;
+}
+
+.grid i::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--open) * 100%);
+  background: var(--blue-soft);
+  opacity: 0.62;
+  transition: height 0.6s var(--ease);
+}
+
+.grid i span {
+  position: relative;
+}
+
+.suggested i::before {
+  background: var(--sand);
+  opacity: 1;
+}
+
+.suggested i span {
+  padding: 0 5px;
+  border-radius: 4px;
+  background: var(--sand-light);
+  color: var(--blue-deep);
+  font-weight: 560;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    border-spacing: 3px;
+  }
+
+  .grid thead th:first-child {
+    width: 38%;
+  }
+
+  .grid i {
+    font-size: 12.5px;
+  }
+
+  .grid tbody th {
+    gap: 7px;
+    font-size: 14px;
+  }
+}

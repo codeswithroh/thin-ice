@@ -32,6 +32,7 @@ class ChampionOutlook(
     val scrims: Int,
     val lastPlayedDaysAgo: Int,
     val byGame: Array<Double>,
+    val open: Array<Double>,
     val lateChance: Double,
 )
 
@@ -60,7 +61,14 @@ class PracticeStep(
     val lateChance: Double,
     val before: Double,
     val after: Double,
+    val thinBefore: Array<Double>,
+    val thinAfter: Array<Double>,
+    val sources: SourcesView,
 )
+
+@JsExport
+@Serializable
+class SourcesView(val worldwide: Double, val region: Double, val recent: Double, val habit: Double)
 
 @JsExport
 @Serializable
