@@ -9,6 +9,7 @@ import { Button } from '@/ui/Button'
 import { ChampionTile } from '@/ui/ChampionTile'
 import { Stepper } from '@/ui/Stepper'
 import { Tooltip } from '@/ui/Tooltip'
+import { ScrimBook } from '../parts/ScrimBook'
 import { usePlanner } from '../state/PlannerContext'
 import { MAX_BLOCKS, PLANNING_AHEAD } from '../state/usePlan'
 import type { ReadyViewProps } from './types'
@@ -103,6 +104,7 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
           })}
         </AnimatePresence>
       </ol>
+      {editable && <ScrimBook seats={brief.sides[0].seats} />}
       <div className={styles.lower}>
         <div className={styles.loads}>
           <h2>Who does the work</h2>
