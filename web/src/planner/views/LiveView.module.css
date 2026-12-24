@@ -30,7 +30,8 @@
   gap: 8px;
 }
 
-.tables {
+.tables,
+.bans {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr));
   gap: 8px;
@@ -38,7 +39,7 @@
   transition: opacity 0.25s;
 }
 
-.busy .tables {
+.busy :is(.tables, .bans) {
   opacity: 0.55;
 }
 
@@ -73,7 +74,8 @@
 }
 
 @media (max-width: 760px) {
-  .tables {
+  .tables,
+  .bans {
     padding: 0;
   }
 

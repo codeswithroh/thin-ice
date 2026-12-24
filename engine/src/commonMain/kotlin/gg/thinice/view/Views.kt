@@ -42,14 +42,13 @@ class SeatView(
     val role: Int,
     val games: Int,
     val thin: Array<Double>,
-    val debut: Array<Double>,
     val lateThin: Double,
     val champions: Array<ChampionOutlook>,
 )
 
 @JsExport
 @Serializable
-class SideView(val team: Int, val rating: Double, val seats: Array<SeatView>, val bans: Array<Int>)
+class SideView(val team: Int, val seats: Array<SeatView>, val bans: Array<Int>)
 
 @JsExport
 @Serializable
@@ -61,7 +60,6 @@ class PracticeStep(
     val lateChance: Double,
     val before: Double,
     val after: Double,
-    val thinAfter: Array<Double>,
 )
 
 @JsExport
@@ -100,7 +98,7 @@ class BanView(val player: Int, val role: Int, val champion: Int, val before: Dou
 
 @JsExport
 @Serializable
-class NextGameView(val game: Int, val spending: Array<Array<SpendView>>, val bans: Array<BanView>)
+class NextGameView(val game: Int, val spending: Array<Array<SpendView>>, val bans: Array<BanView>, val threats: Array<BanView>)
 
 @JsExport
 @Serializable

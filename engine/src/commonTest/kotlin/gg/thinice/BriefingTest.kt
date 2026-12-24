@@ -6,19 +6,21 @@ import gg.thinice.view.CheckIn
 import gg.thinice.view.directoryOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 class BriefingTest {
     private val archive = archive()
     private val briefing = Briefing(archive)
 
-    private fun request(before: Int = -1, checkIns: Array<CheckIn> = emptyArray()) = BriefRequest(
+    private fun request(before: Int = -1, checkIns: Array<CheckIn> = emptyArray(), live: Boolean = false) = BriefRequest(
         teams = arrayOf(0, 1),
         players = arrayOf(arrayOf(0, 1, 2, 3, 4), arrayOf(5, 6, 7, 8, 9)),
         bestOf = 5,
         beforeSeries = before,
         blocks = 4,
         checkIns = checkIns,
+        live = live,
     )
 
     @Test
@@ -40,6 +42,16 @@ class BriefingTest {
     fun avoidedChampionsLeaveTheForecast() {
         val brief = briefing.brief(request(checkIns = arrayOf(CheckIn(2, 2, 0, true))))
         assertTrue(brief.sides[0].seats[2].champions.first { it.champion == 2 }.byGame.all { it == 0.0 })
+    }
+
+    @Test
+    fun threatsAimAtTheTeamBeingPlannedFor() {
+        val brief = briefing.brief(request(live = true))
+        val next = assertNotNull(brief.next)
+        listOf(next.threats to brief.sides[0], next.bans to brief.sides[1]).forEach { [bans, side] ->
+            assertTrue(bans.isNotEmpty())
+            bans.forEach { assertEquals(side.seats[it.role].player, it.player) }
+        }
     }
 
     @Test

@@ -4899,15 +4899,6 @@ function last(_this__u8e3s4) {
 function toMutableList_0(_this__u8e3s4) {
   return ArrayList.d4(_this__u8e3s4);
 }
-function sum_1(_this__u8e3s4) {
-  var sum = 0;
-  var _iterator__ex2g4s = _this__u8e3s4.l3();
-  while (_iterator__ex2g4s.m3()) {
-    var element = _iterator__ex2g4s.n3();
-    sum = sum + element | 0;
-  }
-  return sum;
-}
 function toList_1(_this__u8e3s4) {
   if (isInterface(_this__u8e3s4, Collection)) {
     switch (_this__u8e3s4.z3()) {
@@ -13100,7 +13091,6 @@ export {
   setOf_0 as setOf45ia9pnfhe90,
   singleOrNull as singleOrNullrknfaxokm1sl,
   sortedWith as sortedWith2csnbbb21k0lg,
-  sum_1 as sum1ib1hqt64m6qf,
   sum as sum30gqr1hfydrbh,
   sum_0 as sum2ku6kbgxq0lee,
   take as take3onnpy6q7ctcz,

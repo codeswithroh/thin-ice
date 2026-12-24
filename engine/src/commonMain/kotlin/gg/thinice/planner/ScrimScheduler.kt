@@ -14,7 +14,7 @@ class ScrimScheduler(private val seats: List<Seat>, private val pairings: Pairin
         if (sessions == 0) return emptyList()
         val board = seats.indices.map { seat -> comfortFill(seat, practice[seat], sessions) }
         var rounds = 0
-        while (rounds++ < MAX_ROUNDS && improve(board)) Unit
+        while (rounds < MAX_ROUNDS && improve(board)) rounds++
         return List(sessions) { session -> scrimOf(board.map { it[session] }) }
     }
 
@@ -28,7 +28,7 @@ class ScrimScheduler(private val seats: List<Seat>, private val pairings: Pairin
 
     private fun likeliest(seat: Int, champions: List<Int>): List<Int> = champions.sortedByDescending { seats[seat].pool[it] }.take(COMFORT_CHOICES)
 
-    private fun improve(board: List<MutableList<ScrimSlot>>): Boolean = board.indices.map { seat ->
+    private fun improve(board: List<MutableList<ScrimSlot>>): Boolean = board.indices.sumOf { seat ->
         val row = board[seat]
         val swapped = row.indices.flatMap { first -> (first + 1 until row.size).map { first to it } }.count { [first, second] ->
             tryChange(board, listOf(first, second)) { row[first] = row[second].also { row[second] = row[first] } }
@@ -39,7 +39,7 @@ class ScrimScheduler(private val seats: List<Seat>, private val pairings: Pairin
             }
         }
         swapped + refilled
-    }.sum() > 0
+    } > 0
 
     private fun tryChange(board: List<MutableList<ScrimSlot>>, sessions: List<Int>, change: () -> Unit): Boolean {
         val before = board.map { it.toList() }

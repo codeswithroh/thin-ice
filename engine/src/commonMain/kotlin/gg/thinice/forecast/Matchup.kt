@@ -54,7 +54,7 @@ class Matchup(val sides: List<Side>, val gameWinChance: Double, val score: Score
 
     fun reach(bestOf: Int): DoubleArray {
         val target = bestOf / 2 + 1
-        var states = mapOf((score.wins to score.losses) to 1.0).filterKeys { maxOf(it.first, it.second) < target }
+        var states = mapOf((score.wins to score.losses) to 1.0).filterKeys { [wins, losses] -> maxOf(wins, losses) < target }
         return DoubleArray(bestOf) { game ->
             if (game < score.played) return@DoubleArray 0.0
             val alive = states.values.sum()

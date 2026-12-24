@@ -5,7 +5,7 @@ import gg.thinice.forecast.Route
 import gg.thinice.forecast.Seat
 import gg.thinice.forecast.THIN_BELOW
 
-const val BLOCK_GAMES = 5
+const val SCRIM_GAMES = 5
 
 class PracticeChoice(
     val seat: Int,
@@ -13,7 +13,6 @@ class PracticeChoice(
     val lateChance: Double,
     val before: Double,
     val after: Double,
-    val thinAfter: DoubleArray,
 ) {
     val saved: Double get() = before - after
 }
@@ -28,7 +27,7 @@ class PracticePlanner(private val exposure: Exposure, private val seats: IntRang
             repeat(blocks) {
                 val best = options.values.flatten().maxByOrNull { it.saved }?.takeIf { it.saved > MIN_SAVED } ?: return@buildList
                 add(best)
-                val seat = current.getValue(best.seat).practise(best.champion, BLOCK_GAMES)
+                val seat = current.getValue(best.seat).practise(best.champion, SCRIM_GAMES)
                 current[best.seat] = seat
                 options[best.seat] = optionsFor(best.seat, seat, exposure.outlook(best.seat, seat))
             }
@@ -42,8 +41,8 @@ class PracticePlanner(private val exposure: Exposure, private val seats: IntRang
             .sortedByDescending { exposure.lateChance(outlook, it) }
             .take(CANDIDATES)
             .map { champion ->
-                val practised = exposure.thinByGame(index, Route(seat.practise(champion, BLOCK_GAMES)))
-                PracticeChoice(index, champion, exposure.lateChance(outlook, champion), before, exposure.lateSum(practised), practised)
+                val after = exposure.lateSum(exposure.thinByGame(index, Route(seat.practise(champion, SCRIM_GAMES))))
+                PracticeChoice(index, champion, exposure.lateChance(outlook, champion), before, after)
             }
             .sortedByDescending { it.saved }
             .toList()

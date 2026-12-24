@@ -3,21 +3,19 @@ import { ProhibitIcon } from '@phosphor-icons/react'
 import { percent } from '@/lib/format'
 import { ChampionTile } from '@/ui/ChampionTile'
 import { usePlanner } from '../state/PlannerContext'
-import styles from './BanFirst.module.css'
+import styles from './BanList.module.css'
 
-type BanFirstProps = { bans: BanView[]; team: string; game: number; taken: Set<number> }
+type BanListProps = { title: string; note: string; bans: BanView[]; taken: Set<number> }
 
-export const BanFirst = ({ bans, team, game, taken }: BanFirstProps) => {
+export const BanList = ({ title, note, bans, taken }: BanListProps) => {
   const { names } = usePlanner()
   const open = bans.filter(({ champion }) => !taken.has(champion))
   if (!open.length) return null
   return (
     <div className={styles.bans}>
       <div>
-        <h2>Ban first</h2>
-        <p>
-          What hurts {team} most in game {game + 1}
-        </p>
+        <h2>{title}</h2>
+        <p>{note}</p>
       </div>
       <ol>
         {open.map(({ player, champion, before, after }) => (

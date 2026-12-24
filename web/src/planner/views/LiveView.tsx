@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { ROLES } from '@/lib/game'
 import { Button } from '@/ui/Button'
 import { Tooltip } from '@/ui/Tooltip'
-import { BanFirst } from '../parts/BanFirst'
+import { BanList } from '../parts/BanList'
 import { SeriesRecap } from '../parts/SeriesRecap'
 import { SeriesTape } from '../parts/SeriesTape'
 import { SpendTable } from '../parts/SpendTable'
@@ -33,6 +33,7 @@ export const LiveView = ({ brief }: ReadyViewProps) => {
   const record = (won: boolean, picks = draft) => update({ games: [...games, { won, picks }] })
   const actual = brief.played[number]
   const spent = spentIn(games)
+  const drafted = spentIn([{ won: true, picks: draft }])
   const missing = draft.filter((champion) => champion === NO_PICK).length
   const own = brief.sides[0].seats
   const least = next && [...own].sort((a, b) => b.thin[next.game] - a.thin[next.game])[0]
@@ -90,7 +91,10 @@ export const LiveView = ({ brief }: ReadyViewProps) => {
               />
             ))}
           </div>
-          <BanFirst bans={next.bans} team={names.team(plan.against)} game={next.game} taken={spentIn([{ won: true, picks: draft }])} />
+          <div className={styles.bans}>
+            <BanList title="Ban first" note={`What hurts ${names.team(plan.against)} most in game ${next.game + 1}`} bans={next.bans} taken={drafted} />
+            <BanList title="Worst bans against you" note={`What hurts ${names.team(plan.team)} most in game ${next.game + 1}`} bans={next.threats} taken={drafted} />
+          </div>
           <footer className={styles.footer}>
             <p aria-live="polite">
               {missing === draft.length ? (

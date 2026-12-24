@@ -68,12 +68,11 @@ export declare namespace ChampionOutlook {
     }
 }
 export declare class SeatView {
-    constructor(player: number, role: number, games: number, thin: Array<number>, debut: Array<number>, lateThin: number, champions: Array<ChampionOutlook>);
+    constructor(player: number, role: number, games: number, thin: Array<number>, lateThin: number, champions: Array<ChampionOutlook>);
     get player(): number;
     get role(): number;
     get games(): number;
     get thin(): Array<number>;
-    get debut(): Array<number>;
     get lateThin(): number;
     get champions(): Array<ChampionOutlook>;
 }
@@ -84,9 +83,8 @@ export declare namespace SeatView {
     }
 }
 export declare class SideView {
-    constructor(team: number, rating: number, seats: Array<SeatView>, bans: Array<number>);
+    constructor(team: number, seats: Array<SeatView>, bans: Array<number>);
     get team(): number;
-    get rating(): number;
     get seats(): Array<SeatView>;
     get bans(): Array<number>;
 }
@@ -97,7 +95,7 @@ export declare namespace SideView {
     }
 }
 export declare class PracticeStep {
-    constructor(player: number, role: number, champion: number, experience: number, lateChance: number, before: number, after: number, thinAfter: Array<number>);
+    constructor(player: number, role: number, champion: number, experience: number, lateChance: number, before: number, after: number);
     get player(): number;
     get role(): number;
     get champion(): number;
@@ -105,7 +103,6 @@ export declare class PracticeStep {
     get lateChance(): number;
     get before(): number;
     get after(): number;
-    get thinAfter(): Array<number>;
 }
 export declare namespace PracticeStep {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -208,10 +205,11 @@ export declare namespace BanView {
     }
 }
 export declare class NextGameView {
-    constructor(game: number, spending: Array<Array<SpendView>>, bans: Array<BanView>);
+    constructor(game: number, spending: Array<Array<SpendView>>, bans: Array<BanView>, threats: Array<BanView>);
     get game(): number;
     get spending(): Array<Array<SpendView>>;
     get bans(): Array<BanView>;
+    get threats(): Array<BanView>;
 }
 export declare namespace NextGameView {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */

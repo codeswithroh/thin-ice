@@ -1,6 +1,6 @@
 # How Thin Ice was built
 
-Thin Ice was directed by Rohit Purkait and written mostly by an AI agent, Claude Code. IntelliJ IDEA was the second pair of eyes. This page records what worked, what went wrong, and what the agent was not trusted with.
+Thin Ice was directed by Rohit Purkait and written mostly by an AI agent, Claude Code. IntelliJ IDEA was first the reviewer, then the workbench. This page records what worked, what went wrong, and what the agent was not trusted with.
 
 ## Who did what
 
@@ -8,7 +8,7 @@ Thin Ice was directed by Rohit Purkait and written mostly by an AI agent, Claude
 |---|---|
 | Rohit | Set the goal and the bar, picked the visual references, made the calls that are theirs to make |
 | Claude Code | Research, Kotlin and TypeScript, the study, the design work |
-| IntelliJ IDEA 2026.3 | Independent inspection and formatting of every Kotlin file the agent wrote |
+| IntelliJ IDEA 2026.3 | Inspection and formatting of every Kotlin file, then the workbench for later engine changes: refactoring, call analysis, builds and tests |
 | Kotlin 2.5 Multiplatform | One model, used by the study on the JVM and by the browser |
 
 ## 1. The first idea was thrown away
@@ -46,13 +46,31 @@ We stopped trusting silence. We planted a file with an unused function, an unuse
 
 **Lesson:** test the reviewer before you believe the review.
 
-## 3. One model, two machines
+## 3. Then the agent moved into the IDE
+
+IntelliJ IDEA has a built-in MCP server, so an agent can use the IDE's own understanding of the code instead of searching text. We opened the project in the IDE and gave the agent that connection.
+
+![Thin Ice open in IntelliJ IDEA with 58 engine tests passing](docs/images/intellij.jpg)
+
+The "worst bans against you" list on the Live screen was the first feature built this way:
+
+1. **Call analysis** showed everything that depends on the ban ranking, up to the tests.
+2. **Rename refactoring** gave a constant a name that says what it means. The IDE previewed the change before applying it.
+3. **IDE patches** added the new list and removed three values that the engine computed and no screen used.
+4. **Lint** over the engine found an unused expression, a chain that could be one call and a pair that should be destructured. All three are fixed.
+5. **Shared run configurations** in [`.run`](.run) ran the tests and shipped the engine to the web app. Open the project in IntelliJ IDEA and the same five are in your Run menu.
+
+One thing we did not automate: IntelliJ asks a person before a connected agent may run anything. The agent does not get to press Allow on its own request, and we left that check on. The agent's request was denied, and runs were started from the Run menu instead.
+
+**Lesson:** give the agent the IDE's knowledge, and keep the IDE's brakes.
+
+## 4. One model, two machines
 
 The study that proves the idea and the planner a coach uses are the same Kotlin code. The JVM build replays 5,977 games in about 15 seconds. The JavaScript build runs in a Web Worker and re-plans a series in the browser with typed results. A test checks that the browser build gives the same first suggestion as the JVM for Cloud9 against FURIA.
 
 Without Kotlin Multiplatform we would have had to write the model twice, or run a server and ask teams to send it their plans.
 
-## 4. Rules we gave the agent
+## 5. Rules we gave the agent
 
 - State the sample size and the range, not just the headline.
 - Say "went with", never "caused".

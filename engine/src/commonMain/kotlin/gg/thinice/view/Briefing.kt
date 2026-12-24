@@ -75,11 +75,15 @@ class Briefing(private val archive: Archive) {
             spending = exposure.matchup.seats.mapIndexed { index, seat ->
                 planner.spending(index).map { SpendView(it.champion, seat.experience[it.champion], it.chance, it.price) }.toTypedArray()
             }.toTypedArray(),
-            bans = planner.bans(ROSTER_B, LISTED_BANS).map {
-                BanView(exposure.seat(it.seat).player, it.seat - ROLES, it.champion, it.before, it.after)
-            }.toTypedArray(),
+            bans = banViews(ROSTER_B, planner, exposure),
+            threats = banViews(ROSTER_A, planner, exposure),
         )
     }
+
+    private fun banViews(roster: IntRange, planner: NextGamePlanner, exposure: Exposure): Array<BanView> = planner.bans(roster, LISTED_BANS).map {
+        val seat = exposure.seat(it.seat)
+        BanView(seat.player, seat.role, it.champion, it.before, it.after)
+    }.toTypedArray()
 
     private fun advanceTo(index: Int) {
         if (index < recorded) {
@@ -101,7 +105,6 @@ class Briefing(private val archive: Archive) {
 
     private fun sideView(side: Side, offset: Int, exposure: Exposure, day: Double, checkIns: Array<CheckIn>) = SideView(
         team = side.team,
-        rating = ledger.ratingOf(side.team),
         seats = side.seats.mapIndexed { role, seat -> seatView(seat, exposure.outlook(offset + role), exposure, day, checkIns) }.toTypedArray(),
         bans = side.bans.indices.sortedByDescending { side.bans[it] }.take(LISTED_BANS).toTypedArray(),
     )
@@ -116,7 +119,6 @@ class Briefing(private val archive: Archive) {
             role = seat.role,
             games = history.size,
             thin = outlook.thin.toTypedArray(),
-            debut = outlook.debut.toTypedArray(),
             lateThin = exposure.lateThin(outlook),
             champions = listed.map { champion ->
                 ChampionOutlook(
@@ -140,8 +142,7 @@ class Briefing(private val archive: Archive) {
             seat.experience[choice.champion],
             choice.lateChance,
             choice.before,
-            choice.after,
-            choice.thinAfter.toTypedArray()
+            choice.after
         )
     }
 

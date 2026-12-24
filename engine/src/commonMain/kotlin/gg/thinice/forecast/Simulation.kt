@@ -9,7 +9,7 @@ const val MAX_GAMES = 5
 
 private val DRAFT_ORDER = (0 until ROLES).flatMap { listOf(it, it + ROLES) }
 
-class Outlook(val thin: DoubleArray, val debut: DoubleArray, val picks: List<DoubleArray>)
+class Outlook(val thin: DoubleArray, val picks: List<DoubleArray>)
 
 class Route(private val seat: Seat, private val later: Seat = seat, val changesIn: Int = LATE_FROM, val opening: Int? = null) {
     fun seatIn(game: Int): Seat = if (game >= changesIn) later else seat
@@ -36,13 +36,11 @@ class Simulation(private val matchup: Matchup, private val runs: Int, seed: Int)
     }
 
     fun outlook(seatIndex: Int, seat: Seat = matchup.seats[seatIndex]): Outlook {
-        val debut = DoubleArray(MAX_GAMES)
         val shares = List(MAX_GAMES) { DoubleArray(champions) }
         val thin = walk(seatIndex, Route(seat)) { game, champion, chance ->
             shares[game][champion] += chance / runs
-            if (seat.experience[champion] == 0) debut[game] += chance / runs
         }
-        return Outlook(thin, debut, shares)
+        return Outlook(thin, shares)
     }
 
     fun thinByGame(seatIndex: Int, route: Route): DoubleArray = walk(seatIndex, route, null)
