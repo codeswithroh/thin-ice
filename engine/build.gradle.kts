@@ -47,3 +47,12 @@ fun registerTool(name: String, entryPoint: String, summary: String) = tasks.regi
 
 registerTool("ingest", "gg.thinice.tools.IngestKt", "Packs raw match records into data/archive.txt")
 registerTool("study", "gg.thinice.tools.StudyKt", "Replays every series and writes data/study.json")
+registerTool("caseStudy", "gg.thinice.tools.CaseStudyKt", "Writes the landing page example to data/case.json")
+
+tasks.register<Sync>("syncWeb") {
+    group = "thin ice"
+    description = "Copies the compiled engine into the web app"
+    from(tasks.named("jsNodeProductionLibraryDistribution"))
+    into(rootDir.resolve("web/vendor/engine"))
+    exclude("*.map")
+}

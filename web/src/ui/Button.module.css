@@ -1,0 +1,73 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 4px;
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  isolation: isolate;
+  overflow: hidden;
+  transition: color 0.35s, translate 0.35s var(--ease);
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -20%;
+  width: 130%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  translate: -50% 100%;
+  background: var(--fill);
+  transition: translate 0.55s var(--ease);
+}
+
+.button:hover::before {
+  translate: -50% 40%;
+}
+
+.button:active {
+  translate: 0 2px;
+}
+
+.button svg {
+  transition: translate 0.35s var(--ease);
+}
+
+.button:hover svg {
+  translate: 3px 0;
+}
+
+.solid {
+  --fill: var(--ink);
+  background: var(--blue-deep);
+  color: var(--sand-light);
+}
+
+.light {
+  --fill: var(--signal);
+  background: var(--sand-light);
+  color: var(--blue-deep);
+}
+
+.light:hover {
+  color: #fff;
+}
+
+.outline {
+  --fill: var(--blue);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.outline:hover {
+  color: var(--sand-light);
+}

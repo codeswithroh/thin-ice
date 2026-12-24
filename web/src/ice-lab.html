@@ -1,0 +1,6 @@
+<body style="margin:0"><canvas id=c style="width:100vw;height:100vh;display:block"></canvas><script type=module>
+import {IceRenderer} from '/src/ice/IceRenderer.ts'
+const q=JSON.parse(decodeURIComponent(location.hash.slice(1)||'{}'))
+const r=new IceRenderer(c,{camera:[0,5.2,-15],pitch:.2,zoom:1.9,globe:120,pools:[[0,0]],thin:[.1],poolSize:1.6,hole:0,fade:1,waterLevel:1,...q})
+r.resize();r.render(performance.now()+4000);const p=r.project([0,0]);document.title=JSON.stringify(p);window.done=1
+</script>

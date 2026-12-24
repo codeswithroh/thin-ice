@@ -1,0 +1,32 @@
+.anchor,
+.block {
+  display: contents;
+}
+
+.bubble {
+  position: fixed;
+  z-index: 90;
+  max-width: 270px;
+  width: max-content;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  background: var(--ink);
+  color: var(--sand-light);
+  font-size: 13.500px;
+  line-height: 1.4;
+  text-align: left;
+  pointer-events: none;
+  translate: -50% -100%;
+  animation: rise 0.22s var(--ease);
+}
+
+.below {
+  translate: -50% 0;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}

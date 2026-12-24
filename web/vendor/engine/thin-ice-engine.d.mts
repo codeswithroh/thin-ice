@@ -1,0 +1,236 @@
+type Nullable<T> = T | null | undefined
+declare function KtSingleton<T>(): T & (abstract new() => any);
+export declare class ThinIce {
+    constructor(archiveText: string);
+    directoryJson(): string;
+    briefJson(requestJson: string): string;
+}
+export declare namespace ThinIce {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => ThinIce;
+    }
+}
+export declare class CheckIn {
+    constructor(player: number, champion: number, games: number, avoid: boolean);
+    get player(): number;
+    get champion(): number;
+    get games(): number;
+    get avoid(): boolean;
+}
+export declare namespace CheckIn {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => CheckIn;
+    }
+}
+export declare class BriefRequest {
+    constructor(teams: Array<number>, players: Array<Array<number>>, bestOf: number, beforeSeries: number, blocks: number, checkIns: Array<CheckIn>);
+    get teams(): Array<number>;
+    get players(): Array<Array<number>>;
+    get bestOf(): number;
+    get beforeSeries(): number;
+    get blocks(): number;
+    get checkIns(): Array<CheckIn>;
+}
+export declare namespace BriefRequest {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => BriefRequest;
+    }
+}
+export declare class ChampionOutlook {
+    constructor(champion: number, experience: number, scrims: number, lastPlayedDaysAgo: number, byGame: Array<number>, lateChance: number);
+    get champion(): number;
+    get experience(): number;
+    get scrims(): number;
+    get lastPlayedDaysAgo(): number;
+    get byGame(): Array<number>;
+    get lateChance(): number;
+}
+export declare namespace ChampionOutlook {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => ChampionOutlook;
+    }
+}
+export declare class SeatView {
+    constructor(player: number, role: number, games: number, thin: Array<number>, debut: Array<number>, lateThin: number, champions: Array<ChampionOutlook>);
+    get player(): number;
+    get role(): number;
+    get games(): number;
+    get thin(): Array<number>;
+    get debut(): Array<number>;
+    get lateThin(): number;
+    get champions(): Array<ChampionOutlook>;
+}
+export declare namespace SeatView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => SeatView;
+    }
+}
+export declare class SideView {
+    constructor(team: number, rating: number, seats: Array<SeatView>, bans: Array<number>);
+    get team(): number;
+    get rating(): number;
+    get seats(): Array<SeatView>;
+    get bans(): Array<number>;
+}
+export declare namespace SideView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => SideView;
+    }
+}
+export declare class PracticeStep {
+    constructor(player: number, role: number, champion: number, experience: number, lateChance: number, before: number, after: number, thinAfter: Array<number>);
+    get player(): number;
+    get role(): number;
+    get champion(): number;
+    get experience(): number;
+    get lateChance(): number;
+    get before(): number;
+    get after(): number;
+    get thinAfter(): Array<number>;
+}
+export declare namespace PracticeStep {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => PracticeStep;
+    }
+}
+export declare class SkipView {
+    constructor(player: number, role: number, champion: number, settled: boolean, experience: number, lateChance: number);
+    get player(): number;
+    get role(): number;
+    get champion(): number;
+    get settled(): boolean;
+    get experience(): number;
+    get lateChance(): number;
+}
+export declare namespace SkipView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => SkipView;
+    }
+}
+export declare class SqueezeView {
+    constructor(player: number, role: number, champions: Array<number>, ladder: Array<number>, before: Array<number>, after: Array<number>);
+    get player(): number;
+    get role(): number;
+    get champions(): Array<number>;
+    get ladder(): Array<number>;
+    get before(): Array<number>;
+    get after(): Array<number>;
+}
+export declare namespace SqueezeView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => SqueezeView;
+    }
+}
+export declare class DraftedPick {
+    constructor(player: number, role: number, champion: number, experience: number, forecastRank: number);
+    get player(): number;
+    get role(): number;
+    get champion(): number;
+    get experience(): number;
+    get forecastRank(): number;
+}
+export declare namespace DraftedPick {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => DraftedPick;
+    }
+}
+export declare class PlayedGame {
+    constructor(winner: number, picks: Array<DraftedPick>);
+    get winner(): number;
+    get picks(): Array<DraftedPick>;
+}
+export declare namespace PlayedGame {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => PlayedGame;
+    }
+}
+export declare class BriefView {
+    constructor(day: number, bestOf: number, reach: Array<number>, sides: Array<SideView>, plan: Array<PracticeStep>, options: Array<PracticeStep>, skips: Array<SkipView>, squeezes: Array<SqueezeView>, played: Array<PlayedGame>);
+    get day(): number;
+    get bestOf(): number;
+    get reach(): Array<number>;
+    get sides(): Array<SideView>;
+    get plan(): Array<PracticeStep>;
+    get options(): Array<PracticeStep>;
+    get skips(): Array<SkipView>;
+    get squeezes(): Array<SqueezeView>;
+    get played(): Array<PlayedGame>;
+}
+export declare namespace BriefView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => BriefView;
+    }
+}
+export declare class TeamView {
+    constructor(id: number, name: string, event: number, lastDay: number, players: Array<number>, games: number);
+    get id(): number;
+    get name(): string;
+    get event(): number;
+    get lastDay(): number;
+    get players(): Array<number>;
+    get games(): number;
+}
+export declare namespace TeamView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => TeamView;
+    }
+}
+export declare class PlayerView {
+    constructor(id: number, name: string, role: number, team: number, games: number, lastDay: number);
+    get id(): number;
+    get name(): string;
+    get role(): number;
+    get team(): number;
+    get games(): number;
+    get lastDay(): number;
+}
+export declare namespace PlayerView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => PlayerView;
+    }
+}
+export declare class SeriesView {
+    constructor(index: number, day: number, event: number, bestOf: number, teams: Array<number>, wins: Array<number>, players: Array<Array<number>>);
+    get index(): number;
+    get day(): number;
+    get event(): number;
+    get bestOf(): number;
+    get teams(): Array<number>;
+    get wins(): Array<number>;
+    get players(): Array<Array<number>>;
+}
+export declare namespace SeriesView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => SeriesView;
+    }
+}
+export declare class DirectoryView {
+    constructor(champions: Array<string>, events: Array<string>, teams: Array<TeamView>, players: Array<PlayerView>, series: Array<SeriesView>, games: number);
+    get champions(): Array<string>;
+    get events(): Array<string>;
+    get teams(): Array<TeamView>;
+    get players(): Array<PlayerView>;
+    get series(): Array<SeriesView>;
+    get games(): number;
+}
+export declare namespace DirectoryView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => DirectoryView;
+    }
+}

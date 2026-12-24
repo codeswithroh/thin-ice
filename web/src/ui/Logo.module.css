@@ -1,0 +1,25 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 19px;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.logo svg {
+  width: 34px;
+  overflow: visible;
+}
+
+.logo ellipse {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.900;
+  transform-origin: 20px 20px;
+}
+
+.logo path {
+  fill: currentColor;
+}

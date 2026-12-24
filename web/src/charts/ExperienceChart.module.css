@@ -1,0 +1,83 @@
+.figure {
+  display: grid;
+  gap: 12px;
+}
+
+.plot {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  height: clamp(260px, 44vh, 420px);
+}
+
+.column {
+  position: relative;
+  height: 100%;
+}
+
+.bar {
+  position: absolute;
+  inset-inline: 0;
+  border-radius: 3px;
+  background: var(--sand);
+  transition: background-color 0.25s, transform 0.5s var(--ease);
+}
+
+.above .bar {
+  bottom: 50%;
+  transform-origin: bottom;
+}
+
+.below .bar {
+  top: 50%;
+  background: var(--signal);
+  transform-origin: top;
+}
+
+.column:hover .bar,
+.active .bar {
+  transform: scaleY(1.05);
+}
+
+.value {
+  position: absolute;
+  inset-inline: 0;
+  text-align: center;
+  font-size: clamp(14px, 1.500vw, 20px);
+  letter-spacing: -0.02em;
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+.active .value {
+  opacity: 1;
+}
+
+.above .value {
+  top: calc(50% + 8px);
+}
+
+.below .value {
+  bottom: calc(50% + 8px);
+}
+
+.waterline {
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--sand);
+}
+
+.labels {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  text-align: center;
+  font-size: 15px;
+}
+
+.figure figcaption {
+  font-size: 15px;
+  opacity: 0.8;
+}

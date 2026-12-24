@@ -1,0 +1,44 @@
+.hero {
+  height: 130vh;
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  gap: clamp(14px, 2.2vh, 24px);
+  padding: clamp(84px, 11.500vh, 140px) var(--gutter) 0;
+  color: var(--sand-light);
+  text-align: center;
+}
+
+.title {
+  font-size: clamp(44px, min(8.200vw, 12.500vh), 132px);
+  line-height: 0.92;
+}
+
+.rest {
+  display: grid;
+  justify-items: center;
+  gap: clamp(16px, 2.4vh, 26px);
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 0.9s 1.2s, translate 1s var(--ease) 1.2s;
+}
+
+.shown {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.rest p {
+  max-width: 50ch;
+  font-size: clamp(16px, 1.350vw, 19px);
+  text-wrap: balance;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}

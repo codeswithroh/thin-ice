@@ -1,0 +1,64 @@
+.chart {
+  width: 100%;
+  min-width: 0;
+}
+
+.chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.rule {
+  stroke: currentColor;
+  opacity: 0.18;
+}
+
+.tick {
+  fill: currentColor;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.line,
+.active {
+  cursor: pointer;
+}
+
+.line path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  opacity: 0.38;
+  transition: opacity 0.2s, d 0.6s var(--ease);
+}
+
+.line text {
+  fill: currentColor;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+.active path {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 3.500;
+  transition: d 0.6s var(--ease);
+}
+
+.active circle {
+  fill: var(--signal);
+  transition: cy 0.6s var(--ease);
+}
+
+.active text {
+  fill: currentColor;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.line .hit,
+.active .hit {
+  stroke: transparent;
+  stroke-width: 20;
+  opacity: 1;
+}

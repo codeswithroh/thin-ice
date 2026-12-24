@@ -1,0 +1,47 @@
+.word {
+  display: inline-block;
+  opacity: 0;
+  transform-origin: 0 100%;
+  will-change: transform, opacity;
+}
+
+.arc {
+  display: grid;
+}
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 0.24em;
+}
+
+.group {
+  display: inline-flex;
+}
+
+.letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translate(calc(var(--offset) * 1.4em), calc(1.5em + var(--offset) * var(--offset) * 1.3em)) rotate(calc(var(--offset) * 26deg)) scale(0.7);
+  filter: blur(7px);
+  transition:
+    transform 1.3s var(--ease) var(--delay),
+    opacity 0.8s ease-out var(--delay),
+    filter 0.9s ease-out var(--delay);
+}
+
+.shown .letter {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word,
+  .letter {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none;
+  }
+}

@@ -1,0 +1,21 @@
+:root {
+  --blue: #0b3aa8;
+  --blue-deep: #07256f;
+  --blue-night: #041545;
+  --blue-soft: #4d75cf;
+  --sand: #efe1c6;
+  --sand-light: #f8f0df;
+  --sand-deep: #dfccaa;
+  --ink: #0a1330;
+  --signal: #f0481c;
+  --signal-soft: #ffb59b;
+  --line: color-mix(in srgb, var(--blue) 22%, transparent);
+  --line-inverse: color-mix(in srgb, var(--sand) 24%, transparent);
+  --muted: color-mix(in srgb, var(--blue) 72%, var(--sand));
+  --sans: 'Host Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  --serif: 'Newsreader Variable', Georgia, serif;
+  --radius: 6px;
+  --radius-large: 12px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(18px, 3.4vw, 52px);
+}
