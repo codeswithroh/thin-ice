@@ -1,0 +1,90 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/forecast/Matchup.kt</file>
+  <line>46</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.forecast</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.forecast.Matchup double[] reach(int bestOf)" />
+  <problem_class id="DestructingShortFormNameMismatch" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Declaration name mismatch in destructuring declaration</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(score, _)</highlighted_element>
+  <language>kotlin</language>
+  <offset>23</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/planner/PressurePlanner.kt</file>
+  <line>22</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.planner</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.planner.PressurePlanner gg.thinice.planner.Squeeze squeeze(int index, int depth)" />
+  <problem_class id="DestructingShortFormNameMismatch" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Declaration name mismatch in destructuring declaration</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(_, result)</highlighted_element>
+  <language>kotlin</language>
+  <offset>31</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/planner/PressurePlanner.kt</file>
+  <line>23</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.planner</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.planner.PressurePlanner gg.thinice.planner.Squeeze squeeze(int index, int depth)" />
+  <problem_class id="DestructingShortFormNameMismatch" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Declaration name mismatch in destructuring declaration</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(_, result)</highlighted_element>
+  <language>kotlin</language>
+  <offset>27</offset>
+  <length>11</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>182</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.StudyKt java.util.List&lt;gg.thinice.tools.SeatCheck&gt; checkSeries(gg.thinice.tools.SeriesSnapshot snapshot)" />
+  <problem_class id="DestructingShortFormNameMismatch" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Declaration name mismatch in destructuring declaration</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(number, game)</highlighted_element>
+  <language>kotlin</language>
+  <offset>71</offset>
+  <length>14</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>224</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.StudyKt void main()" />
+  <problem_class id="DestructingShortFormNameMismatch" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Declaration name mismatch in destructuring declaration</problem_class>
+  <description>Declaration name mismatch in destructuring declaration</description>
+  <highlighted_element>report</highlighted_element>
+  <language>kotlin</language>
+  <offset>9</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>224</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.StudyKt void main()" />
+  <problem_class id="DestructingShortFormNameMismatch" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Declaration name mismatch in destructuring declaration</problem_class>
+  <description>Declaration name mismatch in destructuring declaration</description>
+  <highlighted_element>elapsed</highlighted_element>
+  <language>kotlin</language>
+  <offset>17</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>227</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.StudyKt void main()" />
+  <problem_class id="DestructingShortFormNameMismatch" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Declaration name mismatch in destructuring declaration</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(late, early)</highlighted_element>
+  <language>kotlin</language>
+  <offset>12</offset>
+  <length>13</length>
+</problem>
+</problems>

@@ -1,0 +1,15 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/model/ArchiveFormat.kt</file>
+  <line>25</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.model</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.model.ArchiveFormat java.lang.String writeGame(gg.thinice.model.Game game)" />
+  <problem_class id="CollectionConcatenationToBuildCollection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Collection concatenation can be converted to collection builder</problem_class>
+  <description>Collection concatenation can be converted to collection builder</description>
+  <highlighted_element>listOf(it.team) + it.players + it.picks + it.bans</highlighted_element>
+  <language>kotlin</language>
+  <offset>43</offset>
+  <length>49</length>
+</problem>
+</problems>

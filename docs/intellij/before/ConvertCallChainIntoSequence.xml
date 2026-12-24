@@ -1,0 +1,28 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/planner/PressurePlanner.kt</file>
+  <line>18</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.planner</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.planner.PressurePlanner gg.thinice.planner.Squeeze squeeze(int index, int depth)" />
+  <problem_class id="ConvertCallChainIntoSequence" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Call chain on collection could be converted into 'Sequence' to improve performance</problem_class>
+  <description>Call chain on a collection could be converted into 'Sequence' to improve performance</description>
+  <highlighted_element>filter</highlighted_element>
+  <language>kotlin</language>
+  <offset>17</offset>
+  <length>6</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/planner/PracticePlanner.kt</file>
+  <line>40</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.planner</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.planner.PracticePlanner java.util.List&lt;gg.thinice.planner.PracticeChoice&gt; optionsFor(int index, gg.thinice.forecast.Seat seat, gg.thinice.forecast.Outlook outlook)" />
+  <problem_class id="ConvertCallChainIntoSequence" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Call chain on collection could be converted into 'Sequence' to improve performance</problem_class>
+  <description>Call chain on a collection could be converted into 'Sequence' to improve performance</description>
+  <highlighted_element>filter</highlighted_element>
+  <language>kotlin</language>
+  <offset>13</offset>
+  <length>6</length>
+</problem>
+</problems>

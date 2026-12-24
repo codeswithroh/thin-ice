@@ -1,0 +1,156 @@
+<div align="center">
+
+<a href="https://thin-ice-seven.vercel.app"><img src="docs/images/banner.jpg" alt="Thin Ice: a lone player standing on cracking ice under the words Game five is played on thin ice" width="100%"></a>
+
+<h1>Thin Ice</h1>
+
+<p><strong>A scrim planner for games 3 to 5 of a Fearless League of Legends series.</strong><br>
+See who runs out of champions, when it happens, and what to practise before it does.</p>
+
+[![Live demo](https://img.shields.io/badge/live_demo-open-0b3aa8?style=flat-square)](https://thin-ice-seven.vercel.app)
+[![Checks](https://github.com/codeswithroh/thin-ice/actions/workflows/checks.yml/badge.svg)](https://github.com/codeswithroh/thin-ice/actions/workflows/checks.yml)
+[![Kotlin 2.5](https://img.shields.io/badge/Kotlin_Multiplatform-2.5-07256f?style=flat-square&logo=kotlin&logoColor=white)](engine)
+[![Inspected with IntelliJ IDEA](https://img.shields.io/badge/inspected_with-IntelliJ_IDEA-041545?style=flat-square&logo=intellijidea&logoColor=white)](docs/intellij)
+[![MIT licence](https://img.shields.io/badge/licence-MIT-f0481c?style=flat-square)](LICENSE)
+
+[Open the planner](https://thin-ice-seven.vercel.app/plan) · [How it works](docs/METHODOLOGY.md) · [How it was built](AI_SHOWCASE.md)
+
+</div>
+
+## Contents
+
+- [The problem](#the-problem)
+- [What you can do with it](#what-you-can-do-with-it)
+- [Does it work?](#does-it-work)
+- [How it fits together](#how-it-fits-together)
+- [Run it yourself](#run-it-yourself)
+- [Project layout](#project-layout)
+- [Limits](#limits)
+- [Credits and licence](#credits-and-licence)
+
+## The problem
+
+In Fearless Draft, a champion picked once is gone for the rest of the series. By game 5, forty champions are off the table and players are pushed onto picks they have barely touched on stage.
+
+We call that a **thin pick**: a champion the player has used in fewer than five pro games since January 2025.
+
+| | Game 1 | Game 2 | Game 3 | Game 4 | Game 5 |
+|---|---|---|---|---|---|
+| Teams with two or more thin picks | 33% | 40% | 49% | 59% | 76% |
+
+In games 3 to 5, each extra thin pick a team drafted went with **3.4 fewer points of win chance** (95% interval 0.7 to 6.0, 632 games), after allowing for team strength and the series score. In games 1 and 2 there was no measurable effect. This is an association in past results, not proof of cause.
+
+A team has a handful of scrim blocks before a series. Thin Ice helps decide who should spend them on what.
+
+## What you can do with it
+
+<img src="docs/images/planner.gif" alt="Stepping from game 1 to game 5 while the ice under each player gets thinner, then opening one player's champion pool" width="100%">
+
+**Ice.** Step through the series and watch the ice thin under each player. Click a player to see their pool, log scrims, rule a champion out or swap in a substitute.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/scrims.jpg" alt="A staircase of falling risk above six ranked practice cards"></td>
+<td width="50%"><img src="docs/images/them.jpg" alt="The opposing five on the ice with two of the top laner's champions struck out"></td>
+</tr>
+<tr>
+<td><strong>Scrims.</strong> Set how many blocks you have. The plan ranks player and champion pairs by how much late-series risk each block removes, and names the picks to leave alone.</td>
+<td><strong>Them.</strong> Take champions away from an opponent and see how much thinner their late games get.</td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/images/record.jpg" alt="A past Cloud9 series with every draft shown against the plan made before it"></td>
+</tr>
+<tr>
+<td colspan="2"><strong>Record.</strong> Replay any past series. The plan is rebuilt using only games played before it, then set beside what was drafted.</td>
+</tr>
+</table>
+
+Every plan lives in its link, so a coach can send the exact view to a player.
+
+## Does it work?
+
+The forecast was tested on 240 series played since March 2026, replayed in order so it never saw the future.
+
+| Test | Thin Ice | Comparison |
+|---|---|---|
+| Error on 3,509 late picks (Brier score, lower is better) | **0.182** | 0.221 using the average for that game number |
+| Late thin picks found by a list of 5 champions per player | **55.0%** | 51.5% by listing the most popular unpractised champions |
+| Late thin picks found by an 8-block team plan | **25.2%** | 23.9% by the same popularity rule |
+
+The strong result is the first row: when it says 60%, it happens about 60% of the time. The practice list beats "learn what is popular" by a small margin, and we would rather say so. Two decay settings were chosen partly on 2026 data, so treat the test as slightly optimistic. The full method is in [METHODOLOGY.md](docs/METHODOLOGY.md).
+
+**One real series.** Before Cloud9 met FURIA at Worlds on October 16, 2026, the plan's first suggestion was Tactical on Ziggs, a champion they had played four times. They drafted it in game 4. [See the replay](https://thin-ice-seven.vercel.app/plan?team=51&against=53&view=record&series=2432).
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  L[Leaguepedia match records] -->|ingest, JVM| A[(archive.txt<br>5,977 games)]
+  A -->|study, JVM| S[study.json]
+  subgraph K [One Kotlin engine]
+    F[Forecast] --> P[Practice planner]
+    F --> Q[Pressure planner]
+  end
+  A --> K
+  K -->|compiled to JavaScript| W[Web Worker]
+  W --> U[React planner]
+  S --> U
+```
+
+The model is written once in Kotlin Multiplatform. On the JVM it replays every series to measure itself. Compiled to JavaScript, the same code plans your series in the browser. There is no server, so nothing a coach types leaves their machine.
+
+## Run it yourself
+
+You need Node 22 or newer. The compiled engine is in the repository, so the web app runs without a JDK.
+
+```bash
+git clone https://github.com/codeswithroh/thin-ice.git
+cd thin-ice/web
+npm install
+npm run dev
+```
+
+To work on the engine, open the root folder in IntelliJ IDEA or use JDK 21:
+
+```bash
+./gradlew :engine:allTests
+./gradlew :engine:study
+./gradlew :engine:syncWeb
+```
+
+| Command | What it does |
+|---|---|
+| `./gradlew :engine:allTests` | Runs the engine tests on the JVM and Node |
+| `./gradlew :engine:study` | Replays all 2,480 series and rewrites `data/study.json` (about 15 seconds) |
+| `./gradlew :engine:caseStudy` | Rebuilds the landing page example |
+| `./gradlew :engine:syncWeb` | Compiles the engine and its TypeScript types into the web app |
+| `IDEA_HOME=... scripts/inspect.sh` | Runs IntelliJ IDEA's inspections and format check from the command line |
+| `npm test` in `web` | Checks that the JavaScript engine repeats the JVM result |
+
+## Project layout
+
+```text
+engine/src/commonMain   forecast, planners and views shared by every target
+engine/src/jvmMain      data ingest, the study and the case study
+engine/src/jsMain       the small API the web app calls
+data/                   packed match archive and generated results
+web/src/ice             the WebGL ice
+web/src/landing         landing page
+web/src/planner         the four planner views
+docs/                   method, IntelliJ reports and images
+```
+
+## Limits
+
+- It knows pro games, not scrims or solo queue. A player may be better prepared than their record shows, which is why you can log scrims.
+- It judges experience, not matchups or team compositions.
+- New players and freshly changed champions have little history, so their forecasts are rougher.
+- "Five games" is a cut-off we chose. The measured drop is largest at zero to two games.
+
+## Credits and licence
+
+Built by [Rohit Purkait](https://github.com/codeswithroh) for the Sky's the Limit hackathon.
+
+Code is under the [MIT licence](LICENSE). Match data comes from [Leaguepedia](https://lol.fandom.com) under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), and `data/archive.txt` is shared under the same terms. Champion portraits come from Riot's Data Dragon.
+
+Thin Ice isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games and all associated properties are trademarks or registered trademarks of Riot Games, Inc.

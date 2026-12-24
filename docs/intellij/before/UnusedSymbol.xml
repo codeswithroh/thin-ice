@@ -1,0 +1,839 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/CaseStudy.kt</file>
+  <line>18</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.CaseStudyView CaseStudyView(int series, gg.thinice.view.BriefView brief, java.util.Map&lt;java.lang.Integer,java.lang.String&gt; champions, java.util.Map&lt;java.lang.Integer,java.lang.String&gt; players, java.util.Map&lt;java.lang.Integer,java.lang.String&gt; teams)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;series&quot; is never used</description>
+  <highlighted_element>series</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/CaseStudy.kt</file>
+  <line>19</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.CaseStudyView CaseStudyView(int series, gg.thinice.view.BriefView brief, java.util.Map&lt;java.lang.Integer,java.lang.String&gt; champions, java.util.Map&lt;java.lang.Integer,java.lang.String&gt; players, java.util.Map&lt;java.lang.Integer,java.lang.String&gt; teams)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;brief&quot; is never used</description>
+  <highlighted_element>brief</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/CaseStudy.kt</file>
+  <line>20</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.CaseStudyView CaseStudyView(int series, gg.thinice.view.BriefView brief, java.util.Map&lt;java.lang.Integer,java.lang.String&gt; champions, java.util.Map&lt;java.lang.Integer,java.lang.String&gt; players, java.util.Map&lt;java.lang.Integer,java.lang.String&gt; teams)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;champions&quot; is never used</description>
+  <highlighted_element>champions</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/CaseStudy.kt</file>
+  <line>21</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.CaseStudyView CaseStudyView(int series, gg.thinice.view.BriefView brief, java.util.Map&lt;java.lang.Integer,java.lang.String&gt; champions, java.util.Map&lt;java.lang.Integer,java.lang.String&gt; players, java.util.Map&lt;java.lang.Integer,java.lang.String&gt; teams)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;players&quot; is never used</description>
+  <highlighted_element>players</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/model/Archive.kt</file>
+  <line>26</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.model</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.model.Game java.util.List&lt;java.lang.Integer&gt; getBans()" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;bans&quot; is never used</description>
+  <highlighted_element>bans</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jsMain/kotlin/gg/thinice/ThinIce.kt</file>
+  <line>14</line>
+  <module>thin-ice.engine.jsMain</module>
+  <package>gg.thinice</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/engine/src/jsMain/kotlin/gg/thinice/ThinIce.kt" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;directoryJson&quot; is never used</description>
+  <highlighted_element>directoryJson</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jsMain/kotlin/gg/thinice/ThinIce.kt</file>
+  <line>16</line>
+  <module>thin-ice.engine.jsMain</module>
+  <package>gg.thinice</package>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/engine/src/jsMain/kotlin/gg/thinice/ThinIce.kt" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Function &quot;briefJson&quot; is never used</description>
+  <highlighted_element>briefJson</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>57</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ForecastCheck ForecastCheck(int series, int picks, java.util.List&lt;gg.thinice.tools.CalibrationBin&gt; bins, double error, double baselineError, int thinPicks, gg.thinice.tools.PlanCheck playerList, gg.thinice.tools.PlanCheck teamPlan)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;series&quot; is never used</description>
+  <highlighted_element>series</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>58</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ForecastCheck ForecastCheck(int series, int picks, java.util.List&lt;gg.thinice.tools.CalibrationBin&gt; bins, double error, double baselineError, int thinPicks, gg.thinice.tools.PlanCheck playerList, gg.thinice.tools.PlanCheck teamPlan)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;picks&quot; is never used</description>
+  <highlighted_element>picks</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>59</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ForecastCheck ForecastCheck(int series, int picks, java.util.List&lt;gg.thinice.tools.CalibrationBin&gt; bins, double error, double baselineError, int thinPicks, gg.thinice.tools.PlanCheck playerList, gg.thinice.tools.PlanCheck teamPlan)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;bins&quot; is never used</description>
+  <highlighted_element>bins</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>61</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ForecastCheck ForecastCheck(int series, int picks, java.util.List&lt;gg.thinice.tools.CalibrationBin&gt; bins, double error, double baselineError, int thinPicks, gg.thinice.tools.PlanCheck playerList, gg.thinice.tools.PlanCheck teamPlan)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;baselineError&quot; is never used</description>
+  <highlighted_element>baselineError</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>62</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ForecastCheck ForecastCheck(int series, int picks, java.util.List&lt;gg.thinice.tools.CalibrationBin&gt; bins, double error, double baselineError, int thinPicks, gg.thinice.tools.PlanCheck playerList, gg.thinice.tools.PlanCheck teamPlan)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;thinPicks&quot; is never used</description>
+  <highlighted_element>thinPicks</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>63</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ForecastCheck ForecastCheck(int series, int picks, java.util.List&lt;gg.thinice.tools.CalibrationBin&gt; bins, double error, double baselineError, int thinPicks, gg.thinice.tools.PlanCheck playerList, gg.thinice.tools.PlanCheck teamPlan)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;playerList&quot; is never used</description>
+  <highlighted_element>playerList</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>64</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ForecastCheck ForecastCheck(int series, int picks, java.util.List&lt;gg.thinice.tools.CalibrationBin&gt; bins, double error, double baselineError, int thinPicks, gg.thinice.tools.PlanCheck playerList, gg.thinice.tools.PlanCheck teamPlan)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;teamPlan&quot; is never used</description>
+  <highlighted_element>teamPlan</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>50</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.CalibrationBin CalibrationBin(double forecast, double observed, int picks)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;forecast&quot; is never used</description>
+  <highlighted_element>forecast</highlighted_element>
+  <language>kotlin</language>
+  <offset>25</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>50</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.CalibrationBin CalibrationBin(double forecast, double observed, int picks)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;observed&quot; is never used</description>
+  <highlighted_element>observed</highlighted_element>
+  <language>kotlin</language>
+  <offset>47</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>50</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.CalibrationBin CalibrationBin(double forecast, double observed, int picks)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;picks&quot; is never used</description>
+  <highlighted_element>picks</highlighted_element>
+  <language>kotlin</language>
+  <offset>69</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>44</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ThinByGame ThinByGame(int game, int teams, double average, double shareWithAny, double shareWithTwo)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;game&quot; is never used</description>
+  <highlighted_element>game</highlighted_element>
+  <language>kotlin</language>
+  <offset>21</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>44</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ThinByGame ThinByGame(int game, int teams, double average, double shareWithAny, double shareWithTwo)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;teams&quot; is never used</description>
+  <highlighted_element>teams</highlighted_element>
+  <language>kotlin</language>
+  <offset>36</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>44</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ThinByGame ThinByGame(int game, int teams, double average, double shareWithAny, double shareWithTwo)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;average&quot; is never used</description>
+  <highlighted_element>average</highlighted_element>
+  <language>kotlin</language>
+  <offset>52</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>44</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ThinByGame ThinByGame(int game, int teams, double average, double shareWithAny, double shareWithTwo)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;shareWithAny&quot; is never used</description>
+  <highlighted_element>shareWithAny</highlighted_element>
+  <language>kotlin</language>
+  <offset>73</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>44</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ThinByGame ThinByGame(int game, int teams, double average, double shareWithAny, double shareWithTwo)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;shareWithTwo&quot; is never used</description>
+  <highlighted_element>shareWithTwo</highlighted_element>
+  <language>kotlin</language>
+  <offset>99</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>70</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.StudyReport StudyReport(int games, int series, gg.thinice.tools.CostEstimate early, gg.thinice.tools.CostEstimate late, java.util.List&lt;gg.thinice.tools.ThinByGame&gt; thinByGame, java.util.List&lt;gg.thinice.tools.ExperienceStep&gt; experience, gg.thinice.tools.ForecastCheck forecast)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;series&quot; is never used</description>
+  <highlighted_element>series</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>71</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.StudyReport StudyReport(int games, int series, gg.thinice.tools.CostEstimate early, gg.thinice.tools.CostEstimate late, java.util.List&lt;gg.thinice.tools.ThinByGame&gt; thinByGame, java.util.List&lt;gg.thinice.tools.ExperienceStep&gt; experience, gg.thinice.tools.ForecastCheck forecast)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;early&quot; is never used</description>
+  <highlighted_element>early</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>72</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.StudyReport StudyReport(int games, int series, gg.thinice.tools.CostEstimate early, gg.thinice.tools.CostEstimate late, java.util.List&lt;gg.thinice.tools.ThinByGame&gt; thinByGame, java.util.List&lt;gg.thinice.tools.ExperienceStep&gt; experience, gg.thinice.tools.ForecastCheck forecast)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;late&quot; is never used</description>
+  <highlighted_element>late</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>73</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.StudyReport StudyReport(int games, int series, gg.thinice.tools.CostEstimate early, gg.thinice.tools.CostEstimate late, java.util.List&lt;gg.thinice.tools.ThinByGame&gt; thinByGame, java.util.List&lt;gg.thinice.tools.ExperienceStep&gt; experience, gg.thinice.tools.ForecastCheck forecast)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;thinByGame&quot; is never used</description>
+  <highlighted_element>thinByGame</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>74</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.StudyReport StudyReport(int games, int series, gg.thinice.tools.CostEstimate early, gg.thinice.tools.CostEstimate late, java.util.List&lt;gg.thinice.tools.ThinByGame&gt; thinByGame, java.util.List&lt;gg.thinice.tools.ExperienceStep&gt; experience, gg.thinice.tools.ForecastCheck forecast)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;experience&quot; is never used</description>
+  <highlighted_element>experience</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>75</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.StudyReport StudyReport(int games, int series, gg.thinice.tools.CostEstimate early, gg.thinice.tools.CostEstimate late, java.util.List&lt;gg.thinice.tools.ThinByGame&gt; thinByGame, java.util.List&lt;gg.thinice.tools.ExperienceStep&gt; experience, gg.thinice.tools.ForecastCheck forecast)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;forecast&quot; is never used</description>
+  <highlighted_element>forecast</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>53</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.PlanCheck PlanCheck(int size, double covered, double coveredByMeta)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;covered&quot; is never used</description>
+  <highlighted_element>covered</highlighted_element>
+  <language>kotlin</language>
+  <offset>35</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>53</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.PlanCheck PlanCheck(int size, double covered, double coveredByMeta)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;coveredByMeta&quot; is never used</description>
+  <highlighted_element>coveredByMeta</highlighted_element>
+  <language>kotlin</language>
+  <offset>56</offset>
+  <length>13</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>47</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ExperienceStep ExperienceStep(java.lang.String label, int picks, double points)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;picks&quot; is never used</description>
+  <highlighted_element>picks</highlighted_element>
+  <language>kotlin</language>
+  <offset>44</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>47</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.ExperienceStep ExperienceStep(java.lang.String label, int picks, double points)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;points&quot; is never used</description>
+  <highlighted_element>points</highlighted_element>
+  <language>kotlin</language>
+  <offset>60</offset>
+  <length>6</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>41</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.CostEstimate CostEstimate(int games, double pointsPerThinPick, double low, double high, double z)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;games&quot; is never used</description>
+  <highlighted_element>games</highlighted_element>
+  <language>kotlin</language>
+  <offset>23</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>41</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.CostEstimate CostEstimate(int games, double pointsPerThinPick, double low, double high, double z)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;pointsPerThinPick&quot; is never used</description>
+  <highlighted_element>pointsPerThinPick</highlighted_element>
+  <language>kotlin</language>
+  <offset>39</offset>
+  <length>17</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>41</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.CostEstimate CostEstimate(int games, double pointsPerThinPick, double low, double high, double z)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;low&quot; is never used</description>
+  <highlighted_element>low</highlighted_element>
+  <language>kotlin</language>
+  <offset>70</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>41</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.CostEstimate CostEstimate(int games, double pointsPerThinPick, double low, double high, double z)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;high&quot; is never used</description>
+  <highlighted_element>high</highlighted_element>
+  <language>kotlin</language>
+  <offset>87</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>41</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.CostEstimate CostEstimate(int games, double pointsPerThinPick, double low, double high, double z)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;z&quot; is never used</description>
+  <highlighted_element>z</highlighted_element>
+  <language>kotlin</language>
+  <offset>105</offset>
+  <length>1</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>81</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.PlayedGame PlayedGame(int winner, gg.thinice.view.DraftedPick[] picks)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;winner&quot; is never used</description>
+  <highlighted_element>winner</highlighted_element>
+  <language>kotlin</language>
+  <offset>21</offset>
+  <length>6</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>77</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.DraftedPick DraftedPick(int player, int role, int champion, int experience, int forecastRank)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;player&quot; is never used</description>
+  <highlighted_element>player</highlighted_element>
+  <language>kotlin</language>
+  <offset>22</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>77</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.DraftedPick DraftedPick(int player, int role, int champion, int experience, int forecastRank)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;role&quot; is never used</description>
+  <highlighted_element>role</highlighted_element>
+  <language>kotlin</language>
+  <offset>39</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>77</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.DraftedPick DraftedPick(int player, int role, int champion, int experience, int forecastRank)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;forecastRank&quot; is never used</description>
+  <highlighted_element>forecastRank</highlighted_element>
+  <language>kotlin</language>
+  <offset>94</offset>
+  <length>12</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>35</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SeatView SeatView(int player, int role, int games, java.lang.Double[] thin, java.lang.Double[] debut, double lateThin, gg.thinice.view.ChampionOutlook[] champions)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;player&quot; is never used</description>
+  <highlighted_element>player</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>36</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SeatView SeatView(int player, int role, int games, java.lang.Double[] thin, java.lang.Double[] debut, double lateThin, gg.thinice.view.ChampionOutlook[] champions)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;role&quot; is never used</description>
+  <highlighted_element>role</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>38</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SeatView SeatView(int player, int role, int games, java.lang.Double[] thin, java.lang.Double[] debut, double lateThin, gg.thinice.view.ChampionOutlook[] champions)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;thin&quot; is never used</description>
+  <highlighted_element>thin</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>39</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SeatView SeatView(int player, int role, int games, java.lang.Double[] thin, java.lang.Double[] debut, double lateThin, gg.thinice.view.ChampionOutlook[] champions)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;debut&quot; is never used</description>
+  <highlighted_element>debut</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>86</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.BriefView BriefView(double day, int bestOf, java.lang.Double[] reach, gg.thinice.view.SideView[] sides, gg.thinice.view.PracticeStep[] plan, gg.thinice.view.PracticeStep[] options, gg.thinice.view.SkipView[] skips, gg.thinice.view.SqueezeView[] squeezes, gg.thinice.view.PlayedGame[] played)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;day&quot; is never used</description>
+  <highlighted_element>day</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>88</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.BriefView BriefView(double day, int bestOf, java.lang.Double[] reach, gg.thinice.view.SideView[] sides, gg.thinice.view.PracticeStep[] plan, gg.thinice.view.PracticeStep[] options, gg.thinice.view.SkipView[] skips, gg.thinice.view.SqueezeView[] squeezes, gg.thinice.view.PlayedGame[] played)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;reach&quot; is never used</description>
+  <highlighted_element>reach</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>92</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.BriefView BriefView(double day, int bestOf, java.lang.Double[] reach, gg.thinice.view.SideView[] sides, gg.thinice.view.PracticeStep[] plan, gg.thinice.view.PracticeStep[] options, gg.thinice.view.SkipView[] skips, gg.thinice.view.SqueezeView[] squeezes, gg.thinice.view.PlayedGame[] played)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;skips&quot; is never used</description>
+  <highlighted_element>skips</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>5</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>103</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.PlayerView PlayerView(int id, java.lang.String name, int role, int team, int games, double lastDay)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;role&quot; is never used</description>
+  <highlighted_element>role</highlighted_element>
+  <language>kotlin</language>
+  <offset>52</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>103</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.PlayerView PlayerView(int id, java.lang.String name, int role, int team, int games, double lastDay)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;lastDay&quot; is never used</description>
+  <highlighted_element>lastDay</highlighted_element>
+  <language>kotlin</language>
+  <offset>98</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>68</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SqueezeView SqueezeView(int player, int role, java.lang.Integer[] champions, java.lang.Double[] ladder, java.lang.Double[][] thinByStep)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;player&quot; is never used</description>
+  <highlighted_element>player</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>69</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SqueezeView SqueezeView(int player, int role, java.lang.Integer[] champions, java.lang.Double[] ladder, java.lang.Double[][] thinByStep)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;role&quot; is never used</description>
+  <highlighted_element>role</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>71</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SqueezeView SqueezeView(int player, int role, java.lang.Integer[] champions, java.lang.Double[] ladder, java.lang.Double[][] thinByStep)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;ladder&quot; is never used</description>
+  <highlighted_element>ladder</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>72</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SqueezeView SqueezeView(int player, int role, java.lang.Integer[] champions, java.lang.Double[] ladder, java.lang.Double[][] thinByStep)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;thinByStep&quot; is never used</description>
+  <highlighted_element>thinByStep</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>26</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.ChampionOutlook ChampionOutlook(int champion, int experience, int scrims, int lastPlayedDaysAgo, java.lang.Double[] byGame, double lateChance)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;scrims&quot; is never used</description>
+  <highlighted_element>scrims</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>27</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.ChampionOutlook ChampionOutlook(int champion, int experience, int scrims, int lastPlayedDaysAgo, java.lang.Double[] byGame, double lateChance)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;lastPlayedDaysAgo&quot; is never used</description>
+  <highlighted_element>lastPlayedDaysAgo</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>17</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>63</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SkipView SkipView(int player, int role, int champion, boolean settled, int experience, double lateChance)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;player&quot; is never used</description>
+  <highlighted_element>player</highlighted_element>
+  <language>kotlin</language>
+  <offset>19</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>63</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SkipView SkipView(int player, int role, int champion, boolean settled, int experience, double lateChance)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;role&quot; is never used</description>
+  <highlighted_element>role</highlighted_element>
+  <language>kotlin</language>
+  <offset>36</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>63</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SkipView SkipView(int player, int role, int champion, boolean settled, int experience, double lateChance)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;settled&quot; is never used</description>
+  <highlighted_element>settled</highlighted_element>
+  <language>kotlin</language>
+  <offset>70</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>63</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SkipView SkipView(int player, int role, int champion, boolean settled, int experience, double lateChance)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;lateChance&quot; is never used</description>
+  <highlighted_element>lateChance</highlighted_element>
+  <language>kotlin</language>
+  <offset>113</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>51</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.PracticeStep PracticeStep(int player, int role, int champion, int experience, double lateChance, double before, double after, java.lang.Double[] thinAfter)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;player&quot; is never used</description>
+  <highlighted_element>player</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>52</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.PracticeStep PracticeStep(int player, int role, int champion, int experience, double lateChance, double before, double after, java.lang.Double[] thinAfter)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;role&quot; is never used</description>
+  <highlighted_element>role</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>55</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.PracticeStep PracticeStep(int player, int role, int champion, int experience, double lateChance, double before, double after, java.lang.Double[] thinAfter)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;lateChance&quot; is never used</description>
+  <highlighted_element>lateChance</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>58</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.PracticeStep PracticeStep(int player, int role, int champion, int experience, double lateChance, double before, double after, java.lang.Double[] thinAfter)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;thinAfter&quot; is never used</description>
+  <highlighted_element>thinAfter</highlighted_element>
+  <language>kotlin</language>
+  <offset>8</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>107</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SeriesView SeriesView(int index, double day, int event, int bestOf, java.lang.Integer[] teams, java.lang.Integer[] wins, java.lang.Integer[][] players)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;day&quot; is never used</description>
+  <highlighted_element>day</highlighted_element>
+  <language>kotlin</language>
+  <offset>37</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>107</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SeriesView SeriesView(int index, double day, int event, int bestOf, java.lang.Integer[] teams, java.lang.Integer[] wins, java.lang.Integer[][] players)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;wins&quot; is never used</description>
+  <highlighted_element>wins</highlighted_element>
+  <language>kotlin</language>
+  <offset>110</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>46</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SideView SideView(int team, double rating, gg.thinice.view.SeatView[] seats, java.lang.Integer[] bans)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;rating&quot; is never used</description>
+  <highlighted_element>rating</highlighted_element>
+  <language>kotlin</language>
+  <offset>34</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Views.kt</file>
+  <line>46</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.SideView SideView(int team, double rating, gg.thinice.view.SeatView[] seats, java.lang.Integer[] bans)" />
+  <problem_class id="UnusedSymbol" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused symbol</problem_class>
+  <description>Property &quot;bans&quot; is never used</description>
+  <highlighted_element>bans</highlighted_element>
+  <language>kotlin</language>
+  <offset>82</offset>
+  <length>4</length>
+</problem>
+</problems>

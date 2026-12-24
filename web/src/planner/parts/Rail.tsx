@@ -12,7 +12,7 @@ const ITEMS: Record<View, { label: string; icon: Icon }> = {
 }
 
 export const Rail = () => {
-  const { plan, update } = usePlanner()
+  const { plan, goTo } = usePlanner()
   return (
     <nav className={styles.rail} aria-label="Planner views">
       <Link href="/" className={styles.home} aria-label="Thin Ice home">
@@ -24,7 +24,7 @@ export const Rail = () => {
           const { label, icon: ViewIcon } = ITEMS[view]
           const active = plan.view === view
           return (
-            <button key={view} aria-current={active ? 'page' : undefined} onClick={() => update({ view })}>
+            <button key={view} aria-current={active ? 'page' : undefined} onClick={() => goTo(view)}>
               <ViewIcon size={25} weight={active ? 'fill' : 'duotone'} />
               {label}
             </button>

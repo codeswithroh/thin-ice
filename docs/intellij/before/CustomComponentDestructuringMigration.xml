@@ -1,0 +1,106 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/forecast/Matchup.kt</file>
+  <line>41</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.forecast</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.forecast.Matchup double[] reach(int bestOf)" />
+  <problem_class id="CustomComponentDestructuringMigration" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Position-based destructuring should use positional syntax</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(score, chance)</highlighted_element>
+  <language>kotlin</language>
+  <offset>38</offset>
+  <length>15</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/forecast/Ledger.kt</file>
+  <line>48</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.forecast</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.forecast.Ledger void recordRating(gg.thinice.model.Game game)" />
+  <problem_class id="CustomComponentDestructuringMigration" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Position-based destructuring should use positional syntax</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(first, second)</highlighted_element>
+  <language>kotlin</language>
+  <offset>12</offset>
+  <length>15</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/model/ArchiveFormat.kt</file>
+  <line>20</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.model</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.model.ArchiveFormat gg.thinice.model.Archive read(java.lang.String text)" />
+  <problem_class id="CustomComponentDestructuringMigration" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Position-based destructuring should use positional syntax</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(champions, players, teams, events)</highlighted_element>
+  <language>kotlin</language>
+  <offset>12</offset>
+  <length>35</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/model/ArchiveFormat.kt</file>
+  <line>47</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.model</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.model.ArchiveFormat gg.thinice.model.Game readGame(java.util.List&lt;java.lang.String&gt; fields)" />
+  <problem_class id="CustomComponentDestructuringMigration" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Position-based destructuring should use positional syntax</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(players, picks, bans)</highlighted_element>
+  <language>kotlin</language>
+  <offset>16</offset>
+  <length>22</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/commonMain/kotlin/gg/thinice/view/Directory.kt</file>
+  <line>20</line>
+  <module>thin-ice.engine.commonMain</module>
+  <package>gg.thinice.view</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.view.DirectoryKt gg.thinice.view.DirectoryView directoryOf(gg.thinice.model.Archive archive)" />
+  <problem_class id="CustomComponentDestructuringMigration" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Position-based destructuring should use positional syntax</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(team, series)</highlighted_element>
+  <language>kotlin</language>
+  <offset>33</offset>
+  <length>14</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>122</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.Replay java.util.List&lt;gg.thinice.tools.DraftRow&gt; rowsOf(gg.thinice.model.Series series, gg.thinice.forecast.Ledger ledger)" />
+  <problem_class id="CustomComponentDestructuringMigration" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Position-based destructuring should use positional syntax</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(first, second)</highlighted_element>
+  <language>kotlin</language>
+  <offset>16</offset>
+  <length>15</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>203</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.StudyKt gg.thinice.tools.ForecastCheck forecastCheck(java.util.List&lt;gg.thinice.tools.SeriesSnapshot&gt; snapshots, java.util.List&lt;gg.thinice.tools.DraftRow&gt; history)" />
+  <problem_class id="CustomComponentDestructuringMigration" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Position-based destructuring should use positional syntax</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(_, rows)</highlighted_element>
+  <language>kotlin</language>
+  <offset>59</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/engine/src/jvmMain/kotlin/gg/thinice/tools/Study.kt</file>
+  <line>143</line>
+  <module>thin-ice.engine.jvmMain</module>
+  <package>gg.thinice.tools</package>
+  <entry_point TYPE="method" FQNAME="gg.thinice.tools.StudyKt java.util.List&lt;gg.thinice.tools.ThinByGame&gt; thinByGame(java.util.List&lt;gg.thinice.tools.DraftRow&gt; rows)" />
+  <problem_class id="CustomComponentDestructuringMigration" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Position-based destructuring should use positional syntax</problem_class>
+  <description>Position-based destructuring should use square brackets</description>
+  <highlighted_element>(game, members)</highlighted_element>
+  <language>kotlin</language>
+  <offset>92</offset>
+  <length>15</length>
+</problem>
+</problems>

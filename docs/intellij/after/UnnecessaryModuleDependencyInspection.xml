@@ -1,0 +1,55 @@
+<problems>
+<problem>
+  <file>thin-ice.engine.jvmTest</file>
+  <module>thin-ice.engine.jvmTest</module>
+  <entry_point TYPE="module" FQNAME="thin-ice.engine.jvmTest" />
+  <problem_class id="UnnecessaryModuleDependencyInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unnecessary module dependency</problem_class>
+  <hints>
+    <hint value="thin-ice.engine.commonTest" />
+  </hints>
+  <description>Module 'thin-ice.engine.jvmTest' sources do not depend on module 'thin-ice.engine.commonTest' sources</description>
+  <highlighted_element />
+  <language />
+</problem><problem>
+  <file>thin-ice.engine.jvmTest</file>
+  <module>thin-ice.engine.jvmTest</module>
+  <entry_point TYPE="module" FQNAME="thin-ice.engine.jvmTest" />
+  <problem_class id="UnnecessaryModuleDependencyInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unnecessary module dependency</problem_class>
+  <hints>
+    <hint value="thin-ice.engine.jvmMain" />
+  </hints>
+  <description>Module 'thin-ice.engine.jvmTest' sources do not depend on module 'thin-ice.engine.jvmMain' sources</description>
+  <highlighted_element />
+  <language />
+</problem><problem>
+  <file>thin-ice.engine.jvmTest</file>
+  <module>thin-ice.engine.jvmTest</module>
+  <entry_point TYPE="module" FQNAME="thin-ice.engine.jvmTest" />
+  <problem_class id="UnnecessaryModuleDependencyInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unnecessary module dependency</problem_class>
+  <hints>
+    <hint value="thin-ice.engine.commonMain" />
+  </hints>
+  <description>Module 'thin-ice.engine.jvmTest' sources do not depend on module 'thin-ice.engine.commonMain' sources</description>
+  <highlighted_element />
+  <language />
+</problem><problem>
+  <file>thin-ice.engine.jsMain</file>
+  <module>thin-ice.engine.jsMain</module>
+  <entry_point TYPE="module" FQNAME="thin-ice.engine.jsMain" />
+  <problem_class id="UnnecessaryModuleDependencyInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unnecessary module dependency</problem_class>
+  <hints />
+  <description>Module 'thin-ice.engine.jsMain' does not depend on module 'thin-ice.engine.webMain'. Though 'thin-ice.engine.webMain' was not inspected for exported dependencies needed for scope 'Intersection of All and Directory 'src''</description>
+  <highlighted_element />
+  <language />
+</problem><problem>
+  <file>thin-ice.engine.jsMain</file>
+  <module>thin-ice.engine.jsMain</module>
+  <entry_point TYPE="module" FQNAME="thin-ice.engine.jsMain" />
+  <problem_class id="UnnecessaryModuleDependencyInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unnecessary module dependency</problem_class>
+  <hints>
+    <hint value="thin-ice.engine.commonMain" />
+  </hints>
+  <description>Module 'thin-ice.engine.jsMain' sources do not depend on module 'thin-ice.engine.commonMain' sources</description>
+  <highlighted_element />
+  <language />
+</problem></problems>

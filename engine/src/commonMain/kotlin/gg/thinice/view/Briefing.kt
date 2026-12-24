@@ -40,7 +40,13 @@ class Briefing(private val archive: Archive) {
                 .map { SkipView(exposure.seat(it.seat).player, it.seat, it.champion, it.reason == SkipReason.SETTLED, it.experience, it.lateChance) }
                 .toTypedArray(),
             squeezes = PressurePlanner(exposure, ROSTER_B).squeezes(SQUEEZE_DEPTH).map {
-                SqueezeView(exposure.seat(it.seat).player, it.seat - ROLES, it.champions.toTypedArray(), it.ladder.toTypedArray(), it.thinByStep.map(DoubleArray::toTypedArray).toTypedArray())
+                SqueezeView(
+                    exposure.seat(it.seat).player,
+                    it.seat - ROLES,
+                    it.champions.toTypedArray(),
+                    it.ladder.toTypedArray(),
+                    it.thinByStep.map(DoubleArray::toTypedArray).toTypedArray()
+                )
             }.toTypedArray(),
             played = replayed?.takeIf { it.teams.toSet() == request.teams.toSet() }?.let { playedGames(it, matchup, exposure) }.orEmpty().toTypedArray(),
         )
@@ -98,7 +104,16 @@ class Briefing(private val archive: Archive) {
 
     private fun stepView(choice: PracticeChoice, exposure: Exposure): PracticeStep {
         val seat = exposure.seat(choice.seat)
-        return PracticeStep(seat.player, seat.role, choice.champion, seat.experience[choice.champion], choice.lateChance, choice.before, choice.after, choice.thinAfter.toTypedArray())
+        return PracticeStep(
+            seat.player,
+            seat.role,
+            choice.champion,
+            seat.experience[choice.champion],
+            choice.lateChance,
+            choice.before,
+            choice.after,
+            choice.thinAfter.toTypedArray()
+        )
     }
 
     private fun recentPicks(seat: Seat, day: Double): Map<Int, Int> =

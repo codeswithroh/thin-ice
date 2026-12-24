@@ -42,3 +42,23 @@
   justify-content: center;
   gap: 8px;
 }
+
+@media (max-height: 800px) and (min-width: 760px) {
+  .content {
+    gap: 10px;
+    padding-top: 74px;
+  }
+
+  .title {
+    font-size: clamp(40px, min(7.600vw, 11vh), 90px);
+  }
+
+  .rest {
+    gap: 14px;
+  }
+
+  .rest p {
+    max-width: 74ch;
+    font-size: 17px;
+  }
+}

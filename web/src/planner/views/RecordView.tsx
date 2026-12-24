@@ -1,10 +1,11 @@
-import { ClockCounterClockwiseIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, ClockCounterClockwiseIcon } from '@phosphor-icons/react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Calibration } from '@/charts/Calibration'
 import { DraftBoard } from '@/charts/DraftBoard'
 import { percent, shortDate } from '@/lib/format'
 import { isThin } from '@/lib/game'
 import { study } from '@/lib/study'
+import { Button } from '@/ui/Button'
 import { Segmented } from '@/ui/Segmented'
 import { usePlanner } from '../state/PlannerContext'
 import { PLANNING_AHEAD } from '../state/usePlan'
@@ -93,6 +94,9 @@ export const RecordView = ({ brief }: ReadyViewProps) => {
           ) : (
             <p>It ended before game 3, so there is nothing late to check.</p>
           )}
+          <Button onClick={() => update({ view: 'practice' })}>
+            Open that week’s plan <ArrowRightIcon weight="bold" />
+          </Button>
           <p className={styles.sealed}>
             <ClockCounterClockwiseIcon weight="bold" /> Every number here uses only games played before {shortDate(brief.day)}.
           </p>
