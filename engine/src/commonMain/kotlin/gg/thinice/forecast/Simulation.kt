@@ -45,6 +45,8 @@ class Simulation(private val matchup: Matchup, private val runs: Int, seed: Int)
         return Outlook(thin, shares, open)
     }
 
+    fun picksIn(game: Int): List<Int> = picks.slice(slot(0, game) until slot(0, game + 1))
+
     fun thinByGame(seatIndex: Int, route: Route): DoubleArray = walk(seatIndex, route, null)
 
     private fun walk(seatIndex: Int, route: Route, onChance: ((Int, Int, Double) -> Unit)?): DoubleArray {

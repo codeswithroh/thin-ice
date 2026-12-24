@@ -7,6 +7,7 @@ import gg.thinice.model.Library
 import gg.thinice.model.readRecords
 import gg.thinice.view.BriefRequest
 import gg.thinice.view.Briefing
+import gg.thinice.view.ChallengeRequest
 import gg.thinice.view.directoryOf
 import kotlinx.serialization.json.Json
 
@@ -20,6 +21,8 @@ class ThinIce(archiveText: String, seasonJson: String, secondDivision: String) {
     fun briefJson(requestJson: String): String = Json.encodeToString(briefing.brief(requestOf(requestJson)))
 
     fun forecastJson(requestJson: String): String = Json.encodeToString(briefing.forecast(requestOf(requestJson)))
+
+    fun challengeJson(requestJson: String): String = Json.encodeToString(briefing.challenge(Json.decodeFromString<ChallengeRequest>(requestJson)))
 
     fun update(gamesJson: String, fixturesJson: String) {
         library.update(readRecords<List<GameRecord>>(gamesJson), readRecords<List<FixtureRecord>>(fixturesJson))

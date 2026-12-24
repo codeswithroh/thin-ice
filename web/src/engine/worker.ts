@@ -1,5 +1,5 @@
 import { ThinIce } from '@engine'
-import type { BriefRequest, BriefView, DirectoryView, ForecastView } from '@engine'
+import type { BriefRequest, BriefView, ChallengeRequest, ChallengeView, DirectoryView, ForecastView } from '@engine'
 import archiveUrl from '@data/archive.txt?url'
 import season from '@data/season.json?raw'
 import secondDivision from '@data/second-division.txt?raw'
@@ -8,9 +8,10 @@ export type Call = { id: number } & (
   | { kind: 'directory' }
   | { kind: 'brief'; request: BriefRequest }
   | { kind: 'forecast'; request: BriefRequest }
+  | { kind: 'challenge'; request: ChallengeRequest }
   | { kind: 'update'; games: string; fixtures: string }
 )
-export type Reply = { id: number; result: DirectoryView | BriefView | ForecastView } | { id: number; error: string }
+export type Reply = { id: number; result: DirectoryView | BriefView | ForecastView | ChallengeView } | { id: number; error: string }
 
 const loadEngine = async () => {
   const response = await fetch(archiveUrl)
@@ -30,6 +31,8 @@ const run = (ready: ThinIce, call: Call) => {
       return JSON.parse(ready.briefJson(JSON.stringify(call.request)))
     case 'forecast':
       return JSON.parse(ready.forecastJson(JSON.stringify(call.request)))
+    case 'challenge':
+      return JSON.parse(ready.challengeJson(JSON.stringify(call.request)))
     case 'update':
       ready.update(call.games, call.fixtures)
       return readDirectory(ready)

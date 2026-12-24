@@ -5,6 +5,7 @@ export declare class ThinIce {
     directoryJson(): string;
     briefJson(requestJson: string): string;
     forecastJson(requestJson: string): string;
+    challengeJson(requestJson: string): string;
     update(gamesJson: string, fixturesJson: string): void;
 }
 export declare namespace ThinIce {
@@ -339,6 +340,61 @@ export declare namespace GameCheck {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
     namespace $metadata$ {
         const constructor: abstract new () => GameCheck;
+    }
+}
+export declare class ChallengeRequest {
+    constructor(brief: BriefRequest, seat: number, seed: number, bans: Array<Array<number>>, held: Array<number>, odds?: boolean);
+    get brief(): BriefRequest;
+    get seat(): number;
+    get seed(): number;
+    get bans(): Array<Array<number>>;
+    get held(): Array<number>;
+    get odds(): boolean;
+}
+export declare namespace ChallengeRequest {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => ChallengeRequest;
+    }
+}
+export declare class RoundView {
+    constructor(risk: number, champion: number, experience: number, fell: boolean, picks: Array<number>);
+    get risk(): number;
+    get champion(): number;
+    get experience(): number;
+    get fell(): boolean;
+    get picks(): Array<number>;
+}
+export declare namespace RoundView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => RoundView;
+    }
+}
+export declare class TargetView {
+    constructor(champion: number, experience: number, chance: number, riskIfBanned: number);
+    get champion(): number;
+    get experience(): number;
+    get chance(): number;
+    get riskIfBanned(): number;
+}
+export declare namespace TargetView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => TargetView;
+    }
+}
+export declare class ChallengeView {
+    constructor(rounds: Array<RoundView>, risk: number, targets: Array<TargetView>, fallChance: number);
+    get rounds(): Array<RoundView>;
+    get risk(): number;
+    get targets(): Array<TargetView>;
+    get fallChance(): number;
+}
+export declare namespace ChallengeView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => ChallengeView;
     }
 }
 export declare class DirectoryView {

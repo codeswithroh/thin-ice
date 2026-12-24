@@ -18,13 +18,14 @@ See who runs out of champions, when it happens, and what to practise before it d
 [![Built with IntelliJ IDEA](https://img.shields.io/badge/built_with-IntelliJ_IDEA-041545?style=flat-square&logo=intellijidea&logoColor=white)](AI_SHOWCASE.md)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-f0481c?style=flat-square)](LICENSE)
 
-[Open the planner](https://thin-ice-seven.vercel.app/plan) · [How it works](docs/METHODOLOGY.md) · [How it was built](AI_SHOWCASE.md)
+[Break the ice in 30 seconds](https://thin-ice-seven.vercel.app/break) · [Open the planner](https://thin-ice-seven.vercel.app/plan) · [How it works](docs/METHODOLOGY.md) · [How it was built](AI_SHOWCASE.md)
 
 </div>
 
 ## Contents
 
 - [The problem](#the-problem)
+- [Try it in 30 seconds](#try-it-in-30-seconds)
 - [What you can do with it](#what-you-can-do-with-it)
 - [Does it work?](#does-it-work)
 - [How it fits together](#how-it-fits-together)
@@ -41,15 +42,25 @@ We call that a **thin pick**: a champion the player has used in fewer than five 
 
 | | Game 1 | Game 2 | Game 3 | Game 4 | Game 5 |
 |---|---|---|---|---|---|
-| Teams with two or more thin picks | 33% | 40% | 49% | 59% | 76% |
+| Teams with two or more thin picks | 33% | 39% | 49% | 59% | 76% |
 
-In games 3 to 5, each extra thin pick a team drafted went with **3.4 fewer points of win chance** (95% interval 0.7 to 6.0, 632 games), after allowing for team strength and the series score. In games 1 and 2 there was no measurable effect. This is an association in past results, not proof of cause.
+In games 3 to 5, each extra thin pick a team drafted went with **3.4 fewer points of win chance** (95% interval 0.7 to 6.0, 633 games), after allowing for team strength and the series score. In games 1 and 2 there was no measurable effect. This is an association in past results, not proof of cause.
 
 A team has a handful of scrim blocks before a series. Thin Ice helps decide who should spend them on what.
+
+## Try it in 30 seconds
+
+<img src="docs/images/challenge.gif" alt="Banning a Cloud9 player's champions until the ice breaks, then adding ten scrims and watching the risk fall" width="100%">
+
+[Pick a Cloud9 player and ban two champions a game](https://thin-ice-seven.vercel.app/break) until they are pushed onto something they have barely played. Then give them ten scrims, replay the same bans 200 times and see how often they still fall through. No sign-up, no set-up.
 
 ## What you can do with it
 
 <img src="docs/images/planner.gif" alt="Stepping from game 1 to game 5 while the ice under each player gets thinner, then opening one player's champion pool" width="100%">
+
+**Season.** Every announced 2027 lineup is loaded, and matches on the calendar have a forecast before they are played. When you open the app it asks Leaguepedia for new games and dates, adds them, and counts its own forecasts against what was drafted.
+
+<img src="docs/images/season.jpg" alt="Upcoming 2027 matches, each with rising bars of expected thin picks for both teams" width="100%">
 
 **Ice.** Step through the series and watch the ice thin under each player. Click a player to see their pool, log scrims, rule a champion out or swap in a substitute.
 
@@ -89,8 +100,8 @@ The forecast was tested on 240 series played since March 2026, replayed in order
 | Test | Thin Ice | Comparison |
 |---|---|---|
 | Error on 3,509 late picks (Brier score, lower is better) | **0.182** | 0.221 using the average for that game number |
-| Late thin picks found by a list of 5 champions per player | **57.2%** | 53.5% by listing the most popular unpractised champions |
-| Late thin picks found by a team plan of 8 champions | **27.8%** | 25.1% by the same popularity rule |
+| Late thin picks found by a list of 5 champions per player | **57.1%** | 53.4% by listing the most popular unpractised champions |
+| Late thin picks found by a team plan of 8 champions | **27.9%** | 25.2% by the same popularity rule |
 
 The strong result is the first row: forecasts and results stay close across the range, though thin picks happened about 3 points more often than forecast. The practice list beats "learn what is popular" by a modest margin, and we would rather say so. The settings were fitted on series before March 2026 and tested on the ones after. The full method is in [METHODOLOGY.md](docs/METHODOLOGY.md).
 
@@ -109,12 +120,14 @@ flowchart LR
     P --> D[Scrim scheduler]
   end
   A --> K
+  R[2027 lineups and<br>second-division records] --> K
+  X[New games and dates<br>from Leaguepedia] -->|when you open the app| K
   K -->|compiled to JavaScript| W[Web Worker]
   W --> U[React planner]
   S --> U
 ```
 
-The model is written once in Kotlin Multiplatform. On the JVM it replays every series to measure itself. Compiled to JavaScript, the same code plans your series in the browser. There is no server, so nothing a coach types leaves their machine.
+The model is written once in Kotlin Multiplatform. On the JVM it replays every series to measure itself. Compiled to JavaScript, the same code plans your series in the browser. There is no server of ours, so nothing a coach types leaves their machine. The only request the app makes for data is to Leaguepedia, for new results and dates.
 
 ## Run it yourself
 
@@ -153,7 +166,8 @@ engine/src/jsMain       the small API the web app calls
 data/                   packed match archive and generated results
 web/src/ice             the WebGL ice
 web/src/landing         landing page
-web/src/planner         the five planner views
+web/src/challenge       the 30-second challenge
+web/src/planner         the six planner views
 docs/                   method, IntelliJ reports and images
 ```
 
@@ -161,7 +175,8 @@ docs/                   method, IntelliJ reports and images
 
 - It knows pro games, not scrims or solo queue. A player may be better prepared than their record shows, which is why you can log scrims.
 - It judges experience, not matchups or team compositions.
-- New players and freshly changed champions have little history, so their forecasts are rougher.
+- New players and freshly changed champions have little history, so their forecasts are rougher. Players coming up from second divisions start with their record there.
+- A few teams had not confirmed a 2027 lineup by December 24, 2026. They keep their last known five, marked with a warning.
 - "Five games" is a cut-off we chose. The measured drop is largest at zero to two games.
 
 ## Credits and licence

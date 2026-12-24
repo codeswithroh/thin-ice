@@ -143,9 +143,9 @@ export const Features = () => (
         </p>
       </article>
       <article className={`${styles.card} ${styles.open}`}>
-        <h3>Your team, your next opponent, in about a second</h3>
-        <LinkButton to="/plan" look="light">
-          Plan a series <ArrowRightIcon weight="bold" />
+        <h3>2027’s matches, forecast before they start</h3>
+        <LinkButton to="/plan?view=season" look="light">
+          Open the season <ArrowRightIcon weight="bold" />
         </LinkButton>
       </article>
     </div>

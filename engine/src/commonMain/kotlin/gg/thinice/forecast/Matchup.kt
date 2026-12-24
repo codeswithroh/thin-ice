@@ -72,6 +72,8 @@ class Matchup(val sides: List<Side>, val gameWinChance: Double, val score: Score
 
     fun after(score: Score, spent: Set<Int>) = Matchup(sides.map { it.without(spent) }, gameWinChance, score)
 
+    fun barring(champions: Set<Int>) = after(score, champions)
+
     companion object {
         fun of(ledger: Ledger, day: Double, teams: List<Int>, players: List<List<Int>>): Matchup {
             val sides = teams.zip(players) { team, five ->

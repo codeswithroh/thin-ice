@@ -15,6 +15,7 @@ import gg.thinice.model.MISSING
 import gg.thinice.model.ROLES
 import gg.thinice.model.Season
 import gg.thinice.model.Series
+import gg.thinice.planner.Challenge
 import gg.thinice.planner.ESTABLISHED_GAMES
 import gg.thinice.planner.Exposure
 import gg.thinice.planner.NextGamePlanner
@@ -75,6 +76,19 @@ class Briefing(private val archive: Archive, private val season: Season? = null)
             expected = outlooks.chunked(ROLES) { side -> Array(request.bestOf) { game -> side.sumOf { it.thin[game] } } }.toTypedArray(),
             checked = checks.groupBy { it.game }.map { [game, picks] -> GameCheck(game, picks.size, picks.count { it.thin }, picks.sumOf { it.forecast }) }.toTypedArray(),
             error = checks.sumOf { it.error },
+        )
+    }
+
+    fun challenge(request: ChallengeRequest): ChallengeView {
+        val challenge = Challenge(adjusted(openingOf(request.brief, null), request.brief.checkIns), request.seat, request.seed)
+        val bans = request.bans.map { it.toSet() }
+        val rounds = challenge.play(bans)
+        val standoff = if (rounds.size < MAX_GAMES && rounds.none { it.fell }) challenge.standoff(rounds, request.held.toSet()) else null
+        return ChallengeView(
+            rounds = rounds.map { RoundView(it.risk, it.champion, it.experience, it.fell, it.picks.toTypedArray()) }.toTypedArray(),
+            risk = standoff?.risk ?: rounds.last().risk,
+            targets = standoff?.targets.orEmpty().map { TargetView(it.champion, it.experience, it.chance, it.riskIfBanned) }.toTypedArray(),
+            fallChance = if (request.odds) challenge.fallChance(bans) else 0.0,
         )
     }
 

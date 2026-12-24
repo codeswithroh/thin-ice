@@ -1,12 +1,24 @@
 # Method
 
-How Thin Ice turns match records into a practice plan, how we tested it, and where it can be wrong. Every number here is written by `./gradlew :engine:study` into [`data/study.json`](../data/study.json).
+How Thin Ice turns match records into a practice plan, how we tested it, and where it can be wrong. The study numbers here are written by `./gradlew :engine:study` into [`data/study.json`](../data/study.json).
 
 ## The data
 
 5,977 professional games in 2,480 series from January 2025 on, taken from Leaguepedia. For each game we keep the two teams, their five players, picks, bans and the winner. There is no scrim, solo queue or in-game data.
 
 A **thin pick** is a champion the player has used in fewer than five of those games so far.
+
+Leaguepedia sometimes spells a player's name with different capitals. The ingest treats those as one person, so nobody's record is split in two.
+
+## The 2027 season
+
+The study stops at the end of 2026. The app keeps going, with three additions.
+
+- **Lineups.** [`data/season.json`](../data/season.json) holds the 2027 starting fives announced by December 24, 2026, and the match calendar published by then. A team without a confirmed five keeps its last one and is marked.
+- **Second-division records.** Players who come up from a second division would look as if they had never played anything. For 29 of them, [`data/second-division.txt`](../data/second-division.txt) adds their champion record there. These games count as the player's experience. They are not used in the study.
+- **New results.** When the app opens it asks Leaguepedia for games and dates since the data was packed, at most once an hour, and adds them to the record in the browser. The model's weights stay as they were. Only the evidence grows.
+
+The Season screen then compares each forecast with the drafts that followed, always using only games before that series. It counts players with at least 40 recorded games, the same rule as the study.
 
 ## Is a thin pick a real problem?
 
@@ -16,8 +28,8 @@ A logistic regression then predicts the winner from three things: the gap in tea
 
 | Games | Sample | Win chance per extra thin pick | 95% interval |
 |---|---|---|---|
-| 1 and 2 | 1,388 | −0.3 points | −2.2 to +1.5 |
-| 3 to 5 | 632 | **−3.4 points** | −6.0 to −0.7 |
+| 1 and 2 | 1,393 | −0.3 points | −2.2 to +1.5 |
+| 3 to 5 | 633 | **−3.4 points** | −6.0 to −0.7 |
 
 The late effect is clear, and the early one isn't there. A sensible reading is that early thin picks are often chosen, while late ones are often forced. We can't prove that from drafts alone, so the app always says "went with", never "caused".
 
@@ -76,15 +88,19 @@ Once a game is played, its ten champions leave every pool, the score sets which 
 - **What a pick costs later.** We force a champion into the next game, simulate the remaining ones without it, and compare that with a next game that uses up nothing from the player's pool. The difference is the price of using it now.
 - **What to ban.** We remove each settled champion from an opponent for one game and see how much likelier a thin pick becomes in that game.
 
+## The challenge
+
+The [challenge](https://thin-ice-seven.vercel.app/break) uses the same simulation for one player. The visitor's two bans apply to that player's team, the rest of the draft is simulated, and the player falls when their pick has fewer than five games behind it. The final figure is the share of 200 simulated series with the visitor's bans in which the player falls. The second figure repeats those series after five scrims on each of the planner's top two suggestions for that player. It counts a scrim as a game played, the same assumption as above.
+
 ## Did the forecast hold up?
 
 We tested it on 240 series from March 2026 on that reached game 3, giving 3,509 late picks. Each forecast used only earlier games.
 
 - **Brier score:** 0.182, against 0.221 for using the average rate for that game number.
-- **Between games:** forecasting each late game from the drafts already played, instead of from before the series, brings the score down to 0.178.
+- **Between games:** forecasting each late game from the drafts already played, instead of from before the series, brings the score down to 0.177.
 - **Calibration:** forecasts and outcomes track each other closely, with outcomes about three points higher overall. The planner is slightly too optimistic.
-- **Finding the pick:** five suggestions per player covered 57.2% of the late thin picks that happened. Listing the five most popular unpractised champions covered 53.5%.
-- **Finding it on a budget:** eight blocks for a whole team covered 27.8%, against 25.1%.
+- **Finding the pick:** five suggestions per player covered 57.1% of the late thin picks that happened. Listing the five most popular unpractised champions covered 53.4%.
+- **Finding it on a budget:** eight blocks for a whole team covered 27.9%, against 25.2%.
 
 So the forecast of *who is exposed and when* is solid. The choice of *which champion* is a modest improvement on common sense, and a coach should overrule it freely. That is why every plan can be edited.
 

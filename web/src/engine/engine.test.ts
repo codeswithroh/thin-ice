@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { ThinIce } from '@engine'
-import type { BriefRequest, BriefView, DirectoryView } from '@engine'
+import type { BriefRequest, BriefView, ChallengeView, DirectoryView } from '@engine'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { indexDirectory } from '@/engine/names'
 import type { IndexedDirectory } from '@/engine/names'
@@ -87,5 +87,28 @@ describe('plan links', () => {
     const plan = readPlan('team=999999&bo=four&blocks=400&view=nowhere&series=-8&games=w1.2-lzz', indexed)
     expect(indexed.names.team(plan.team)).toBe('Cloud9')
     expect(plan).toMatchObject({ bestOf: 5, blocks: 12, view: 'rink', series: PLANNING_AHEAD, games: [] })
+  })
+
+  it('plays the break challenge to a fall and thickens the ice with scrims', () => {
+    const cloud9 = named(CLOUD9)
+    const lyon = named('LYON')
+    const seat = 1
+    const base: Ask = { teams: [cloud9.id, lyon.id], players: [cloud9.players, lyon.players], bestOf: 5, beforeSeries: -1, day: JANUARY, blocks: 0, checkIns: [] }
+    const play = (bans: number[][], odds = false, checkIns: Ask['checkIns'] = []): ChallengeView =>
+      JSON.parse(engine.challengeJson(JSON.stringify({ brief: { ...base, checkIns }, seat, seed: 7, bans, held: [], odds })))
+    const isOver = ({ rounds }: ChallengeView) => rounds.length === base.bestOf || rounds.some(({ fell }) => fell)
+
+    const bans: number[][] = []
+    let view = play(bans)
+    while (!isOver(view)) {
+      bans.push(view.targets.slice(0, 2).map(({ champion }) => champion))
+      view = play(bans)
+    }
+    expect(view.rounds.map(({ champion }) => champion).some((champion) => bans.flat().includes(champion))).toBe(false)
+
+    const scrims = brief({ ...base, blocks: 1 }).options.filter(({ role }) => role === seat).slice(0, 2)
+    const checkIns = scrims.map(({ player, champion }) => ({ player, champion, games: 5, avoid: false }))
+    expect(checkIns).toHaveLength(2)
+    expect(play(bans, true, checkIns).fallChance).toBeLessThan(play(bans, true).fallChance)
   })
 })

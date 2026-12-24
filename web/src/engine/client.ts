@@ -1,4 +1,4 @@
-import type { BriefRequest, BriefView, DirectoryView, ForecastView } from '@engine'
+import type { BriefRequest, BriefView, ChallengeRequest, ChallengeView, DirectoryView, ForecastView } from '@engine'
 import { DAY_MS } from '@/lib/format'
 import { readFeed } from './feed'
 import type { Call, Reply } from './worker'
@@ -50,5 +50,7 @@ let refreshed: ReturnType<typeof refresh> | undefined
 export const refreshDirectory = (known: DirectoryView) => (refreshed ??= refresh(known))
 
 export const loadForecast = (request: BriefRequest) => ask<ForecastView>({ kind: 'forecast', request })
+
+export const loadChallenge = (request: ChallengeRequest) => ask<ChallengeView>({ kind: 'challenge', request })
 
 export const loadBrief = (request: BriefRequest) => ask<BriefView>({ kind: 'brief', request })

@@ -2,8 +2,8 @@ import { ArrowRightIcon } from '@phosphor-icons/react'
 import { useRef } from 'react'
 import { loadDirectory } from '@/engine/client'
 import { ArcHeadline } from '@/motion/ArcHeadline'
-import { scrollToElement, sectionProgress, useProgress } from '@/motion/smoothScroll'
-import { Button, LinkButton } from '@/ui/Button'
+import { sectionProgress, useProgress } from '@/motion/smoothScroll'
+import { LinkButton } from '@/ui/Button'
 import styles from './Hero.module.css'
 
 type HeroProps = { arrived: boolean }
@@ -26,12 +26,12 @@ export const Hero = ({ arrived }: HeroProps) => {
         <div className={`${styles.rest} ${arrived ? styles.shown : ''}`}>
           <p>In a Fearless series every champion can be played once. Thin Ice shows which of your players runs out first, and what to scrim this week so they don’t.</p>
           <div className={styles.actions}>
-            <LinkButton to="/plan" onIntent={() => void loadDirectory()}>
-              Plan a series <ArrowRightIcon weight="bold" />
+            <LinkButton to="/break" onIntent={() => void loadDirectory()}>
+              Try to break the ice <ArrowRightIcon weight="bold" />
             </LinkButton>
-            <Button look="light" onClick={() => scrollToElement('#proof')}>
-              See a real one
-            </Button>
+            <LinkButton to="/plan" look="light" onIntent={() => void loadDirectory()}>
+              Plan a series
+            </LinkButton>
           </div>
         </div>
       </div>

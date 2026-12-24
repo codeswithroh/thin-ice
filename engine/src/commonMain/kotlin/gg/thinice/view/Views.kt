@@ -151,6 +151,22 @@ class GameCheck(val game: Int, val picks: Int, val thin: Int, val forecast: Doub
 
 @JsExport
 @Serializable
+class ChallengeRequest(val brief: BriefRequest, val seat: Int, val seed: Int, val bans: Array<Array<Int>>, val held: Array<Int>, val odds: Boolean = false)
+
+@JsExport
+@Serializable
+class RoundView(val risk: Double, val champion: Int, val experience: Int, val fell: Boolean, val picks: Array<Int>)
+
+@JsExport
+@Serializable
+class TargetView(val champion: Int, val experience: Int, val chance: Double, val riskIfBanned: Double)
+
+@JsExport
+@Serializable
+class ChallengeView(val rounds: Array<RoundView>, val risk: Double, val targets: Array<TargetView>, val fallChance: Double)
+
+@JsExport
+@Serializable
 class DirectoryView(
     val champions: Array<String>,
     val events: Array<String>,

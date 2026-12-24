@@ -1,0 +1,35 @@
+.track {
+  display: flex;
+  gap: 6px;
+}
+
+.track li {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border: 2px solid color-mix(in srgb, var(--sand) 34%, transparent);
+  border-radius: 9px;
+  background: var(--blue);
+  color: var(--sand-light);
+  font-size: 19px;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.track li > span {
+  display: grid;
+  border-radius: 7px;
+}
+
+.track .now {
+  background: var(--sand-light);
+  border-color: var(--sand-light);
+}
+
+.track .now {
+  color: var(--blue-deep);
+}
+
+.track .fell {
+  border-color: var(--signal);
+}
