@@ -51,6 +51,14 @@ The planner tries each player's ten likeliest thin champions, re-runs the foreca
 
 Champions the player already knows well, or is unlikely to need, go on the "leave alone" list.
 
+### Why a champion is suggested
+
+The planner shows three things for each suggestion, all read from the same model.
+
+- **What's still open:** the share of simulated series in which a champion is neither used nor banned when the player's turn comes in that game.
+- **Where the forecast comes from:** the four parts of the pool weight in the table above, as shares of that champion's total.
+- **What scrims would change:** the player's chance of a thin pick with five more games on that champion. This counts a scrim as a game played, which is an assumption and not something the match data can test.
+
 ## The scrim schedule
 
 A scrim needs five champions, not one. The schedule uses as few scrims as the busiest player needs, spreads everyone's practice champions across them, and fills the gaps with champions a player already knows.
