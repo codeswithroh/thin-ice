@@ -1,0 +1,78 @@
+.recap {
+  display: grid;
+  gap: 8px;
+  padding: 0 8px 8px;
+}
+
+.recap > div {
+  padding: 24px clamp(16px, 2vw, 32px);
+  border-radius: var(--radius-large);
+  background: var(--sand-light);
+}
+
+.chart h2 {
+  margin-bottom: 22px;
+  font-size: 30px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 160px repeat(var(--games), minmax(0, 1fr));
+  align-items: end;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+
+.row + .row {
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.row b {
+  font-size: 21px;
+  font-weight: 520;
+}
+
+.row span > span {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+}
+
+.row i {
+  height: 17px;
+  border-radius: 3px;
+  background: var(--sand);
+}
+
+.row .lit {
+  background: var(--signal);
+  animation: fill 0.5s var(--ease) backwards;
+}
+
+.recap .close {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  background: var(--blue);
+  color: var(--sand-light);
+  font-size: 19px;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .row {
+    grid-template-columns: repeat(var(--games), minmax(0, 1fr));
+  }
+
+  .row b {
+    grid-column: 1 / -1;
+  }
+}

@@ -1,0 +1,55 @@
+.tape {
+  display: grid;
+  grid-template-columns: repeat(var(--games), minmax(202px, 1fr));
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tape li {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--sand) 10%, transparent);
+  transition: background 0.4s, color 0.4s, opacity 0.4s;
+}
+
+.tape span {
+  display: flex;
+  justify-content: space-between;
+}
+
+.tape b {
+  font-weight: 520;
+}
+
+.tape .played {
+  background: var(--blue-deep);
+}
+
+.tape .current {
+  background: var(--sand-light);
+  color: var(--blue-deep);
+}
+
+.tape .ahead {
+  opacity: calc(0.35 + var(--reach) * 0.5);
+}
+
+.picks {
+  display: grid;
+  gap: 5px;
+}
+
+.picks > div {
+  display: grid;
+  grid-template-columns: repeat(5, 30px);
+  gap: 5px;
+}
+
+.picks i {
+  height: 30px;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 1.500px color-mix(in srgb, currentColor 34%, transparent);
+}

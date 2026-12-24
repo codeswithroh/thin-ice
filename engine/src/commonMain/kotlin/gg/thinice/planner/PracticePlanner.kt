@@ -1,6 +1,7 @@
 package gg.thinice.planner
 
 import gg.thinice.forecast.Outlook
+import gg.thinice.forecast.Route
 import gg.thinice.forecast.Seat
 import gg.thinice.forecast.THIN_BELOW
 
@@ -41,7 +42,7 @@ class PracticePlanner(private val exposure: Exposure, private val seats: IntRang
             .sortedByDescending { exposure.lateChance(outlook, it) }
             .take(CANDIDATES)
             .map { champion ->
-                val practised = exposure.thinByGame(index, seat.practise(champion, BLOCK_GAMES))
+                val practised = exposure.thinByGame(index, Route(seat.practise(champion, BLOCK_GAMES)))
                 PracticeChoice(index, champion, exposure.lateChance(outlook, champion), before, exposure.lateSum(practised), practised)
             }
             .sortedByDescending { it.saved }

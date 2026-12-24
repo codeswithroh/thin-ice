@@ -128,3 +128,9 @@
     transform: translateY(-6px) scale(0.98);
   }
 }
+
+.bare,
+.bare:hover,
+.bare[aria-expanded='true'] {
+  background: none;
+}

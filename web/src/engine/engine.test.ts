@@ -5,6 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { indexDirectory } from '@/engine/names'
 import type { IndexedDirectory } from '@/engine/names'
 import { championArt } from '@/lib/champions'
+import { isDecided, type GameEntry } from '@/planner/state/entries'
 import { PLANNING_AHEAD, readPlan, writePlan } from '@/planner/state/usePlan'
 
 const CASE_SERIES = 2432
@@ -12,7 +13,7 @@ const CASE_SERIES = 2432
 let engine: ThinIce
 let indexed: IndexedDirectory
 
-type Ask = Omit<BriefRequest, 'checkIns'> & { checkIns: { player: number; champion: number; games: number; avoid: boolean }[] }
+type Ask = Omit<BriefRequest, 'checkIns' | 'live' | 'entered'> & { live?: boolean; entered?: GameEntry[]; checkIns: { player: number; champion: number; games: number; avoid: boolean }[] }
 
 const brief = (request: Ask): BriefView => JSON.parse(engine.briefJson(JSON.stringify(request)))
 const CLOUD9 = 'Cloud9'
@@ -24,13 +25,29 @@ beforeAll(() => {
 })
 
 describe('engine in JavaScript', () => {
-  it('repeats the case study computed on the JVM', () => {
+  const caseRequest = (): Ask => {
     const replay = indexed.directory.series.find(({ index }) => index === CASE_SERIES)!
     const order = replay.teams[0] === named(CLOUD9).id ? [0, 1] : [1, 0]
-    const [first] = brief({ teams: order.map((side) => replay.teams[side]), players: order.map((side) => replay.players[side]), bestOf: replay.bestOf, beforeSeries: CASE_SERIES, blocks: 8, checkIns: [] }).plan
+    return { teams: order.map((side) => replay.teams[side]), players: order.map((side) => replay.players[side]), bestOf: replay.bestOf, beforeSeries: CASE_SERIES, blocks: 8, checkIns: [] }
+  }
+
+  it('repeats the case study computed on the JVM', () => {
+    const [first] = brief(caseRequest()).plan
     expect(indexed.names.player(first.player)).toBe('Tactical')
     expect(indexed.names.champion(first.champion)).toBe('Ziggs')
     expect(first.experience).toBe(4)
+  })
+
+  it('follows a series game by game', () => {
+    const request = caseRequest()
+    const games = brief(request).played.map(({ winner, picks }) => ({ won: winner === request.teams[0], picks: picks.map(({ champion }) => champion) }))
+    const beforeGameFour = brief({ ...request, live: true, entered: games.slice(0, 3) })
+    const bot = beforeGameFour.sides[0].seats[3]
+    expect(indexed.names.player(bot.player)).toBe('Tactical')
+    expect(bot.thin[3]).toBeCloseTo(1)
+    expect(beforeGameFour.next?.game).toBe(3)
+    expect(isDecided(games, request.bestOf)).toBe(true)
+    expect(brief({ ...request, live: true, entered: games }).next).toBeNull()
   })
 
   it('lowers the late risk when scrims are logged', () => {
@@ -50,13 +67,13 @@ describe('engine in JavaScript', () => {
 
 describe('plan links', () => {
   it('survive a round trip', () => {
-    const plan = { ...readPlan('', indexed), blocks: 9, bestOf: 3, view: 'opponent' as const, swaps: { 3: 7 } }
+    const plan = { ...readPlan('', indexed), blocks: 9, bestOf: 3, view: 'opponent' as const, swaps: { 3: 7 }, games: [{ won: false, picks: [1, 2, 3, 4, 5, 6, 7, 8, 9, -1] }] }
     expect(readPlan(writePlan(plan), indexed)).toEqual(plan)
   })
 
   it('fall back to a usable plan when the link is broken', () => {
-    const plan = readPlan('team=999999&bo=four&blocks=400&view=nowhere&series=-8', indexed)
+    const plan = readPlan('team=999999&bo=four&blocks=400&view=nowhere&series=-8&games=w1.2-lzz', indexed)
     expect(indexed.names.team(plan.team)).toBe('Cloud9')
-    expect(plan).toMatchObject({ bestOf: 5, blocks: 12, view: 'rink', series: PLANNING_AHEAD })
+    expect(plan).toMatchObject({ bestOf: 5, blocks: 12, view: 'rink', series: PLANNING_AHEAD, games: [] })
   })
 })

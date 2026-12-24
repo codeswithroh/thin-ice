@@ -146,6 +146,7 @@
         ],
         "error": 0.18184162892544942,
         "baselineError": 0.22078475108637266,
+        "betweenGamesError": 0.17750524649928454,
         "thinPicks": 1022,
         "playerList": {
             "size": 5,

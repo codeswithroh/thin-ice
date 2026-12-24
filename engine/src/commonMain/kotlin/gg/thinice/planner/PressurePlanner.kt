@@ -1,5 +1,7 @@
 package gg.thinice.planner
 
+import gg.thinice.forecast.Route
+
 class Squeeze(val seat: Int, val champions: List<Int>, val ladder: List<Double>, val thinByStep: List<DoubleArray>) {
     val gained: Double get() = ladder.last() - ladder.first()
 }
@@ -18,7 +20,7 @@ class PressurePlanner(private val exposure: Exposure, private val seats: IntRang
                 .filter { !late.isThin[it] && late.pool[it] > 0 }
                 .sortedByDescending { exposure.lateChance(exposure.outlook(index), it) }
                 .take(CANDIDATES)
-                .map { it to exposure.thinByGame(index, opening, late.without(it)) }
+                .map { it to exposure.thinByGame(index, Route(opening, late.without(it))) }
                 .maxByOrNull { [_, result] -> exposure.lateSum(result) }
                 ?.takeIf { [_, result] -> exposure.lateSum(result) > ladder.last() }
                 ?: return@repeat

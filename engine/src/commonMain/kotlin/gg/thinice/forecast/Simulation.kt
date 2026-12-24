@@ -11,8 +11,13 @@ private val DRAFT_ORDER = (0 until ROLES).flatMap { listOf(it, it + ROLES) }
 
 class Outlook(val thin: DoubleArray, val debut: DoubleArray, val picks: List<DoubleArray>)
 
+class Route(private val seat: Seat, private val later: Seat = seat, val changesIn: Int = LATE_FROM, val opening: Int? = null) {
+    fun seatIn(game: Int): Seat = if (game >= changesIn) later else seat
+}
+
 class Simulation(private val matchup: Matchup, private val runs: Int, seed: Int) {
     private val champions = matchup.championCount
+    private val upcoming = matchup.score.played until MAX_GAMES
     private val random = Random(seed)
     private val picks = IntArray(runs * MAX_GAMES * SEATS)
     private val bans = IntArray(runs * MAX_GAMES * SEATS)
@@ -23,7 +28,7 @@ class Simulation(private val matchup: Matchup, private val runs: Int, seed: Int)
         val spent = BooleanArray(champions)
         repeat(runs) { run ->
             spent.fill(false)
-            repeat(MAX_GAMES) { game ->
+            for (game in upcoming) {
                 spent.copyInto(blocked)
                 draftGame(slot(run, game), blocked, spent)
             }
@@ -33,22 +38,22 @@ class Simulation(private val matchup: Matchup, private val runs: Int, seed: Int)
     fun outlook(seatIndex: Int, seat: Seat = matchup.seats[seatIndex]): Outlook {
         val debut = DoubleArray(MAX_GAMES)
         val shares = List(MAX_GAMES) { DoubleArray(champions) }
-        val thin = walk(seatIndex, seat, seat) { game, champion, chance ->
+        val thin = walk(seatIndex, Route(seat)) { game, champion, chance ->
             shares[game][champion] += chance / runs
             if (seat.experience[champion] == 0) debut[game] += chance / runs
         }
         return Outlook(thin, debut, shares)
     }
 
-    fun thinByGame(seatIndex: Int, seat: Seat, lateSeat: Seat = seat): DoubleArray = walk(seatIndex, seat, lateSeat, null)
+    fun thinByGame(seatIndex: Int, route: Route): DoubleArray = walk(seatIndex, route, null)
 
-    private fun walk(seatIndex: Int, seat: Seat, lateSeat: Seat, onChance: ((Int, Int, Double) -> Unit)?): DoubleArray {
+    private fun walk(seatIndex: Int, route: Route, onChance: ((Int, Int, Double) -> Unit)?): DoubleArray {
         val thin = DoubleArray(MAX_GAMES)
         val spentIn = IntArray(champions) { MISSING }
         val bannedIn = IntArray(champions) { MISSING }
         repeat(runs) { run ->
-            repeat(MAX_GAMES) { game ->
-                val active = if (game >= LATE_FROM) lateSeat else seat
+            for (game in upcoming) {
+                val active = route.seatIn(game)
                 val start = slot(run, game)
                 repeat(SEATS) { index ->
                     if (index != seatIndex) mark(picks[start + index], spentIn, run)
@@ -71,7 +76,7 @@ class Simulation(private val matchup: Matchup, private val runs: Int, seed: Int)
                         remaining -= active.pool[champion]
                         if (onChance != null) onChance(game, champion, active.pool[champion] / open) else if (remaining < 0) break
                     }
-                    mark(chosen, spentIn, run)
+                    mark(if (game == route.changesIn - 1) route.opening ?: chosen else chosen, spentIn, run)
                 }
             }
         }

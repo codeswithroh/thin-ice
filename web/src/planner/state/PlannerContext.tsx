@@ -31,7 +31,7 @@ export const PlannerProvider = ({ indexed, children }: { indexed: IndexedDirecto
 
   const goTo = useCallback(
     (view: View) => {
-      if (view === 'record' && plan.series === PLANNING_AHEAD) parked.current = { team: plan.team, against: plan.against, bestOf: plan.bestOf, swaps: plan.swaps }
+      if (view === 'record' && plan.series === PLANNING_AHEAD) parked.current = { team: plan.team, against: plan.against, bestOf: plan.bestOf, swaps: plan.swaps, games: plan.games }
       const leavingRecord = plan.view === 'record' && view !== 'record'
       const returning = parked.current.team === plan.team ? parked.current : {}
       update({ view, ...(leavingRecord ? { ...returning, series: PLANNING_AHEAD } : {}) })
@@ -51,6 +51,7 @@ export const PlannerProvider = ({ indexed, children }: { indexed: IndexedDirecto
       beforeSeries: plan.series,
       blocks: plan.blocks,
       checkIns: plan.series === PLANNING_AHEAD ? checkIns.filter(({ player }) => onIce.has(player)) : [],
+      ...(plan.view === 'live' ? { live: true, entered: plan.games } : {}),
     } as unknown as BriefRequest
   }, [indexed, plan, checkIns])
 

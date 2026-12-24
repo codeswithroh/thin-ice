@@ -24,14 +24,27 @@ export declare namespace CheckIn {
         const constructor: abstract new () => CheckIn;
     }
 }
+export declare class EnteredGame {
+    constructor(won: boolean, picks: Array<number>);
+    get won(): boolean;
+    get picks(): Array<number>;
+}
+export declare namespace EnteredGame {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => EnteredGame;
+    }
+}
 export declare class BriefRequest {
-    constructor(teams: Array<number>, players: Array<Array<number>>, bestOf: number, beforeSeries: number, blocks: number, checkIns: Array<CheckIn>);
+    constructor(teams: Array<number>, players: Array<Array<number>>, bestOf: number, beforeSeries: number, blocks: number, checkIns: Array<CheckIn>, live?: boolean, entered?: Array<EnteredGame>);
     get teams(): Array<number>;
     get players(): Array<Array<number>>;
     get bestOf(): number;
     get beforeSeries(): number;
     get blocks(): number;
     get checkIns(): Array<CheckIn>;
+    get live(): boolean;
+    get entered(): Array<EnteredGame>;
 }
 export declare namespace BriefRequest {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -154,8 +167,47 @@ export declare namespace PlayedGame {
         const constructor: abstract new () => PlayedGame;
     }
 }
+export declare class SpendView {
+    constructor(champion: number, experience: number, chance: number, price: number);
+    get champion(): number;
+    get experience(): number;
+    get chance(): number;
+    get price(): number;
+}
+export declare namespace SpendView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => SpendView;
+    }
+}
+export declare class BanView {
+    constructor(player: number, role: number, champion: number, before: number, after: number);
+    get player(): number;
+    get role(): number;
+    get champion(): number;
+    get before(): number;
+    get after(): number;
+}
+export declare namespace BanView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => BanView;
+    }
+}
+export declare class NextGameView {
+    constructor(game: number, spending: Array<Array<SpendView>>, bans: Array<BanView>);
+    get game(): number;
+    get spending(): Array<Array<SpendView>>;
+    get bans(): Array<BanView>;
+}
+export declare namespace NextGameView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => NextGameView;
+    }
+}
 export declare class BriefView {
-    constructor(day: number, bestOf: number, reach: Array<number>, sides: Array<SideView>, plan: Array<PracticeStep>, options: Array<PracticeStep>, skips: Array<SkipView>, squeezes: Array<SqueezeView>, played: Array<PlayedGame>);
+    constructor(day: number, bestOf: number, reach: Array<number>, sides: Array<SideView>, plan: Array<PracticeStep>, options: Array<PracticeStep>, skips: Array<SkipView>, squeezes: Array<SqueezeView>, played: Array<PlayedGame>, next: Nullable<NextGameView>);
     get day(): number;
     get bestOf(): number;
     get reach(): Array<number>;
@@ -165,6 +217,7 @@ export declare class BriefView {
     get skips(): Array<SkipView>;
     get squeezes(): Array<SqueezeView>;
     get played(): Array<PlayedGame>;
+    get next(): Nullable<NextGameView>;
 }
 export declare namespace BriefView {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */

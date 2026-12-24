@@ -5,6 +5,7 @@ import { Picker } from '@/ui/Picker'
 import { Segmented } from '@/ui/Segmented'
 import { Tooltip } from '@/ui/Tooltip'
 import { usePlanner } from '../state/PlannerContext'
+import { flipSides } from '../state/entries'
 import { PLANNING_AHEAD } from '../state/usePlan'
 import styles from './MatchBar.module.css'
 
@@ -44,7 +45,7 @@ export const MatchBar = () => {
       <div className={styles.match}>
         <Picker value={plan.team} options={options} label="Your team" onPick={change('team')} display={names.team(plan.team)} />
         <Tooltip label="Swap sides and see their problem">
-          <button className={styles.icon} aria-label="Swap sides" onClick={() => update({ team: plan.against, against: plan.team, swaps: {} })}>
+          <button className={styles.icon} aria-label="Swap sides" onClick={() => update({ team: plan.against, against: plan.team, swaps: {}, games: flipSides(plan.games) })}>
             <SwapIcon weight="bold" />
           </button>
         </Tooltip>

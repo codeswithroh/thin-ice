@@ -55,11 +55,19 @@ Champions the player already knows well, or is unlikely to need, go on the "leav
 
 For an opponent, the same machinery runs backwards. It removes up to three settled champions from game 3 on, each time choosing the one that raises their late thin chance the most.
 
+## Between games
+
+Once a game is played, its ten champions leave every pool, the score sets which games are still possible, and the rest of the series is simulated again.
+
+- **What a pick costs later.** We force a champion into the next game, simulate the remaining ones without it, and compare that with a next game that uses up nothing from the player's pool. The difference is the price of using it now.
+- **What to ban.** We remove each settled champion from an opponent for one game and see how much likelier a thin pick becomes in that game.
+
 ## Did the forecast hold up?
 
 We tested it on 240 series from March 2026 on that reached game 3, giving 3,509 late picks. Each forecast used only earlier games.
 
 - **Brier score:** 0.182, against 0.221 for using the average rate for that game number.
+- **Between games:** forecasting each late game from the drafts already played, instead of from before the series, brings the score down to 0.178.
 - **Calibration:** forecasts and outcomes track each other closely, with outcomes about three points higher overall. The planner is slightly too optimistic.
 - **Finding the pick:** five suggestions per player covered 57.2% of the late thin picks that happened. Listing the five most popular unpractised champions covered 53.5%.
 - **Finding it on a budget:** eight blocks for a whole team covered 27.8%, against 25.1%.

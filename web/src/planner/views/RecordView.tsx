@@ -97,6 +97,9 @@ export const RecordView = ({ brief }: ReadyViewProps) => {
           <Button onClick={() => update({ view: 'practice' })}>
             Open that week’s plan <ArrowRightIcon weight="bold" />
           </Button>
+          <Button look="outline" onClick={() => update({ view: 'live', games: [] })}>
+            Replay it game by game
+          </Button>
           <p className={styles.sealed}>
             <ClockCounterClockwiseIcon weight="bold" /> Every number here uses only games played before {shortDate(brief.day)}.
           </p>

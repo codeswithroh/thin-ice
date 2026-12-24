@@ -9,6 +9,10 @@ class CheckIn(val player: Int, val champion: Int, val games: Int, val avoid: Boo
 
 @JsExport
 @Serializable
+class EnteredGame(val won: Boolean, val picks: Array<Int>)
+
+@JsExport
+@Serializable
 class BriefRequest(
     val teams: Array<Int>,
     val players: Array<Array<Int>>,
@@ -16,6 +20,8 @@ class BriefRequest(
     val beforeSeries: Int,
     val blocks: Int,
     val checkIns: Array<CheckIn>,
+    val live: Boolean = false,
+    val entered: Array<EnteredGame> = emptyArray(),
 )
 
 @JsExport
@@ -82,6 +88,18 @@ class PlayedGame(val winner: Int, val picks: Array<DraftedPick>)
 
 @JsExport
 @Serializable
+class SpendView(val champion: Int, val experience: Int, val chance: Double, val price: Double)
+
+@JsExport
+@Serializable
+class BanView(val player: Int, val role: Int, val champion: Int, val before: Double, val after: Double)
+
+@JsExport
+@Serializable
+class NextGameView(val game: Int, val spending: Array<Array<SpendView>>, val bans: Array<BanView>)
+
+@JsExport
+@Serializable
 class BriefView(
     val day: Double,
     val bestOf: Int,
@@ -92,6 +110,7 @@ class BriefView(
     val skips: Array<SkipView>,
     val squeezes: Array<SqueezeView>,
     val played: Array<PlayedGame>,
+    val next: NextGameView?,
 )
 
 @JsExport

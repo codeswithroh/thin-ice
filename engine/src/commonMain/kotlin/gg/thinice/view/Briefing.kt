@@ -6,13 +6,16 @@ import gg.thinice.forecast.Matchup
 import gg.thinice.forecast.Outlook
 import gg.thinice.forecast.ROSTER_A
 import gg.thinice.forecast.ROSTER_B
+import gg.thinice.forecast.Score
 import gg.thinice.forecast.Seat
 import gg.thinice.forecast.Side
 import gg.thinice.forecast.Simulation
 import gg.thinice.model.Archive
+import gg.thinice.model.MISSING
 import gg.thinice.model.ROLES
 import gg.thinice.model.Series
 import gg.thinice.planner.Exposure
+import gg.thinice.planner.NextGamePlanner
 import gg.thinice.planner.PracticeChoice
 import gg.thinice.planner.PracticePlanner
 import gg.thinice.planner.PressurePlanner
@@ -26,7 +29,8 @@ class Briefing(private val archive: Archive) {
         val replayed = archive.series.getOrNull(request.beforeSeries)
         val day = replayed?.day ?: (archive.series.last().day + DAYS_AHEAD)
         advanceTo(replayed?.index ?: archive.series.size)
-        val matchup = adjusted(Matchup.of(ledger, day, request.teams.toList(), request.players.map { it.toList() }), request.checkIns)
+        val opening = adjusted(Matchup.of(ledger, day, request.teams.toList(), request.players.map { it.toList() }), request.checkIns)
+        val matchup = resumed(opening, request.entered)
         val exposure = Exposure(matchup, Simulation(matchup, RUNS, SEED), request.bestOf)
         val planner = PracticePlanner(exposure, ROSTER_A)
         return BriefView(
@@ -49,6 +53,27 @@ class Briefing(private val archive: Archive) {
                 )
             }.toTypedArray(),
             played = replayed?.takeIf { it.teams.toSet() == request.teams.toSet() }?.let { playedGames(it, matchup, exposure) }.orEmpty().toTypedArray(),
+            next = if (request.live && exposure.isOpen) nextGame(exposure) else null,
+        )
+    }
+
+    private fun resumed(matchup: Matchup, entered: Array<EnteredGame>): Matchup {
+        if (entered.isEmpty()) return matchup
+        val wins = entered.count { it.won }
+        val spent = entered.flatMap { it.picks.toList() }.filter { it != MISSING }.toSet()
+        return matchup.after(Score(wins, entered.size - wins), spent)
+    }
+
+    private fun nextGame(exposure: Exposure): NextGameView {
+        val planner = NextGamePlanner(exposure)
+        return NextGameView(
+            game = exposure.matchup.score.played,
+            spending = exposure.matchup.seats.mapIndexed { index, seat ->
+                planner.spending(index).map { SpendView(it.champion, seat.experience[it.champion], it.chance, it.price) }.toTypedArray()
+            }.toTypedArray(),
+            bans = planner.bans(ROSTER_B, LISTED_BANS).map {
+                BanView(exposure.seat(it.seat).player, it.seat - ROLES, it.champion, it.before, it.after)
+            }.toTypedArray(),
         )
     }
 
@@ -64,7 +89,7 @@ class Briefing(private val archive: Archive) {
         if (checkIns.isEmpty()) return matchup
         val byPlayer = checkIns.groupBy { it.player }
         val sides = matchup.sides.map { side -> Side(side.team, side.seats.map { seat -> byPlayer[seat.player].orEmpty().fold(seat, ::applied) }, side.bans) }
-        return Matchup(sides, matchup.gameWinChance)
+        return Matchup(sides, matchup.gameWinChance, matchup.score)
     }
 
     private fun applied(seat: Seat, checkIn: CheckIn): Seat =

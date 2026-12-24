@@ -8,6 +8,7 @@ import { PlannerSkeleton, ViewSkeleton } from './PlannerSkeleton'
 import { PlannerProvider, usePlanner } from './state/PlannerContext'
 import { useDirectory } from './state/useEngine'
 import type { View } from './state/usePlan'
+import { LiveView } from './views/LiveView'
 import { OpponentView } from './views/OpponentView'
 import { PracticeView } from './views/PracticeView'
 import { RecordView } from './views/RecordView'
@@ -18,6 +19,7 @@ const SCREENS: Record<View, ComponentType<ReadyViewProps>> = {
   rink: RinkView,
   practice: PracticeView,
   opponent: OpponentView,
+  live: LiveView,
   record: RecordView,
 }
 

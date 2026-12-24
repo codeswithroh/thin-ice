@@ -5,6 +5,7 @@ import gg.thinice.forecast.Ledger
 import gg.thinice.forecast.Matchup
 import gg.thinice.forecast.ROSTER_A
 import gg.thinice.forecast.ROSTER_B
+import gg.thinice.forecast.Score
 import gg.thinice.forecast.Simulation
 import gg.thinice.forecast.THIN_BELOW
 import gg.thinice.model.Archive
@@ -59,6 +60,7 @@ class ForecastCheck(
     val bins: List<CalibrationBin>,
     val error: Double,
     val baselineError: Double,
+    val betweenGamesError: Double,
     val thinPicks: Int,
     val playerList: PlanCheck,
     val teamPlan: PlanCheck,
@@ -83,6 +85,7 @@ private class SeriesSnapshot(val series: Series, val matchup: Matchup, val roleP
 
 private class SeatCheck(
     val forecast: Double,
+    val betweenGames: Double,
     val game: Int,
     val thin: Boolean,
     val playerList: Boolean,
@@ -168,12 +171,20 @@ private fun popularThinPicks(roster: IntRange, exposure: Exposure, snapshot: Ser
     seat.support.filter { seat.isThin[it] }.map { champion -> (index to champion) to snapshot.rolePopularity[seat.role][champion] }
 }.sortedByDescending { it.second }.map { it.first }
 
+private fun exposureBefore(snapshot: SeriesSnapshot, game: Int): Exposure {
+    val finished = snapshot.series.games.take(game)
+    val wins = finished.count { it.winner == snapshot.matchup.sides.first().team }
+    val matchup = snapshot.matchup.after(Score(wins, game - wins), finished.flatMap { it.picks }.toSet())
+    return Exposure(matchup, Simulation(matchup, STUDY_RUNS, STUDY_SEED), snapshot.series.bestOf)
+}
+
 private fun checkSeries(snapshot: SeriesSnapshot): List<SeatCheck> {
     val exposure = Exposure(snapshot.matchup, Simulation(snapshot.matchup, STUDY_RUNS, STUDY_SEED), snapshot.series.bestOf)
     val planner = PracticePlanner(exposure, 0 until SEATS)
     val rosters = listOf(ROSTER_A, ROSTER_B)
     val teamPlans = rosters.flatMap { roster -> PracticePlanner(exposure, roster).plan(TEAM_BLOCKS).map { it.seat to it.champion } }.toSet()
     val teamMeta = rosters.flatMap { roster -> popularThinPicks(roster, exposure, snapshot).take(TEAM_BLOCKS) }.toSet()
+    val resumed = (LATE_FROM until snapshot.series.games.size).associateWith { exposureBefore(snapshot, it) }
     return (0 until SEATS).flatMap { index ->
         val seat = exposure.seat(index)
         val outlook = exposure.outlook(index)
@@ -186,6 +197,7 @@ private fun checkSeries(snapshot: SeriesSnapshot): List<SeatCheck> {
             val thin = seat.isThin[pick]
             SeatCheck(
                 forecast = outlook.thin[number],
+                betweenGames = resumed.getValue(number).outlook(index).thin[number],
                 game = number,
                 thin = thin,
                 playerList = pick in planned,
@@ -208,13 +220,16 @@ private fun forecastCheck(snapshots: List<SeriesSnapshot>, history: List<DraftRo
         series = snapshots.size,
         picks = checks.size,
         bins = bins,
-        error = checks.map { (it.forecast - outcome(it.thin)).pow(2) }.average(),
-        baselineError = checks.map { (baseline.getValue(it.game) - outcome(it.thin)).pow(2) }.average(),
+        error = brier(checks) { it.forecast },
+        baselineError = brier(checks) { baseline.getValue(it.game) },
+        betweenGamesError = brier(checks) { it.betweenGames },
         thinPicks = thin.size,
         playerList = PlanCheck(LIST_LENGTH, shareOf(thin, SeatCheck::playerList), shareOf(thin, SeatCheck::playerMeta)),
         teamPlan = PlanCheck(TEAM_BLOCKS, shareOf(thin, SeatCheck::teamPlan), shareOf(thin, SeatCheck::teamMeta)),
     )
 }
+
+private fun brier(checks: List<SeatCheck>, forecast: (SeatCheck) -> Double) = checks.map { (forecast(it) - outcome(it.thin)).pow(2) }.average()
 
 private fun shareOf(checks: List<SeatCheck>, matches: (SeatCheck) -> Boolean) = checks.count(matches) / checks.size.toDouble()
 

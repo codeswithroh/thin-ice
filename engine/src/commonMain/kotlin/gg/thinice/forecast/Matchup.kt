@@ -31,21 +31,32 @@ class Seat(
         experience = experience.copyOf().also { it[champion] += games },
     )
 
-    fun without(champion: Int): Seat = copy(affinity = affinity.copyOf().also { it[champion] = 0.0 })
+    fun without(champion: Int): Seat = without(setOf(champion))
+
+    fun without(champions: Set<Int>): Seat = copy(affinity = affinity.without(champions))
 
     private fun copy(affinity: DoubleArray, experience: IntArray = this.experience) = Seat(player, role, affinity, experience, appeal)
 }
 
-class Side(val team: Int, val seats: List<Seat>, val bans: DoubleArray)
+class Side(val team: Int, val seats: List<Seat>, val bans: DoubleArray) {
+    fun without(champions: Set<Int>) = Side(team, seats.map { it.without(champions) }, bans.without(champions))
+}
 
-class Matchup(val sides: List<Side>, val gameWinChance: Double) {
+private fun DoubleArray.without(champions: Set<Int>) = copyOf().also { weights -> champions.forEach { weights[it] = 0.0 } }
+
+class Score(val wins: Int = 0, val losses: Int = 0) {
+    val played: Int get() = wins + losses
+}
+
+class Matchup(val sides: List<Side>, val gameWinChance: Double, val score: Score = Score()) {
     val seats: List<Seat> = sides.flatMap { it.seats }
     val championCount: Int = seats.first().pool.size
 
     fun reach(bestOf: Int): DoubleArray {
         val target = bestOf / 2 + 1
-        var states = mapOf((0 to 0) to 1.0)
-        return DoubleArray(bestOf) {
+        var states = mapOf((score.wins to score.losses) to 1.0).filterKeys { maxOf(it.first, it.second) < target }
+        return DoubleArray(bestOf) { game ->
+            if (game < score.played) return@DoubleArray 0.0
             val alive = states.values.sum()
             states = states.flatMap { [score, chance] ->
                 listOf(
@@ -58,6 +69,8 @@ class Matchup(val sides: List<Side>, val gameWinChance: Double) {
             alive
         }
     }
+
+    fun after(score: Score, spent: Set<Int>) = Matchup(sides.map { it.without(spent) }, gameWinChance, score)
 
     companion object {
         fun of(ledger: Ledger, day: Double, teams: List<Int>, players: List<List<Int>>): Matchup {

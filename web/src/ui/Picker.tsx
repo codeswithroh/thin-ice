@@ -1,14 +1,14 @@
 import { CaretUpDownIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import styles from './Picker.module.css'
 
 export type Option = { id: number; name: string; note: string }
 
-type PickerProps = { value: number; options: Option[]; label: string; onPick: (id: number) => void; display?: string; look?: 'title' | 'quiet' }
+type PickerProps = { value: number; options: Option[]; label: string; onPick: (id: number) => void; display?: string; look?: 'title' | 'quiet' | 'bare'; trigger?: ReactNode }
 
 const SHOWN = 60
 
-export const Picker = ({ value, options, label, onPick, display, look = 'title' }: PickerProps) => {
+export const Picker = ({ value, options, label, onPick, display, look = 'title', trigger }: PickerProps) => {
   const id = useId()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -54,8 +54,12 @@ export const Picker = ({ value, options, label, onPick, display, look = 'title' 
   return (
     <div ref={root} className={styles.picker}>
       <button className={`${styles.trigger} ${styles[look]}`} onClick={toggle} aria-expanded={open} aria-haspopup="listbox" aria-label={`${label}: ${display ?? options.find((option) => option.id === value)?.name}`}>
-        <span>{display ?? options.find((option) => option.id === value)?.name}</span>
-        <CaretUpDownIcon weight="bold" />
+        {trigger ?? (
+          <>
+            <span>{display ?? options.find((option) => option.id === value)?.name}</span>
+            <CaretUpDownIcon weight="bold" />
+          </>
+        )}
       </button>
       {open && (
         <div className={styles.popover} onKeyDown={onKeyDown}>
