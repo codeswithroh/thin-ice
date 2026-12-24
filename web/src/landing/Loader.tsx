@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { drafts } from '@/lib/caseStudy'
 import { championArt } from '@/lib/champions'
 import { prefersStill } from '@/motion/smoothScroll'
+import { Mark } from '@/ui/Logo'
 import styles from './Loader.module.css'
 
 type LoaderProps = { onDone: () => void }
@@ -54,11 +55,7 @@ export const Loader = ({ onDone }: LoaderProps) => {
   return (
     <div className={`${styles.loader} ${shown >= 100 ? styles.done : ''}`} role="status" aria-label="Loading">
       <span className={styles.number}>{Math.floor(shown)}</span>
-      <svg viewBox="0 0 200 80" aria-hidden="true">
-        {[92, 68, 44, 20].map((radius, index) => (
-          <ellipse key={radius} cx="100" cy="40" rx={radius} ry={radius * 0.36} pathLength={100} strokeDasharray={`${Math.max(0, Math.min(100, shown * 1.6 - index * 18))} 100`} />
-        ))}
-      </svg>
+      <Mark size={132} spread={1 - Math.min(100, shown) / 100} />
     </div>
   )
 }

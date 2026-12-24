@@ -8,9 +8,8 @@
   color: var(--sand-light);
 }
 
-.home img {
+.home svg {
   display: block;
-  border-radius: 9px;
 }
 
 .items {

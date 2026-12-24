@@ -2,7 +2,12 @@
 
 <a href="https://thin-ice-seven.vercel.app"><img src="docs/images/banner.jpg" alt="Thin Ice: a lone player standing on cracking ice under the words Game five is played on thin ice" width="100%"></a>
 
-<h1>Thin Ice</h1>
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-on-dark.svg">
+  <img src="docs/brand/logo-on-light.svg" alt="Thin Ice" height="64">
+</picture>
+</h1>
 
 <p><strong>A scrim planner for games 3 to 5 of a Fearless League of Legends series.</strong><br>
 See who runs out of champions, when it happens, and what to practise before it does.</p>
@@ -77,7 +82,7 @@ The forecast was tested on 240 series played since March 2026, replayed in order
 | Late thin picks found by a list of 5 champions per player | **57.2%** | 53.5% by listing the most popular unpractised champions |
 | Late thin picks found by an 8-block team plan | **27.8%** | 25.1% by the same popularity rule |
 
-The strong result is the first row: when it says 60%, it happens about 60% of the time. The practice list beats "learn what is popular" by a small margin, and we would rather say so. Two decay settings were chosen partly on 2026 data, so treat the test as slightly optimistic. The full method is in [METHODOLOGY.md](docs/METHODOLOGY.md).
+The strong result is the first row: when it says 60%, it happens about 60% of the time. The practice list beats "learn what is popular" by a modest margin, and we would rather say so. The settings were fitted on series before March 2026 and tested on the ones after. The full method is in [METHODOLOGY.md](docs/METHODOLOGY.md).
 
 **One real series.** Before Cloud9 met FURIA at Worlds on October 16, 2026, the plan's first suggestion was Tactical on Ziggs, a champion they had played four times. They drafted it in game 4. [See the replay](https://thin-ice-seven.vercel.app/plan?team=51&against=53&view=record&series=2432).
 

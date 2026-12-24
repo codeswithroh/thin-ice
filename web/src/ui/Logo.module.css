@@ -1,25 +1,45 @@
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 19px;
-  font-weight: 560;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-}
-
-.logo svg {
-  width: 34px;
+.mark {
+  display: block;
   overflow: visible;
-}
-
-.logo ellipse {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.900;
-  transform-origin: 20px 20px;
-}
-
-.logo path {
   fill: currentColor;
+}
+
+.logo {
+  width: auto;
+  height: 34px;
+}
+
+.mark path {
+  transform-box: view-box;
+  transform-origin: 32px 28px;
+  transition: transform 0.55s var(--ease);
+}
+
+.cap {
+  transform: translate(calc(var(--spread, 0) * -4px), calc(var(--spread, 0) * -22px)) rotate(calc(var(--spread, 0) * -14deg));
+}
+
+.left {
+  transform: translate(calc(var(--spread, 0) * -24px), calc(var(--spread, 0) * 10px)) rotate(calc(var(--spread, 0) * -20deg));
+}
+
+.slip {
+  transform: translate(calc(var(--spread, 0) * 22px), calc(var(--spread, 0) * 18px)) rotate(calc(var(--spread, 0) * 34deg));
+}
+
+.slip,
+.dot {
+  fill: var(--signal);
+}
+
+:is(a, button):hover .cap {
+  transform: translate(-0.500px, -2px);
+}
+
+:is(a, button):hover .left {
+  transform: translate(-2px, 0.800px);
+}
+
+:is(a, button):hover .slip {
+  transform: translate(3px, 4px) rotate(9deg);
 }

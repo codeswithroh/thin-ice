@@ -35,7 +35,9 @@ export const Navigation = ({ arrived }: NavigationProps) => {
   return (
     <>
       <header className={`${styles.header} ${arrived ? styles.shown : ''}`}>
-        <Logo />
+        <a href="#top" aria-label="Thin Ice, back to the top" onClick={jump('top')}>
+          <Logo />
+        </a>
         <nav aria-label="Sections">
           {LINKS.map(([id, label]) => (
             <a key={id} href={`#${id}`} onClick={jump(id)}>
@@ -48,7 +50,9 @@ export const Navigation = ({ arrived }: NavigationProps) => {
         </LinkButton>
       </header>
       <div className={`${styles.dock} ${docked && !ending ? styles.up : ''}`}>
-        <Logo />
+        <a href="#top" aria-label="Thin Ice, back to the top" onClick={jump('top')}>
+          <Logo />
+        </a>
         <LinkButton to="/plan" look="light">
           Plan a series <ArrowRightIcon weight="bold" />
         </LinkButton>

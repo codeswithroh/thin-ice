@@ -1,5 +1,6 @@
 import { ArchiveIcon, CrosshairIcon, ListChecksIcon, SnowflakeIcon, type Icon } from '@phosphor-icons/react'
 import { Link } from 'wouter'
+import { Mark } from '@/ui/Logo'
 import { usePlanner } from '../state/PlannerContext'
 import { VIEWS, type View } from '../state/usePlan'
 import styles from './Rail.module.css'
@@ -16,7 +17,7 @@ export const Rail = () => {
   return (
     <nav className={styles.rail} aria-label="Planner views">
       <Link href="/" className={styles.home} aria-label="Thin Ice home">
-        <img src="/favicon.svg" alt="" width="40" height="40" />
+        <Mark size={42} />
       </Link>
       <div className={styles.items}>
         <i className={styles.marker} style={{ '--at': VIEWS.indexOf(plan.view) } as React.CSSProperties} />

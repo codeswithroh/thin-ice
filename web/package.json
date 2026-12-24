@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "lint": "oxlint src"
+    "lint": "oxlint src",
+    "brand": "node scripts/brand.mjs"
   },
   "dependencies": {
     "@fontsource-variable/host-grotesk": "^5.3.1",
