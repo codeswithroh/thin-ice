@@ -99,7 +99,7 @@
 
 .rows .none {
   background: none;
-  color: color-mix(in srgb, var(--sand) 66%, var(--blue));
+  color: color-mix(in srgb, var(--sand) 82%, var(--blue));
 }
 
 @media (max-width: 760px) {

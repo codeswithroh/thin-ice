@@ -126,13 +126,15 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
           <p>Played recently, and more practice wouldn’t lower the risk.</p>
           <ul>
             {brief.skips.slice(0, MAX_SKIPS).map((skip) => (
-              <Tooltip key={`${skip.player}-${skip.champion}`} label={skip.settled ? `${names.player(skip.player)} already has ${plural(skip.experience, 'pro game')} on ${names.champion(skip.champion)}.` : `${names.player(skip.player)} is unlikely to need ${names.champion(skip.champion)} late in this series.`}>
-                <li tabIndex={0}>
-                  <ChampionTile name={names.champion(skip.champion)} size={46} />
-                  <span>{names.player(skip.player)}</span>
-                  {skip.settled && <SnowflakeIcon weight="fill" />}
-                </li>
-              </Tooltip>
+              <li key={`${skip.player}-${skip.champion}`}>
+                <Tooltip label={skip.settled ? `${names.player(skip.player)} already has ${plural(skip.experience, 'pro game')} on ${names.champion(skip.champion)}.` : `${names.player(skip.player)} is unlikely to need ${names.champion(skip.champion)} late in this series.`}>
+                  <div tabIndex={0} role="note">
+                    <ChampionTile name={names.champion(skip.champion)} size={46} />
+                    <span>{names.player(skip.player)}</span>
+                    {skip.settled && <SnowflakeIcon weight="fill" />}
+                  </div>
+                </Tooltip>
+              </li>
             ))}
           </ul>
         </div>

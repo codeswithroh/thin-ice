@@ -49,14 +49,14 @@ export const Navigation = ({ arrived }: NavigationProps) => {
           Plan a series
         </LinkButton>
       </header>
-      <div className={`${styles.dock} ${docked && !ending ? styles.up : ''}`}>
+      <nav aria-label="Shortcuts" className={`${styles.dock} ${docked && !ending ? styles.up : ''}`}>
         <a href="#top" aria-label="Thin Ice, back to the top" onClick={jump('top')}>
           <Logo />
         </a>
         <LinkButton to="/plan" look="light">
           Plan a series <ArrowRightIcon weight="bold" />
         </LinkButton>
-      </div>
+      </nav>
     </>
   )
 }

@@ -8,6 +8,7 @@
   --sand-deep: #dfccaa;
   --ink: #0a1330;
   --signal: #f0481c;
+  --signal-ink: #c2340d;
   --signal-soft: #ffb59b;
   --line: color-mix(in srgb, var(--blue) 22%, transparent);
   --line-inverse: color-mix(in srgb, var(--sand) 24%, transparent);

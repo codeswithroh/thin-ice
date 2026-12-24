@@ -9,7 +9,7 @@ export const ExperienceChart = () => {
   const [active, setActive] = useState(1)
   return (
     <figure className={styles.figure}>
-      <div className={styles.plot} role="img" aria-label="Win rate against expectation by pro games on the champion">
+      <div className={styles.plot} role="group" aria-label="Win rate against expectation by pro games on the champion">
         {study.experience.map(({ label, points, picks }, index) => (
           <button key={label} className={`${styles.column} ${index === active ? styles.active : ''} ${points < 0 ? styles.below : styles.above}`} onPointerEnter={() => setActive(index)} onFocus={() => setActive(index)} aria-label={`${label} games: ${signed(points)} points over ${picks} picks`}>
             <span className={styles.value}>{signed(points)}</span>
