@@ -111,7 +111,7 @@ export const RecordView = ({ brief }: ReadyViewProps) => {
               When the forecast says a pick is likely to be thin, it usually is. Each dot is a group of late-series picks since March 2026. On the line means the forecast matched.
             </p>
             <p>
-              Eight blocks covered {percent(study.forecast.teamPlan.covered)} of a team’s late thin picks. Taking the most popular unpractised champions instead covered {percent(study.forecast.teamPlan.coveredByMeta)}.
+              Eight suggested champions covered {percent(study.forecast.teamPlan.covered)} of a team’s late thin picks. Taking the most popular unpractised champions instead covered {percent(study.forecast.teamPlan.coveredByMeta)}.
             </p>
           </div>
           <Calibration />

@@ -19,6 +19,8 @@ import gg.thinice.planner.NextGamePlanner
 import gg.thinice.planner.PracticeChoice
 import gg.thinice.planner.PracticePlanner
 import gg.thinice.planner.PressurePlanner
+import gg.thinice.planner.Scrim
+import gg.thinice.planner.ScrimScheduler
 import gg.thinice.planner.SkipReason
 
 class Briefing(private val archive: Archive) {
@@ -33,12 +35,14 @@ class Briefing(private val archive: Archive) {
         val matchup = resumed(opening, request.entered)
         val exposure = Exposure(matchup, Simulation(matchup, RUNS, SEED), request.bestOf)
         val planner = PracticePlanner(exposure, ROSTER_A)
+        val plan = planner.plan(request.blocks)
         return BriefView(
             day = day,
             bestOf = request.bestOf,
             reach = exposure.reach.toTypedArray(),
             sides = matchup.sides.mapIndexed { index, side -> sideView(side, index * ROLES, exposure, day, request.checkIns) }.toTypedArray(),
-            plan = planner.plan(request.blocks).map { stepView(it, exposure) }.toTypedArray(),
+            plan = plan.map { stepView(it, exposure) }.toTypedArray(),
+            scrims = ScrimScheduler(matchup.sides.first().seats, ledger.pairings).schedule(plan).map(::scrimView).toTypedArray(),
             options = planner.options.values.flatten().map { stepView(it, exposure) }.toTypedArray(),
             skips = ROSTER_A.flatMap { planner.skips(it, recentPicks(exposure.seat(it), day)) }
                 .map { SkipView(exposure.seat(it.seat).player, it.seat, it.champion, it.reason == SkipReason.SETTLED, it.experience, it.lateChance) }
@@ -140,6 +144,13 @@ class Briefing(private val archive: Archive) {
             choice.thinAfter.toTypedArray()
         )
     }
+
+    private fun scrimView(scrim: Scrim) = ScrimView(
+        champions = scrim.slots.map { it.champion }.toTypedArray(),
+        practice = scrim.slots.map { it.practice }.toTypedArray(),
+        anchor = scrim.anchor.toList().toTypedArray(),
+        anchorGames = ledger.pairings.gamesTogether(scrim.anchor.first, scrim.anchor.second),
+    )
 
     private fun recentPicks(seat: Seat, day: Double): Map<Int, Int> =
         ledger.appearancesOf(seat.player).filter { day - it.day <= RECENT_DAYS }.groupingBy { it.champion }.eachCount()

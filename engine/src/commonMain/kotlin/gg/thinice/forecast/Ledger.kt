@@ -18,6 +18,7 @@ class Ledger(private val championCount: Int, private val eventRegions: List<Regi
     private val regionMeta = Region.entries.associateWith { roleCounts(REGION_HALF_LIFE) }
     private val banMeta = DecayedCounts(championCount, BAN_HALF_LIFE)
     private val teamBans = mutableMapOf<Int, DecayedCounts>()
+    val pairings = Pairings(championCount)
     private val ratings = mutableMapOf<Int, Double>()
 
     constructor(catalog: Catalog) : this(catalog.champions.size, catalog.events.map(Region::ofEvent))
@@ -63,6 +64,7 @@ class Ledger(private val championCount: Int, private val eventRegions: List<Regi
 
     fun recordDraft(game: Game, day: Double, region: Region? = null) {
         game.lineups.forEach { lineup ->
+            pairings.record(lineup)
             lineup.players.forEachIndexed { role, player ->
                 val champion = lineup.picks[role]
                 appearances.getOrPut(player) { mutableListOf() } += Appearance(day, champion, role)

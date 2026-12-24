@@ -330,7 +330,7 @@ class MissingFieldException extends SerializationException {
     return $this;
   }
   static jp(missingFields, serialName) {
-    var tmp0_message = missingFields.v3() === 1 ? "Field '" + missingFields.w3(0) + "' is required for type with serial name '" + serialName + "', but it was missing" : 'Fields ' + toString(missingFields) + " are required for type with serial name '" + serialName + "', but they were missing";
+    var tmp0_message = missingFields.z3() === 1 ? "Field '" + missingFields.a4(0) + "' is required for type with serial name '" + serialName + "', but it was missing" : 'Fields ' + toString(missingFields) + " are required for type with serial name '" + serialName + "', but they were missing";
     return this.ip(tmp0_message, null, missingFields, serialName);
   }
   kp(newMessage) {
@@ -442,18 +442,18 @@ class ClassSerialDescriptorBuilder {
   }
   kq(elementName, descriptor, annotations, isOptional) {
     // Inline function 'kotlin.require' call
-    if (!this.bo_1.s3(elementName)) {
+    if (!this.bo_1.w3(elementName)) {
       var message = "Element with name '" + elementName + "' is already registered in " + this.xn_1;
       throw IllegalArgumentException.t(toString(message));
     }
     // Inline function 'kotlin.collections.plusAssign' call
-    this.ao_1.s3(elementName);
+    this.ao_1.w3(elementName);
     // Inline function 'kotlin.collections.plusAssign' call
-    this.co_1.s3(descriptor);
+    this.co_1.w3(descriptor);
     // Inline function 'kotlin.collections.plusAssign' call
-    this.do_1.s3(annotations);
+    this.do_1.w3(annotations);
     // Inline function 'kotlin.collections.plusAssign' call
-    this.eo_1.s3(isOptional);
+    this.eo_1.w3(isOptional);
   }
   fo(elementName, descriptor, annotations, isOptional, $super) {
     annotations = annotations === VOID ? emptyList() : annotations;
@@ -487,12 +487,12 @@ class SerialDescriptorImpl {
     // Inline function 'kotlin.collections.map' call
     var this_2 = withIndex(this.qq_1);
     // Inline function 'kotlin.collections.mapTo' call
-    var destination = ArrayList.a4(collectionSizeOrDefault(this_2, 10));
+    var destination = ArrayList.v3(collectionSizeOrDefault(this_2, 10));
     var _iterator__ex2g4s = this_2.l3();
     while (_iterator__ex2g4s.m3()) {
       var item = _iterator__ex2g4s.n3();
       var tmp$ret$4 = to(item.fg_1, item.eg_1);
-      destination.s3(tmp$ret$4);
+      destination.w3(tmp$ret$4);
     }
     this.uq_1 = toMap(destination);
     this.vq_1 = compactArray(typeParameters);
@@ -1323,7 +1323,7 @@ class CollectionLikeSerializer extends AbstractCollectionSerializer {
 }
 class CollectionSerializer extends CollectionLikeSerializer {
   zu(_this__u8e3s4) {
-    return _this__u8e3s4.v3();
+    return _this__u8e3s4.z3();
   }
   wv(_this__u8e3s4) {
     var tmp = ensureNotNull(_this__u8e3s4);
@@ -1350,10 +1350,10 @@ class ArrayListSerializer extends CollectionSerializer {
       // Inline function 'kotlin.collections.arrayListOf' call
       return ArrayList.b4();
     }
-    return ArrayList.a4(initialCapacityHint);
+    return ArrayList.v3(initialCapacityHint);
   }
   qu(_this__u8e3s4) {
-    return _this__u8e3s4.v3();
+    return _this__u8e3s4.z3();
   }
   ru(_this__u8e3s4) {
     var tmp = ensureNotNull(_this__u8e3s4);
@@ -1372,10 +1372,10 @@ class ArrayListSerializer extends CollectionSerializer {
       _this__u8e3s4.s8(expectedSize);
       return _this__u8e3s4;
     }
-    if (expectedSize === _this__u8e3s4.v3())
+    if (expectedSize === _this__u8e3s4.z3())
       return ArrayList.d4(_this__u8e3s4);
     // Inline function 'kotlin.also' call
-    var this_0 = ArrayList.a4(expectedSize);
+    var this_0 = ArrayList.v3(expectedSize);
     this_0.e4(_this__u8e3s4);
     return this_0;
   }
@@ -1405,7 +1405,7 @@ class HashSetSerializer extends CollectionSerializer {
     return newHashSet(initialCapacityHint);
   }
   jv(_this__u8e3s4) {
-    return _this__u8e3s4.v3();
+    return _this__u8e3s4.z3();
   }
   ru(_this__u8e3s4) {
     var tmp = ensureNotNull(_this__u8e3s4);
@@ -1421,7 +1421,7 @@ class HashSetSerializer extends CollectionSerializer {
   lv(_this__u8e3s4, expectedSize) {
     if (_this__u8e3s4 instanceof HashSet)
       return _this__u8e3s4;
-    if (expectedSize <= _this__u8e3s4.v3())
+    if (expectedSize <= _this__u8e3s4.z3())
       return HashSet.sa(_this__u8e3s4);
     // Inline function 'kotlin.also' call
     var this_0 = newHashSet(expectedSize);
@@ -1433,7 +1433,7 @@ class HashSetSerializer extends CollectionSerializer {
     return this.lv(isInterface(tmp, KtSet) ? tmp : THROW_CCE(), expectedSize);
   }
   mv(_this__u8e3s4, index, element) {
-    _this__u8e3s4.s3(element);
+    _this__u8e3s4.w3(element);
   }
   xu(_this__u8e3s4, index, element) {
     var tmp = ensureNotNull(_this__u8e3s4);
@@ -1456,7 +1456,7 @@ class LinkedHashSetSerializer extends CollectionSerializer {
     return newLinkedHashSet(initialCapacityHint);
   }
   pv(_this__u8e3s4) {
-    return _this__u8e3s4.v3();
+    return _this__u8e3s4.z3();
   }
   ru(_this__u8e3s4) {
     var tmp = ensureNotNull(_this__u8e3s4);
@@ -1472,7 +1472,7 @@ class LinkedHashSetSerializer extends CollectionSerializer {
   lv(_this__u8e3s4, expectedSize) {
     if (_this__u8e3s4 instanceof LinkedHashSet)
       return _this__u8e3s4;
-    if (expectedSize <= _this__u8e3s4.v3())
+    if (expectedSize <= _this__u8e3s4.z3())
       return LinkedHashSet.cc(_this__u8e3s4);
     // Inline function 'kotlin.also' call
     var this_0 = newLinkedHashSet(expectedSize);
@@ -1484,7 +1484,7 @@ class LinkedHashSetSerializer extends CollectionSerializer {
     return this.lv(isInterface(tmp, KtSet) ? tmp : THROW_CCE(), expectedSize);
   }
   rv(_this__u8e3s4, index, element) {
-    _this__u8e3s4.s3(element);
+    _this__u8e3s4.w3(element);
   }
   xu(_this__u8e3s4, index, element) {
     var tmp = ensureNotNull(_this__u8e3s4);
@@ -1595,7 +1595,7 @@ class HashMapSerializer extends MapLikeSerializer {
     return this.uv_1;
   }
   vv(_this__u8e3s4) {
-    return _this__u8e3s4.v3();
+    return _this__u8e3s4.z3();
   }
   wv(_this__u8e3s4) {
     var tmp = ensureNotNull(_this__u8e3s4);
@@ -1615,7 +1615,7 @@ class HashMapSerializer extends MapLikeSerializer {
     return newHashMap(initialCapacityHint);
   }
   zv(_this__u8e3s4) {
-    return imul(_this__u8e3s4.v3(), 2);
+    return imul(_this__u8e3s4.z3(), 2);
   }
   ru(_this__u8e3s4) {
     var tmp = ensureNotNull(_this__u8e3s4);
@@ -1631,7 +1631,7 @@ class HashMapSerializer extends MapLikeSerializer {
   bw(_this__u8e3s4, expectedSize) {
     if (_this__u8e3s4 instanceof HashMap)
       return _this__u8e3s4;
-    if (expectedSize <= _this__u8e3s4.v3())
+    if (expectedSize <= _this__u8e3s4.z3())
       return HashMap.r9(_this__u8e3s4);
     // Inline function 'kotlin.also' call
     var this_0 = newHashMap(expectedSize);
@@ -1652,7 +1652,7 @@ class LinkedHashMapSerializer extends MapLikeSerializer {
     return this.iw_1;
   }
   vv(_this__u8e3s4) {
-    return _this__u8e3s4.v3();
+    return _this__u8e3s4.z3();
   }
   wv(_this__u8e3s4) {
     var tmp = ensureNotNull(_this__u8e3s4);
@@ -1672,7 +1672,7 @@ class LinkedHashMapSerializer extends MapLikeSerializer {
     return newLinkedHashMap(initialCapacityHint);
   }
   jw(_this__u8e3s4) {
-    return imul(_this__u8e3s4.v3(), 2);
+    return imul(_this__u8e3s4.z3(), 2);
   }
   ru(_this__u8e3s4) {
     var tmp = ensureNotNull(_this__u8e3s4);
@@ -1688,7 +1688,7 @@ class LinkedHashMapSerializer extends MapLikeSerializer {
   bw(_this__u8e3s4, expectedSize) {
     if (_this__u8e3s4 instanceof LinkedHashMap)
       return _this__u8e3s4;
-    if (expectedSize <= _this__u8e3s4.v3())
+    if (expectedSize <= _this__u8e3s4.z3())
       return LinkedHashMap.bc(_this__u8e3s4);
     // Inline function 'kotlin.also' call
     var this_0 = newLinkedHashMap(expectedSize);
@@ -1728,10 +1728,10 @@ class ReferenceArraySerializer extends CollectionLikeSerializer {
       // Inline function 'kotlin.collections.arrayListOf' call
       return ArrayList.b4();
     }
-    return ArrayList.a4(initialCapacityHint);
+    return ArrayList.v3(initialCapacityHint);
   }
   qw(_this__u8e3s4) {
-    return _this__u8e3s4.v3();
+    return _this__u8e3s4.z3();
   }
   ru(_this__u8e3s4) {
     var tmp = ensureNotNull(_this__u8e3s4);
@@ -1747,7 +1747,7 @@ class ReferenceArraySerializer extends CollectionLikeSerializer {
   sw(_this__u8e3s4, expectedSize) {
     var expectedCapacity = coerceAtLeast(expectedSize, 0);
     // Inline function 'kotlin.also' call
-    var this_0 = ArrayList.a4(expectedCapacity);
+    var this_0 = ArrayList.v3(expectedCapacity);
     addAll(this_0, _this__u8e3s4);
     return this_0;
   }
@@ -3881,7 +3881,7 @@ class TaggedDecoder {
     return lastOrNull(this.p16_1);
   }
   g17(name) {
-    this.p16_1.s3(name);
+    this.p16_1.w3(name);
   }
   h17() {
     var r = this.p16_1.o5(get_lastIndex_0(this.p16_1));
@@ -4350,18 +4350,18 @@ function serializersForParameters(_this__u8e3s4, typeArguments, failOnMissingTyp
   if (failOnMissingTypeArgSerializer) {
     // Inline function 'kotlin.collections.map' call
     // Inline function 'kotlin.collections.mapTo' call
-    var destination = ArrayList.a4(collectionSizeOrDefault(typeArguments, 10));
+    var destination = ArrayList.v3(collectionSizeOrDefault(typeArguments, 10));
     var _iterator__ex2g4s = typeArguments.l3();
     while (_iterator__ex2g4s.m3()) {
       var item = _iterator__ex2g4s.n3();
       var tmp$ret$2 = serializer(_this__u8e3s4, item);
-      destination.s3(tmp$ret$2);
+      destination.w3(tmp$ret$2);
     }
     tmp = destination;
   } else {
     // Inline function 'kotlin.collections.map' call
     // Inline function 'kotlin.collections.mapTo' call
-    var destination_0 = ArrayList.a4(collectionSizeOrDefault(typeArguments, 10));
+    var destination_0 = ArrayList.v3(collectionSizeOrDefault(typeArguments, 10));
     var _iterator__ex2g4s_0 = typeArguments.l3();
     while (_iterator__ex2g4s_0.m3()) {
       var item_0 = _iterator__ex2g4s_0.n3();
@@ -4373,7 +4373,7 @@ function serializersForParameters(_this__u8e3s4, typeArguments, failOnMissingTyp
         tmp_0 = tmp0_elvis_lhs;
       }
       var tmp$ret$5 = tmp_0;
-      destination_0.s3(tmp$ret$5);
+      destination_0.w3(tmp$ret$5);
     }
     tmp = destination_0;
   }
@@ -4400,26 +4400,26 @@ function serializerOrNull_0(_this__u8e3s4, type) {
 function builtinParametrizedSerializer(_this__u8e3s4, serializers, elementClassifierIfArray) {
   var tmp;
   if (_this__u8e3s4.equals(getKClass(Collection)) || _this__u8e3s4.equals(getKClass(KtList)) || (_this__u8e3s4.equals(getKClass(KtMutableList)) || _this__u8e3s4.equals(getKClass(ArrayList)))) {
-    tmp = new ArrayListSerializer(serializers.w3(0));
+    tmp = new ArrayListSerializer(serializers.a4(0));
   } else if (_this__u8e3s4.equals(getKClass(HashSet))) {
-    tmp = new HashSetSerializer(serializers.w3(0));
+    tmp = new HashSetSerializer(serializers.a4(0));
   } else if (_this__u8e3s4.equals(getKClass(KtSet)) || (_this__u8e3s4.equals(getKClass(KtMutableSet)) || _this__u8e3s4.equals(getKClass(LinkedHashSet)))) {
-    tmp = new LinkedHashSetSerializer(serializers.w3(0));
+    tmp = new LinkedHashSetSerializer(serializers.a4(0));
   } else if (_this__u8e3s4.equals(getKClass(HashMap))) {
-    tmp = new HashMapSerializer(serializers.w3(0), serializers.w3(1));
+    tmp = new HashMapSerializer(serializers.a4(0), serializers.a4(1));
   } else if (_this__u8e3s4.equals(getKClass(KtMap)) || (_this__u8e3s4.equals(getKClass(KtMutableMap)) || _this__u8e3s4.equals(getKClass(LinkedHashMap)))) {
-    tmp = new LinkedHashMapSerializer(serializers.w3(0), serializers.w3(1));
+    tmp = new LinkedHashMapSerializer(serializers.a4(0), serializers.a4(1));
   } else if (_this__u8e3s4.equals(getKClass(Map$Entry))) {
-    tmp = MapEntrySerializer_0(serializers.w3(0), serializers.w3(1));
+    tmp = MapEntrySerializer_0(serializers.a4(0), serializers.a4(1));
   } else if (_this__u8e3s4.equals(getKClass(Pair))) {
-    tmp = PairSerializer_0(serializers.w3(0), serializers.w3(1));
+    tmp = PairSerializer_0(serializers.a4(0), serializers.a4(1));
   } else if (_this__u8e3s4.equals(getKClass(Triple))) {
-    tmp = TripleSerializer_0(serializers.w3(0), serializers.w3(1), serializers.w3(2));
+    tmp = TripleSerializer_0(serializers.a4(0), serializers.a4(1), serializers.a4(2));
   } else {
     var tmp_0;
     if (isReferenceArray(_this__u8e3s4)) {
       var tmp_1 = ensureNotNull(elementClassifierIfArray());
-      tmp_0 = ArraySerializer(isInterface(tmp_1, KClass) ? tmp_1 : THROW_CCE(), serializers.w3(0));
+      tmp_0 = ArraySerializer(isInterface(tmp_1, KClass) ? tmp_1 : THROW_CCE(), serializers.a4(0));
     } else {
       tmp_0 = null;
     }
@@ -4438,12 +4438,12 @@ function serializerByKTypeImpl(_this__u8e3s4, type, failOnMissingTypeArgSerializ
   // Inline function 'kotlin.collections.map' call
   var this_0 = type.b3();
   // Inline function 'kotlin.collections.mapTo' call
-  var destination = ArrayList.a4(collectionSizeOrDefault(this_0, 10));
+  var destination = ArrayList.v3(collectionSizeOrDefault(this_0, 10));
   var _iterator__ex2g4s = this_0.l3();
   while (_iterator__ex2g4s.m3()) {
     var item = _iterator__ex2g4s.n3();
     var tmp$ret$2 = typeOrThrow(item);
-    destination.s3(tmp$ret$2);
+    destination.w3(tmp$ret$2);
   }
   var typeArguments = destination;
   var tmp;
@@ -4518,7 +4518,7 @@ function nullable(_this__u8e3s4, shouldBeNullable) {
   return isInterface(_this__u8e3s4, KSerializer) ? _this__u8e3s4 : THROW_CCE();
 }
 function serializerByKTypeImpl$lambda($typeArguments) {
-  return () => $typeArguments.w3(0).a3();
+  return () => $typeArguments.a4(0).a3();
 }
 function get_SERIALIZERS_CACHE() {
   _init_properties_SerializersCache_kt__hgwi2p();
@@ -4608,7 +4608,7 @@ function PARAMETRIZED_SERIALIZERS_CACHE$lambda(clazz, types) {
   return parametrizedSerializerOrNull(clazz, serializers, PARAMETRIZED_SERIALIZERS_CACHE$lambda$lambda(types));
 }
 function PARAMETRIZED_SERIALIZERS_CACHE$lambda$lambda($types) {
-  return () => $types.w3(0).a3();
+  return () => $types.a4(0).a3();
 }
 function PARAMETRIZED_SERIALIZERS_CACHE_NULLABLE$lambda(clazz, types) {
   _init_properties_SerializersCache_kt__hgwi2p();
@@ -4625,7 +4625,7 @@ function PARAMETRIZED_SERIALIZERS_CACHE_NULLABLE$lambda(clazz, types) {
   return tmp;
 }
 function PARAMETRIZED_SERIALIZERS_CACHE_NULLABLE$lambda$lambda($types) {
-  return () => $types.w3(0).a3();
+  return () => $types.a4(0).a3();
 }
 var properties_initialized_SerializersCache_kt_q8kf25;
 function _init_properties_SerializersCache_kt__hgwi2p() {
@@ -4816,7 +4816,7 @@ function buildSerialDescriptor(serialName, kind, typeParameters, builder) {
   }
   var sdBuilder = new ClassSerialDescriptorBuilder(serialName);
   builder(sdBuilder);
-  return new SerialDescriptorImpl(serialName, kind, sdBuilder.ao_1.v3(), toList(typeParameters), sdBuilder);
+  return new SerialDescriptorImpl(serialName, kind, sdBuilder.ao_1.z3(), toList(typeParameters), sdBuilder);
 }
 function SerialDescriptorImpl$_get__hashCode__18ueju($this) {
   var tmp0 = $this.wq_1;
@@ -4847,7 +4847,7 @@ function buildClassSerialDescriptor(serialName, typeParameters, builderAction) {
   }
   var sdBuilder = new ClassSerialDescriptorBuilder(serialName);
   builderAction(sdBuilder);
-  return new SerialDescriptorImpl(serialName, StructureKind$CLASS$getInstance(), sdBuilder.ao_1.v3(), toList(typeParameters), sdBuilder);
+  return new SerialDescriptorImpl(serialName, StructureKind$CLASS$getInstance(), sdBuilder.ao_1.z3(), toList(typeParameters), sdBuilder);
 }
 function PrimitiveSerialDescriptor_0(serialName, kind) {
   // Inline function 'kotlin.text.isNotBlank' call
@@ -5019,7 +5019,7 @@ function requireNonNegativeIndex(index, name) {
 }
 function newHashSet(expectedCapacity) {
   var capacity = estimateCapacityForHashMap(expectedCapacity);
-  return HashSet.u3(capacity);
+  return HashSet.y3(capacity);
 }
 function newLinkedHashSet(expectedCapacity) {
   var capacity = estimateCapacityForHashMap(expectedCapacity);
@@ -5141,7 +5141,7 @@ function cachedSerialNames(_this__u8e3s4) {
   _init_properties_Platform_common_kt__3qzecs();
   if (isInterface(_this__u8e3s4, CachedNames))
     return _this__u8e3s4.xq();
-  var result = HashSet.u3(_this__u8e3s4.xp());
+  var result = HashSet.y3(_this__u8e3s4.xp());
   var inductionVariable = 0;
   var last = _this__u8e3s4.xp();
   if (inductionVariable < last)
@@ -5150,7 +5150,7 @@ function cachedSerialNames(_this__u8e3s4) {
       inductionVariable = inductionVariable + 1 | 0;
       // Inline function 'kotlin.collections.plusAssign' call
       var element = _this__u8e3s4.zp(i);
-      result.s3(element);
+      result.w3(element);
     }
      while (inductionVariable < last);
   return result;
@@ -5248,7 +5248,7 @@ function throwMissingFieldException(seen, goldenMask, descriptor) {
       if (!((missingFieldsBits & 1) === 0)) {
         // Inline function 'kotlin.collections.plusAssign' call
         var element = descriptor.zp(i);
-        missingFields.s3(element);
+        missingFields.w3(element);
       }
       missingFieldsBits = missingFieldsBits >>> 1 | 0;
     }
@@ -5304,14 +5304,14 @@ function PluginGeneratedSerialDescriptor$PluginGeneratedSerialDescriptor$typePar
     } else {
       // Inline function 'kotlin.collections.map' call
       // Inline function 'kotlin.collections.mapTo' call
-      var destination = ArrayList.a4(tmp1_safe_receiver.length);
+      var destination = ArrayList.v3(tmp1_safe_receiver.length);
       var inductionVariable = 0;
       var last = tmp1_safe_receiver.length;
       while (inductionVariable < last) {
         var item = tmp1_safe_receiver[inductionVariable];
         inductionVariable = inductionVariable + 1 | 0;
         var tmp$ret$2 = item.un();
-        destination.s3(tmp$ret$2);
+        destination.w3(tmp$ret$2);
       }
       tmp = destination;
     }

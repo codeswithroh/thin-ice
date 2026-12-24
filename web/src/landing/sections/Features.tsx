@@ -23,8 +23,8 @@ const PlanCard = () => {
   return (
     <article className={`${styles.card} ${styles.plan}`}>
       <header>
-        <h3>Tell it how many scrim blocks you have</h3>
-        <Stepper value={blocks} min={1} max={stairs.length} unit="block" onChange={setBlocks} />
+        <h3>Tell it how much you can practise</h3>
+        <Stepper value={blocks} min={1} max={stairs.length} unit="champion" onChange={setBlocks} />
       </header>
       <div className={styles.stairs}>
         <RiskStairs start={startingRisk} stairs={chosen} />

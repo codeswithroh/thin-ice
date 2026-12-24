@@ -66,6 +66,10 @@ class PracticeStep(
 
 @JsExport
 @Serializable
+class ScrimView(val champions: Array<Int>, val practice: Array<Boolean>, val anchor: Array<Int>, val anchorGames: Int)
+
+@JsExport
+@Serializable
 class SkipView(val player: Int, val role: Int, val champion: Int, val settled: Boolean, val experience: Int, val lateChance: Double)
 
 @JsExport
@@ -106,6 +110,7 @@ class BriefView(
     val reach: Array<Double>,
     val sides: Array<SideView>,
     val plan: Array<PracticeStep>,
+    val scrims: Array<ScrimView>,
     val options: Array<PracticeStep>,
     val skips: Array<SkipView>,
     val squeezes: Array<SqueezeView>,

@@ -301,8 +301,8 @@ class JsonObject extends JsonElement {
     var tmp = ensureNotNull(key);
     return this.t1a(typeof tmp === 'string' ? tmp : THROW_CCE());
   }
-  v3() {
-    return this.r1a_1.v3();
+  z3() {
+    return this.r1a_1.z3();
   }
   k5() {
     return this.r1a_1.k5();
@@ -409,14 +409,14 @@ class JsonArray extends JsonElement {
   l3() {
     return this.a1b_1.l3();
   }
-  w3(index) {
-    return this.a1b_1.w3(index);
+  a4(index) {
+    return this.a1b_1.a4(index);
   }
   c4(index) {
     return this.a1b_1.c4(index);
   }
-  v3() {
-    return this.a1b_1.v3();
+  z3() {
+    return this.a1b_1.z3();
   }
 }
 class JsonElementSerializer {
@@ -2799,7 +2799,7 @@ class JsonTreeListDecoder extends AbstractJsonTreeDecoder {
     JsonTreeListDecoder$static_init();
     super(json, value);
     this.e1i_1 = value;
-    this.f1i_1 = this.e1i_1.v3();
+    this.f1i_1 = this.e1i_1.z3();
     this.g1i_1 = -1;
   }
   g5() {
@@ -2809,7 +2809,7 @@ class JsonTreeListDecoder extends AbstractJsonTreeDecoder {
     return index.toString();
   }
   a1h(tag) {
-    return this.e1i_1.w3(toInt(tag));
+    return this.e1i_1.a4(toInt(tag));
   }
   es(descriptor) {
     while (this.g1i_1 < (this.f1i_1 - 1 | 0)) {
@@ -2847,12 +2847,12 @@ class JsonTreeMapDecoder extends JsonTreeDecoder {
     JsonTreeMapDecoder$static_init();
     super(json, value, descriptor);
     this.a1j_1 = toList(value.k5());
-    this.b1j_1 = imul(this.a1j_1.v3(), 2);
+    this.b1j_1 = imul(this.a1j_1.z3(), 2);
     this.c1j_1 = -1;
   }
   n16(descriptor, index) {
     var i = index / 2 | 0;
-    return this.a1j_1.w3(i);
+    return this.a1j_1.a4(i);
   }
   es(descriptor) {
     while (this.c1j_1 < (this.b1j_1 - 1 | 0)) {
@@ -3116,7 +3116,7 @@ class AbstractJsonLexer {
       }
       var tmp0_subject = lastToken;
       if (tmp0_subject === 8 || tmp0_subject === 6) {
-        tokenStack.s3(lastToken);
+        tokenStack.w3(lastToken);
       } else if (tmp0_subject === 9) {
         if (!(last(tokenStack) === 8)) {
           this.i1e('found ] instead of }');
@@ -3131,7 +3131,7 @@ class AbstractJsonLexer {
         this.i1e('Unexpected end of input due to malformed JSON during ignoring unknown keys');
       }
       this.u1f();
-      if (tokenStack.v3() === 0)
+      if (tokenStack.z3() === 0)
         return Unit$instance;
     }
   }
@@ -4030,7 +4030,7 @@ function buildDeserializationNamesMap(_this__u8e3s4, json) {
       while (_iterator__ex2g4s.m3()) {
         var element = _iterator__ex2g4s.n3();
         if (element instanceof JsonNames) {
-          destination.s3(element);
+          destination.w3(element);
         }
       }
       var tmp0_safe_receiver = singleOrNull(destination);
@@ -4095,7 +4095,7 @@ function serializationNamesIndices$lambda($this_serializationNamesIndices, $stra
       var tmp_2 = tmp;
       var baseName = $this_serializationNamesIndices.zp(tmp_2);
       var name = $strategy.m1e($this_serializationNamesIndices, tmp_2, baseName);
-      if (!trackingSet.s3(name))
+      if (!trackingSet.w3(name))
         throw JsonEncodingException.x1c("The transformed name '" + name + "' for property " + baseName + ' already exists ' + ('in ' + toString_0($this_serializationNamesIndices)), $this_serializationNamesIndices.up());
       tmp_1[tmp_2] = name;
       tmp = tmp + 1 | 0;
@@ -4207,7 +4207,7 @@ function checkEncodingConflicts(_this__u8e3s4, serializer, actualSerializer, cla
 function encodeByWriter(json, writer, serializer, value) {
   var tmp = LexerMode$OBJ$getInstance();
   // Inline function 'kotlin.arrayOfNulls' call
-  var size = get_entries().v3();
+  var size = get_entries().z3();
   var tmp$ret$0 = Array(size);
   var encoder = StreamingJsonEncoder.i1f(writer, json, tmp, tmp$ret$0);
   encoder.ft(serializer, value);
@@ -4287,7 +4287,7 @@ function JsonTreeReader$readArray($this) {
   var result = ArrayList.b4();
   while ($this.j1f_1.q1f()) {
     var element = $this.t1f();
-    result.s3(element);
+    result.w3(element);
     lastToken = $this.j1f_1.u1f();
     if (!(lastToken === 4)) {
       var tmp0 = $this.j1f_1;

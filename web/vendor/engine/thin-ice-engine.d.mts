@@ -113,6 +113,19 @@ export declare namespace PracticeStep {
         const constructor: abstract new () => PracticeStep;
     }
 }
+export declare class ScrimView {
+    constructor(champions: Array<number>, practice: Array<boolean>, anchor: Array<number>, anchorGames: number);
+    get champions(): Array<number>;
+    get practice(): Array<boolean>;
+    get anchor(): Array<number>;
+    get anchorGames(): number;
+}
+export declare namespace ScrimView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => ScrimView;
+    }
+}
 export declare class SkipView {
     constructor(player: number, role: number, champion: number, settled: boolean, experience: number, lateChance: number);
     get player(): number;
@@ -207,12 +220,13 @@ export declare namespace NextGameView {
     }
 }
 export declare class BriefView {
-    constructor(day: number, bestOf: number, reach: Array<number>, sides: Array<SideView>, plan: Array<PracticeStep>, options: Array<PracticeStep>, skips: Array<SkipView>, squeezes: Array<SqueezeView>, played: Array<PlayedGame>, next: Nullable<NextGameView>);
+    constructor(day: number, bestOf: number, reach: Array<number>, sides: Array<SideView>, plan: Array<PracticeStep>, scrims: Array<ScrimView>, options: Array<PracticeStep>, skips: Array<SkipView>, squeezes: Array<SqueezeView>, played: Array<PlayedGame>, next: Nullable<NextGameView>);
     get day(): number;
     get bestOf(): number;
     get reach(): Array<number>;
     get sides(): Array<SideView>;
     get plan(): Array<PracticeStep>;
+    get scrims(): Array<ScrimView>;
     get options(): Array<PracticeStep>;
     get skips(): Array<SkipView>;
     get squeezes(): Array<SqueezeView>;

@@ -51,6 +51,12 @@ The planner tries each player's ten likeliest thin champions, re-runs the foreca
 
 Champions the player already knows well, or is unlikely to need, go on the "leave alone" list.
 
+## The scrim schedule
+
+A scrim needs five champions, not one. The schedule uses as few scrims as the busiest player needs, spreads everyone's practice champions across them, and fills the gaps with champions a player already knows.
+
+To choose who goes with whom, it counts how often two champions were drafted by the same team since January 2025 and compares that with what their popularity alone would give. It then swaps champions between scrims until no swap makes the drafts more like real ones. This is a guide to what fits, not a claim that a draft is strong.
+
 ## The pressure plan
 
 For an opponent, the same machinery runs backwards. It removes up to three settled champions from game 3 on, each time choosing the one that raises their late thin chance the most.

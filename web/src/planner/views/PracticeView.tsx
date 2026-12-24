@@ -10,6 +10,7 @@ import { ChampionTile } from '@/ui/ChampionTile'
 import { Stepper } from '@/ui/Stepper'
 import { Tooltip } from '@/ui/Tooltip'
 import { ScrimBook } from '../parts/ScrimBook'
+import { ScrimSchedule } from '../parts/ScrimSchedule'
 import { usePlanner } from '../state/PlannerContext'
 import { MAX_BLOCKS, PLANNING_AHEAD } from '../state/usePlan'
 import type { ReadyViewProps } from './types'
@@ -36,7 +37,8 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
   const copyPlan = async () => {
     const title = `${names.team(plan.team)} against ${names.team(plan.against)}, best of ${brief.bestOf}`
     const lines = stairs.map(({ player, champion, experience }, index) => `${index + 1}. ${player}: ${champion}, ${BLOCK_GAMES} scrims (${plural(experience, 'game')} so far)`)
-    await navigator.clipboard.writeText([title, ...lines, window.location.href].join('\n'))
+    const drafts = brief.scrims.map(({ champions, practice }, index) => `Scrim ${index + 1}: ${champions.map((champion, role) => `${names.champion(champion)}${practice[role] ? '*' : ''}`).join(', ')}`)
+    await navigator.clipboard.writeText([title, ...lines, '', ...drafts, '* to practise', '', window.location.href].join('\n'))
     setCopied(true)
     setTimeout(() => setCopied(false), COPIED_MS)
   }
@@ -47,11 +49,11 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
     <section className={styles.view}>
       <header className={styles.header}>
         <h1>
-          {plural(brief.plan.length, 'block')}, <em>{removed.toFixed(1)} fewer</em> thin picks
+          {plural(brief.plan.length, 'champion')}, <em>{removed.toFixed(1)} fewer</em> thin picks
         </h1>
         <div className={styles.budget}>
-          <span>Scrim blocks this week</span>
-          <Stepper value={plan.blocks} min={1} max={MAX_BLOCKS} unit="block" onChange={(blocks) => update({ blocks })} />
+          <span>Champions to practise</span>
+          <Stepper value={plan.blocks} min={1} max={MAX_BLOCKS} unit="champion" onChange={(blocks) => update({ blocks })} />
           <Tooltip label="Copy the list as text for the team chat">
             <Button onClick={() => void copyPlan()}>
               <CopySimpleIcon weight="bold" /> {copied ? 'Copied' : 'Copy plan'}
@@ -62,7 +64,7 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
       <div className={styles.chart}>
         <RiskStairs start={start} stairs={stairs} active={hovered} onHover={setHovered} />
         <p>
-          Expected thin picks in games 3 to {brief.bestOf}, as each block lands. In past results, each extra thin pick in a late game went with {THIN_COST.toFixed(1)} fewer points of win chance.
+          Expected thin picks in games 3 to {brief.bestOf}, as each champion is practised. In past results, each extra thin pick in a late game went with {THIN_COST.toFixed(1)} fewer points of win chance.
         </p>
       </div>
       <ol className={styles.list}>
@@ -104,6 +106,7 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
           })}
         </AnimatePresence>
       </ol>
+      <ScrimSchedule scrims={brief.scrims} players={brief.sides[0].seats.map(({ player }) => player)} editable={editable} />
       {editable && <ScrimBook seats={brief.sides[0].seats} />}
       <div className={styles.lower}>
         <div className={styles.loads}>
