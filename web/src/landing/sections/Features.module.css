@@ -61,6 +61,87 @@
   height: 280px;
 }
 
+.pool {
+  grid-column: span 8;
+}
+
+.pool header,
+.pool footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pool h3 {
+  max-width: none;
+}
+
+.pool li {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 0;
+  border-top: 1px solid var(--line);
+}
+
+.pool li > b {
+  font-size: 18px;
+  font-weight: 520;
+}
+
+.pool li > div {
+  display: flex;
+  gap: 8px;
+}
+
+.pool li > span {
+  white-space: nowrap;
+}
+
+.pool li > .dry {
+  color: var(--signal);
+  font-weight: 560;
+}
+
+.pool li > div > span {
+  transition: transform 0.6s var(--ease), opacity 0.5s;
+}
+
+.pool li > div > .melted {
+  transform: translateY(9px) scale(0.62) rotate(-8deg);
+  opacity: 0.22;
+}
+
+.scrim {
+  grid-column: span 4;
+  background: var(--blue-deep);
+  color: var(--sand-light);
+}
+
+.draft {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.draft > span {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  overflow: hidden;
+  font-size: 13.500px;
+  animation: deal 0.5s var(--ease) backwards;
+}
+
+.draft > span > span {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
 .check {
   grid-column: span 4;
   background: var(--sand-deep);
@@ -132,6 +213,13 @@
   font-size: 14.500px;
 }
 
+@keyframes deal {
+  from {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
 @keyframes stamp {
   from {
     transform: scale(2);
@@ -144,8 +232,36 @@
     grid-column: 1 / -1;
   }
 
+  .pool li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .pool li > div {
+    grid-column: 1 / -1;
+    gap: 5px;
+  }
+
   .open {
     grid-template-columns: 1fr;
     justify-items: start;
+  }
+}
+
+@media (max-width: 480px) {
+  .pool li > div > :nth-child(n + 7) {
+    display: none;
+  }
+
+  .pool h3 {
+    font-size: 22px;
+  }
+
+  .pool header > div {
+    flex: 1;
+  }
+
+  .pool header button {
+    flex: 1;
+    padding: 0;
   }
 }

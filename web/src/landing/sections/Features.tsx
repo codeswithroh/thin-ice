@@ -3,13 +3,14 @@ import { useState } from 'react'
 import { Calibration } from '@/charts/Calibration'
 import { RiskStairs } from '@/charts/RiskStairs'
 import { ThinLines } from '@/charts/ThinLines'
-import { brief, championName, ours, playerName, stairs, startingRisk, teamName, theirs } from '@/lib/caseStudy'
+import { brief, championName, liveLink, ours, playerName, settledPools, stairs, startingRisk, teamName, theirs, usedBefore } from '@/lib/caseStudy'
 import { percent } from '@/lib/format'
 import { ROLES } from '@/lib/game'
 import { study } from '@/lib/study'
 import { RisingText } from '@/motion/RisingText'
 import { LinkButton } from '@/ui/Button'
 import { ChampionTile } from '@/ui/ChampionTile'
+import { Segmented } from '@/ui/Segmented'
 import { Stepper } from '@/ui/Stepper'
 import styles from './Features.module.css'
 
@@ -64,6 +65,63 @@ const SqueezeCard = () => {
   )
 }
 
+const POOL_SHOWN = 7
+
+const PoolCard = () => {
+  const [game, setGame] = useState(0)
+  const used = usedBefore(game)
+  return (
+    <article className={`${styles.card} ${styles.pool}`}>
+      <header>
+        <h3>Between games, see what is left</h3>
+        <Segmented value={game} options={brief.played.map((_, index) => ({ value: index, label: `Game ${index + 1}` }))} label="Before game" onChange={setGame} />
+      </header>
+      <ul>
+        {settledPools.map(({ player, champions }) => {
+          const left = champions.filter((champion) => !used.has(champion)).length
+          return (
+            <li key={player}>
+              <b>{playerName(player)}</b>
+              <div>
+                {champions.slice(0, POOL_SHOWN).map((champion) => (
+                  <ChampionTile key={champion} name={championName(champion)} size={46} className={used.has(champion) ? styles.melted : ''} />
+                ))}
+              </div>
+              <span className={left ? '' : styles.dry}>{left ? `${left} of ${champions.length} left` : 'None left'}</span>
+            </li>
+          )
+        })}
+      </ul>
+      <footer>
+        <p>Cloud9’s likeliest settled champions against FURIA. By game four, Tactical had none.</p>
+        <LinkButton to={liveLink}>Play the series</LinkButton>
+      </footer>
+    </article>
+  )
+}
+
+const ScrimCard = () => {
+  const [index, setIndex] = useState(0)
+  const { champions, practice, anchor, anchorGames } = brief.scrims[index]
+  return (
+    <article className={`${styles.card} ${styles.scrim}`}>
+      <h3>Scrim whole drafts, not lone picks</h3>
+      <div className={styles.draft} key={index}>
+        {champions.map((champion, role) => (
+          <span key={role} style={{ animationDelay: `${role * 60}ms` }}>
+            <ChampionTile name={championName(champion)} size={62} tone={practice[role] ? 'thin' : 'plain'} />
+            {playerName(ours.seats[role].player)}
+          </span>
+        ))}
+      </div>
+      <p>
+        {championName(anchor[0])} and {championName(anchor[1])} were drafted together in {anchorGames} pro games. Orange is practice, blue is comfort.
+      </p>
+      <Segmented value={index} options={brief.scrims.map((_, scrim) => ({ value: scrim, label: `${scrim + 1}` }))} label="Scrim" onChange={setIndex} />
+    </article>
+  )
+}
+
 export const Features = () => (
   <section id="features" className={styles.section}>
     <RisingText className={styles.title} text="A week of scrims, *in_the_right_order*" />
@@ -75,6 +133,8 @@ export const Features = () => (
       </article>
       <SqueezeCard />
       <PlanCard />
+      <ScrimCard />
+      <PoolCard />
       <article className={`${styles.card} ${styles.check}`}>
         <h3>Check it against what happened</h3>
         <Calibration />

@@ -1,5 +1,6 @@
 import type { BriefView } from '@engine'
 import record from '@data/case.json'
+import { isThin } from './game'
 
 export const brief = record.brief as unknown as BriefView
 
@@ -33,4 +34,14 @@ export const stairs = brief.plan.map((step) => ({
 
 export const startingRisk = ours.seats.reduce((total, seat) => total + seat.lateThin, 0)
 
-export const caseLink = `/plan?team=${ours.team}&against=${theirs.team}&series=${record.series}&view=record`
+export const settledPools = ours.seats.map((seat) => ({
+  player: seat.player,
+  champions: seat.champions.filter(({ experience }) => !isThin(experience)).map(({ champion }) => champion),
+}))
+
+export const usedBefore = (game: number) => new Set(brief.played.slice(0, game).flatMap(({ picks }) => picks.map(({ champion }) => champion)))
+
+const caseAt = (view: string) => `/plan?team=${ours.team}&against=${theirs.team}&series=${record.series}&view=${view}`
+
+export const caseLink = caseAt('record')
+export const liveLink = caseAt('live')
