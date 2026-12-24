@@ -13,7 +13,9 @@ import gg.thinice.forecast.Simulation
 import gg.thinice.model.Archive
 import gg.thinice.model.MISSING
 import gg.thinice.model.ROLES
+import gg.thinice.model.Season
 import gg.thinice.model.Series
+import gg.thinice.planner.ESTABLISHED_GAMES
 import gg.thinice.planner.Exposure
 import gg.thinice.planner.NextGamePlanner
 import gg.thinice.planner.PracticeChoice
@@ -22,16 +24,16 @@ import gg.thinice.planner.PressurePlanner
 import gg.thinice.planner.Scrim
 import gg.thinice.planner.ScrimScheduler
 import gg.thinice.planner.SkipReason
+import gg.thinice.planner.lateChecks
 
-class Briefing(private val archive: Archive) {
+class Briefing(private val archive: Archive, private val season: Season? = null) {
     private var ledger = Ledger(archive.catalog)
     private var recorded = 0
 
     fun brief(request: BriefRequest): BriefView {
         val replayed = archive.series.getOrNull(request.beforeSeries)
-        val day = replayed?.day ?: (archive.series.last().day + DAYS_AHEAD)
-        advanceTo(replayed?.index ?: archive.series.size)
-        val opening = adjusted(Matchup.of(ledger, day, request.teams.toList(), request.players.map { it.toList() }), request.checkIns)
+        val day = dayOf(request, replayed)
+        val opening = adjusted(openingOf(request, replayed), request.checkIns)
         val matchup = resumed(opening, request.entered)
         val exposure = Exposure(matchup, Simulation(matchup, RUNS, SEED), request.bestOf)
         val planner = PracticePlanner(exposure, ROSTER_A)
@@ -59,6 +61,30 @@ class Briefing(private val archive: Archive) {
             played = replayed?.takeIf { it.teams.toSet() == request.teams.toSet() }?.let { playedGames(it, matchup, exposure) }.orEmpty().toTypedArray(),
             next = if (request.live && exposure.isOpen) nextGame(exposure) else null,
         )
+    }
+
+    fun forecast(request: BriefRequest): ForecastView {
+        val replayed = archive.series.getOrNull(request.beforeSeries)
+        val matchup = openingOf(request, replayed)
+        val simulation = Simulation(matchup, FORECAST_RUNS, SEED)
+        val outlooks = matchup.seats.indices.map(simulation::outlook)
+        val checks = replayed?.let { series ->
+            outlooks.flatMapIndexed { index, outlook -> if (isEstablished(matchup.seats[index])) lateChecks(matchup, index, outlook, series) else emptyList() }
+        }.orEmpty()
+        return ForecastView(
+            expected = outlooks.chunked(ROLES) { side -> Array(request.bestOf) { game -> side.sumOf { it.thin[game] } } }.toTypedArray(),
+            checked = checks.groupBy { it.game }.map { [game, picks] -> GameCheck(game, picks.size, picks.count { it.thin }, picks.sumOf { it.forecast }) }.toTypedArray(),
+            error = checks.sumOf { it.error },
+        )
+    }
+
+    private fun isEstablished(seat: Seat) = ledger.appearancesOf(seat.player).size >= ESTABLISHED_GAMES
+
+    private fun dayOf(request: BriefRequest, replayed: Series?): Double = replayed?.day ?: maxOf(request.day, archive.series.last().day)
+
+    private fun openingOf(request: BriefRequest, replayed: Series?): Matchup {
+        advanceTo(replayed?.index ?: archive.series.size)
+        return Matchup.of(ledger, dayOf(request, replayed), request.teams.toList(), request.players.map { it.toList() })
     }
 
     private fun resumed(matchup: Matchup, entered: Array<EnteredGame>): Matchup {
@@ -90,7 +116,10 @@ class Briefing(private val archive: Archive) {
             ledger = Ledger(archive.catalog)
             recorded = 0
         }
-        while (recorded < index) ledger.record(archive.series[recorded++])
+        while (recorded < index) {
+            ledger.record(archive.series[recorded++])
+            if (recorded == season?.firstSeries) season.priors.forEach(ledger::recordPrior)
+        }
     }
 
     private fun adjusted(matchup: Matchup, checkIns: Array<CheckIn>): Matchup {
@@ -111,7 +140,7 @@ class Briefing(private val archive: Archive) {
 
     private fun seatView(seat: Seat, outlook: Outlook, exposure: Exposure, day: Double, checkIns: Array<CheckIn>): SeatView {
         val history = ledger.appearancesOf(seat.player)
-        val lastPlayed = history.associate { it.champion to it.day }
+        val lastPlayed = history.groupingBy { it.champion }.fold(0.0) { latest, played -> maxOf(latest, played.day) }
         val stage = ledger.experienceOf(seat.player)
         val listed = seat.pool.indices.filter { champion -> outlook.picks.any { it[champion] >= LISTED_CHANCE } || stage[champion] > 0 }
         return SeatView(
@@ -180,8 +209,8 @@ class Briefing(private val archive: Archive) {
 
     private companion object {
         const val RUNS = 400
+        const val FORECAST_RUNS = 200
         const val SEED = 20260113
-        const val DAYS_AHEAD = 7.0
         const val RECENT_DAYS = 90.0
         const val LISTED_BANS = 6
         const val LISTED_CHANCE = 0.01

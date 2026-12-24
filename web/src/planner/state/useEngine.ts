@@ -1,16 +1,26 @@
-import type { BriefRequest, BriefView } from '@engine'
+import type { BriefRequest, BriefView, DirectoryView, ForecastView } from '@engine'
 import { useEffect, useState } from 'react'
-import { loadBrief, loadDirectory } from '@/engine/client'
+import { loadBrief, loadDirectory, loadForecast, refreshDirectory } from '@/engine/client'
 import { indexDirectory, type IndexedDirectory } from '@/engine/names'
 
 type Loaded<Value> = { value?: Value; error?: string }
 
 export const useDirectory = () => {
-  const [state, setState] = useState<Loaded<IndexedDirectory>>({})
+  const [state, setState] = useState<Loaded<IndexedDirectory> & { checkedAt?: number }>({})
   useEffect(() => {
     let current = true
+    const show = (directory: DirectoryView, checkedAt?: number) => current && setState({ value: indexDirectory(directory), checkedAt })
     loadDirectory().then(
-      (directory) => current && setState({ value: indexDirectory(directory) }),
+      (known) => {
+        show(known)
+        refreshDirectory(known).then(
+          ({ directory, checkedAt }) => {
+            if (directory !== known) forget()
+            show(directory, checkedAt)
+          },
+          () => undefined,
+        )
+      },
       (error: Error) => current && setState({ error: error.message }),
     )
     return () => void (current = false)
@@ -24,6 +34,32 @@ const KEPT = 24
 const remember = (key: string, brief: BriefView) => {
   recent.set(key, brief)
   if (recent.size > KEPT) recent.delete(recent.keys().next().value!)
+}
+
+const forecasts = new Map<string, ForecastView>()
+
+const forget = () => {
+  recent.clear()
+  forecasts.clear()
+}
+
+export const useForecasts = (requests: BriefRequest[]) => {
+  const [, setDone] = useState(0)
+  useEffect(() => {
+    let current = true
+    const fill = async () => {
+      for (const request of requests) {
+        const key = JSON.stringify(request)
+        if (!current) return
+        if (forecasts.has(key)) continue
+        forecasts.set(key, await loadForecast(request))
+        setDone((done) => done + 1)
+      }
+    }
+    fill().catch(() => undefined)
+    return () => void (current = false)
+  }, [requests])
+  return requests.map((request) => forecasts.get(JSON.stringify(request)))
 }
 
 type Answer = { key: string; subject: string; brief?: BriefView; error?: string }

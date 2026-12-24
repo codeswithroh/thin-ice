@@ -2,6 +2,7 @@ import type { BriefRequest, BriefView } from '@engine'
 import { createContext, useCallback, useContext, useMemo, useRef, type ReactNode } from 'react'
 import type { IndexedDirectory } from '@/engine/names'
 import { ROLES } from '@/lib/game'
+import { planningDay } from '@/lib/season'
 import { PLANNING_AHEAD, usePlan, type Plan, type View } from './usePlan'
 import { useCheckIns, type CheckInActions } from './useCheckIns'
 import { useBrief } from './useEngine'
@@ -14,6 +15,7 @@ type PlannerValue = IndexedDirectory &
     brief?: BriefView
     busy: boolean
     error?: string
+    checkedAt?: number
   }
 
 const PlannerContext = createContext<PlannerValue | undefined>(undefined)
@@ -24,7 +26,7 @@ const rosterOf = ({ directory, teams }: IndexedDirectory, plan: Plan, team: numb
   return ROLES.map((_, role) => plan.swaps[side * ROLES.length + role] ?? base[role])
 }
 
-export const PlannerProvider = ({ indexed, children }: { indexed: IndexedDirectory; children: ReactNode }) => {
+export const PlannerProvider = ({ indexed, checkedAt, children }: { indexed: IndexedDirectory; checkedAt?: number; children: ReactNode }) => {
   const [plan, update] = usePlan(indexed)
   const actions = useCheckIns()
   const parked = useRef<Partial<Plan>>({})
@@ -49,6 +51,7 @@ export const PlannerProvider = ({ indexed, children }: { indexed: IndexedDirecto
       players,
       bestOf: plan.bestOf,
       beforeSeries: plan.series,
+      day: planningDay(indexed.directory, plan.team, plan.against),
       blocks: plan.blocks,
       checkIns: plan.series === PLANNING_AHEAD ? checkIns.filter(({ player }) => onIce.has(player)) : [],
       ...(plan.view === 'live' ? { live: true, entered: plan.games } : {}),
@@ -56,7 +59,7 @@ export const PlannerProvider = ({ indexed, children }: { indexed: IndexedDirecto
   }, [indexed, plan, checkIns])
 
   const { brief, busy, error } = useBrief(request)
-  const value = useMemo(() => ({ ...indexed, ...actions, plan, update, goTo, brief, busy, error }), [indexed, actions, plan, update, goTo, brief, busy, error])
+  const value = useMemo(() => ({ ...indexed, ...actions, plan, update, goTo, brief, busy, error, checkedAt }), [indexed, actions, plan, update, goTo, brief, busy, error, checkedAt])
   return <PlannerContext value={value}>{children}</PlannerContext>
 }
 

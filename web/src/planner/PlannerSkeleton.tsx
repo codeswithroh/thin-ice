@@ -61,11 +61,19 @@ const RecordGhost = () => (
   </>
 )
 
+const SeasonGhost = () => (
+  <>
+    <i className={styles.title} />
+    <Row look={styles.cards} count={9} />
+  </>
+)
+
 const GHOSTS: Record<View, { look: string; body: ReactNode }> = {
   rink: { look: styles.ice, body: <IceGhost /> },
   opponent: { look: styles.ice, body: <IceGhost /> },
   practice: { look: styles.sheet, body: <ScrimGhost /> },
   live: { look: styles.live, body: <LiveGhost /> },
+  season: { look: styles.sheet, body: <SeasonGhost /> },
   record: { look: styles.sheet, body: <RecordGhost /> },
 }
 

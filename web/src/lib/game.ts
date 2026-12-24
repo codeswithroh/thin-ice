@@ -1,5 +1,6 @@
 export const THIN_BELOW = 5
 export const LATE_FROM = 2
+export const ESTABLISHED = 40
 export const BLOCK_GAMES = 5
 export const ROLES = ['Top', 'Jungle', 'Mid', 'Bot', 'Support'] as const
 export const GAMES = [0, 1, 2, 3, 4]

@@ -3,6 +3,7 @@ package gg.thinice.forecast
 import gg.thinice.model.Catalog
 import gg.thinice.model.Game
 import gg.thinice.model.MISSING
+import gg.thinice.model.PriorGames
 import gg.thinice.model.ROLES
 import gg.thinice.model.Region
 import gg.thinice.model.Series
@@ -51,6 +52,11 @@ class Ledger(private val championCount: Int, private val eventRegions: List<Regi
         val meta = banMeta.shares()
         val own = teamBans[team]?.shares() ?: return meta
         return DoubleArray(championCount) { (meta[it] + own[it]) / 2 }
+    }
+
+    fun recordPrior(prior: PriorGames) {
+        appearances.getOrPut(prior.player) { mutableListOf() } += List(prior.games) { Appearance(prior.lastDay, prior.champion, prior.role) }
+        experience.getOrPut(prior.player) { IntArray(championCount) }[prior.champion] += prior.games
     }
 
     fun record(series: Series) {

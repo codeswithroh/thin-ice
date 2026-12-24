@@ -13,8 +13,11 @@ import gg.thinice.model.ArchiveFormat
 import gg.thinice.model.ROLES
 import gg.thinice.model.SEATS
 import gg.thinice.model.Series
+import gg.thinice.planner.ESTABLISHED_GAMES
 import gg.thinice.planner.Exposure
 import gg.thinice.planner.PracticePlanner
+import gg.thinice.planner.lateChecks
+import gg.thinice.planner.squaredError
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -24,10 +27,8 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.io.File
 import java.time.LocalDate
-import kotlin.math.pow
 import kotlin.time.measureTimedValue
 
-private const val ESTABLISHED_GAMES = 40
 private const val STUDY_RUNS = 200
 private const val STUDY_SEED = 7
 private const val Z_95 = 1.96
@@ -190,20 +191,16 @@ private fun checkSeries(snapshot: SeriesSnapshot): List<SeatCheck> {
         val outlook = exposure.outlook(index)
         val planned = planner.options.getValue(index).take(LIST_LENGTH).map { it.champion }
         val popular = popularThinPicks(index..index, exposure, snapshot).take(LIST_LENGTH).map { it.second }
-        snapshot.series.games.withIndex().drop(LATE_FROM).mapNotNull { [number, game] ->
-            val lineup = game.lineups.first { it.team == snapshot.matchup.sides[index / ROLES].team }
-            if (lineup.players[seat.role] != seat.player) return@mapNotNull null
-            val pick = lineup.picks[seat.role]
-            val thin = seat.isThin[pick]
+        lateChecks(snapshot.matchup, index, outlook, snapshot.series).map { check ->
             SeatCheck(
-                forecast = outlook.thin[number],
-                betweenGames = resumed.getValue(number).outlook(index).thin[number],
-                game = number,
-                thin = thin,
-                playerList = pick in planned,
-                playerMeta = pick in popular,
-                teamPlan = (index to pick) in teamPlans,
-                teamMeta = (index to pick) in teamMeta,
+                forecast = check.forecast,
+                betweenGames = resumed.getValue(check.game).outlook(index).thin[check.game],
+                game = check.game,
+                thin = check.thin,
+                playerList = check.pick in planned,
+                playerMeta = check.pick in popular,
+                teamPlan = (index to check.pick) in teamPlans,
+                teamMeta = (index to check.pick) in teamMeta,
             )
         }
     }
@@ -229,11 +226,9 @@ private fun forecastCheck(snapshots: List<SeriesSnapshot>, history: List<DraftRo
     )
 }
 
-private fun brier(checks: List<SeatCheck>, forecast: (SeatCheck) -> Double) = checks.map { (forecast(it) - outcome(it.thin)).pow(2) }.average()
+private fun brier(checks: List<SeatCheck>, forecast: (SeatCheck) -> Double) = checks.map { squaredError(forecast(it), it.thin) }.average()
 
 private fun shareOf(checks: List<SeatCheck>, matches: (SeatCheck) -> Boolean) = checks.count(matches) / checks.size.toDouble()
-
-private fun outcome(happened: Boolean) = if (happened) 1.0 else 0.0
 
 fun main() {
     val [report, elapsed] = measureTimedValue {

@@ -1,4 +1,4 @@
-import { ArchiveIcon, BroadcastIcon, CrosshairIcon, ListChecksIcon, SnowflakeIcon, type Icon } from '@phosphor-icons/react'
+import { ArchiveIcon, BroadcastIcon, CalendarDotsIcon, CrosshairIcon, ListChecksIcon, SnowflakeIcon, type Icon } from '@phosphor-icons/react'
 import { Link } from 'wouter'
 import { Mark } from '@/ui/Logo'
 import { usePlanner } from '../state/PlannerContext'
@@ -10,6 +10,7 @@ const ITEMS: Record<View, { label: string; icon: Icon }> = {
   practice: { label: 'Scrims', icon: ListChecksIcon },
   opponent: { label: 'Them', icon: CrosshairIcon },
   live: { label: 'Live', icon: BroadcastIcon },
+  season: { label: 'Season', icon: CalendarDotsIcon },
   record: { label: 'Record', icon: ArchiveIcon },
 }
 

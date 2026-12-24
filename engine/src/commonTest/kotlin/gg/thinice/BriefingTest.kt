@@ -3,7 +3,6 @@ package gg.thinice
 import gg.thinice.view.BriefRequest
 import gg.thinice.view.Briefing
 import gg.thinice.view.CheckIn
-import gg.thinice.view.directoryOf
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -18,6 +17,7 @@ class BriefingTest {
         players = arrayOf(arrayOf(0, 1, 2, 3, 4), arrayOf(5, 6, 7, 8, 9)),
         bestOf = 5,
         beforeSeries = before,
+        day = 0.0,
         blocks = 4,
         checkIns = checkIns,
         live = live,
@@ -70,12 +70,5 @@ class BriefingTest {
         briefing.brief(request()).sides.flatMap { it.seats.toList() }.flatMap { it.champions.toList() }.forEach { champion ->
             champion.open.zip(champion.byGame).forEach { [open, picked] -> assertTrue(open <= 1.0 + 1e-9 && picked <= open + 1e-9) }
         }
-    }
-
-    @Test
-    fun directoryShortensNames() {
-        val directory = directoryOf(archive)
-        assertTrue(directory.players.any { it.name == "Player 0" })
-        assertEquals(60, directory.games)
     }
 }

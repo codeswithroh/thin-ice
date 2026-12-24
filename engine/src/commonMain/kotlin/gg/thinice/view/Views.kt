@@ -18,6 +18,7 @@ class BriefRequest(
     val players: Array<Array<Int>>,
     val bestOf: Int,
     val beforeSeries: Int,
+    val day: Double,
     val blocks: Int,
     val checkIns: Array<CheckIn>,
     val live: Boolean = false,
@@ -126,7 +127,7 @@ class BriefView(
 
 @JsExport
 @Serializable
-class TeamView(val id: Int, val name: String, val event: Int, val lastDay: Double, val players: Array<Int>, val games: Int)
+class TeamView(val id: Int, val name: String, val lastDay: Double, val players: Array<Int>, val games: Int, val current: Boolean)
 
 @JsExport
 @Serializable
@@ -138,11 +139,25 @@ class SeriesView(val index: Int, val day: Double, val event: Int, val bestOf: In
 
 @JsExport
 @Serializable
+class FixtureView(val day: Double, val event: Int, val bestOf: Int, val teams: Array<Int>)
+
+@JsExport
+@Serializable
+class ForecastView(val expected: Array<Array<Double>>, val checked: Array<GameCheck>, val error: Double)
+
+@JsExport
+@Serializable
+class GameCheck(val game: Int, val picks: Int, val thin: Int, val forecast: Double)
+
+@JsExport
+@Serializable
 class DirectoryView(
     val champions: Array<String>,
     val events: Array<String>,
     val teams: Array<TeamView>,
     val players: Array<PlayerView>,
     val series: Array<SeriesView>,
+    val fixtures: Array<FixtureView>,
     val games: Int,
+    val seasonStart: Double,
 )

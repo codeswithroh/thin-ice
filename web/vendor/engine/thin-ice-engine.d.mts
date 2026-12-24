@@ -1,9 +1,11 @@
 type Nullable<T> = T | null | undefined
 declare function KtSingleton<T>(): T & (abstract new() => any);
 export declare class ThinIce {
-    constructor(archiveText: string);
+    constructor(archiveText: string, seasonJson: string, secondDivision: string);
     directoryJson(): string;
     briefJson(requestJson: string): string;
+    forecastJson(requestJson: string): string;
+    update(gamesJson: string, fixturesJson: string): void;
 }
 export declare namespace ThinIce {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -36,11 +38,12 @@ export declare namespace EnteredGame {
     }
 }
 export declare class BriefRequest {
-    constructor(teams: Array<number>, players: Array<Array<number>>, bestOf: number, beforeSeries: number, blocks: number, checkIns: Array<CheckIn>, live?: boolean, entered?: Array<EnteredGame>);
+    constructor(teams: Array<number>, players: Array<Array<number>>, bestOf: number, beforeSeries: number, day: number, blocks: number, checkIns: Array<CheckIn>, live?: boolean, entered?: Array<EnteredGame>);
     get teams(): Array<number>;
     get players(): Array<Array<number>>;
     get bestOf(): number;
     get beforeSeries(): number;
+    get day(): number;
     get blocks(): number;
     get checkIns(): Array<CheckIn>;
     get live(): boolean;
@@ -255,13 +258,13 @@ export declare namespace BriefView {
     }
 }
 export declare class TeamView {
-    constructor(id: number, name: string, event: number, lastDay: number, players: Array<number>, games: number);
+    constructor(id: number, name: string, lastDay: number, players: Array<number>, games: number, current: boolean);
     get id(): number;
     get name(): string;
-    get event(): number;
     get lastDay(): number;
     get players(): Array<number>;
     get games(): number;
+    get current(): boolean;
 }
 export declare namespace TeamView {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -300,14 +303,54 @@ export declare namespace SeriesView {
         const constructor: abstract new () => SeriesView;
     }
 }
+export declare class FixtureView {
+    constructor(day: number, event: number, bestOf: number, teams: Array<number>);
+    get day(): number;
+    get event(): number;
+    get bestOf(): number;
+    get teams(): Array<number>;
+}
+export declare namespace FixtureView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => FixtureView;
+    }
+}
+export declare class ForecastView {
+    constructor(expected: Array<Array<number>>, checked: Array<GameCheck>, error: number);
+    get expected(): Array<Array<number>>;
+    get checked(): Array<GameCheck>;
+    get error(): number;
+}
+export declare namespace ForecastView {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => ForecastView;
+    }
+}
+export declare class GameCheck {
+    constructor(game: number, picks: number, thin: number, forecast: number);
+    get game(): number;
+    get picks(): number;
+    get thin(): number;
+    get forecast(): number;
+}
+export declare namespace GameCheck {
+    /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
+    namespace $metadata$ {
+        const constructor: abstract new () => GameCheck;
+    }
+}
 export declare class DirectoryView {
-    constructor(champions: Array<string>, events: Array<string>, teams: Array<TeamView>, players: Array<PlayerView>, series: Array<SeriesView>, games: number);
+    constructor(champions: Array<string>, events: Array<string>, teams: Array<TeamView>, players: Array<PlayerView>, series: Array<SeriesView>, fixtures: Array<FixtureView>, games: number, seasonStart: number);
     get champions(): Array<string>;
     get events(): Array<string>;
     get teams(): Array<TeamView>;
     get players(): Array<PlayerView>;
     get series(): Array<SeriesView>;
+    get fixtures(): Array<FixtureView>;
     get games(): number;
+    get seasonStart(): number;
 }
 export declare namespace DirectoryView {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */

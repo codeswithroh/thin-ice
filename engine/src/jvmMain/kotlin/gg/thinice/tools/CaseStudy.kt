@@ -44,6 +44,7 @@ fun main() {
         players = players.map { it.toTypedArray() }.toTypedArray(),
         bestOf = series.bestOf,
         beforeSeries = series.index,
+        day = series.day,
         blocks = CASE_BLOCKS,
         checkIns = emptyArray(),
     )

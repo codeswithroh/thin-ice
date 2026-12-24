@@ -9,7 +9,11 @@ class Catalog(
     val players: List<String>,
     val teams: List<String>,
     val events: List<String>,
-)
+) {
+    companion object {
+        val EMPTY = Catalog(emptyList(), emptyList(), emptyList(), emptyList())
+    }
+}
 
 class Lineup(
     val team: Int,

@@ -1,4 +1,6 @@
-import type { BriefRequest, BriefView, DirectoryView } from '@engine'
+import type { BriefRequest, BriefView, DirectoryView, ForecastView } from '@engine'
+import { DAY_MS } from '@/lib/format'
+import { readFeed } from './feed'
 import type { Call, Reply } from './worker'
 
 type Pending = { resolve: (value: never) => void; reject: (reason: Error) => void }
@@ -35,5 +37,18 @@ const ask = <Result>(request: Request) =>
 let directory: Promise<DirectoryView> | undefined
 
 export const loadDirectory = () => (directory ??= ask<DirectoryView>({ kind: 'directory' }))
+
+const refresh = async (known: DirectoryView) => {
+  const { games, fixtures, checkedAt } = await readFeed(Math.max(...known.series.map(({ day }) => day)) * DAY_MS)
+  if (!games.length && !fixtures.length) return { directory: known, checkedAt }
+  directory = ask<DirectoryView>({ kind: 'update', games: JSON.stringify(games), fixtures: JSON.stringify(fixtures) })
+  return { directory: await directory, checkedAt }
+}
+
+let refreshed: ReturnType<typeof refresh> | undefined
+
+export const refreshDirectory = (known: DirectoryView) => (refreshed ??= refresh(known))
+
+export const loadForecast = (request: BriefRequest) => ask<ForecastView>({ kind: 'forecast', request })
 
 export const loadBrief = (request: BriefRequest) => ask<BriefView>({ kind: 'brief', request })

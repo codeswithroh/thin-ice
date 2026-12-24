@@ -62,7 +62,7 @@
   }
 
   .items {
-    --width: min(76px, (100vw - 32px) / 5);
+    --width: min(76px, (100vw - 40px) / 6);
 
     grid-auto-flow: column;
   }

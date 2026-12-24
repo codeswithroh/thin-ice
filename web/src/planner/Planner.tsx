@@ -13,6 +13,7 @@ import { OpponentView } from './views/OpponentView'
 import { PracticeView } from './views/PracticeView'
 import { RecordView } from './views/RecordView'
 import { RinkView } from './views/RinkView'
+import { SeasonView } from './views/SeasonView'
 import type { ReadyViewProps } from './views/types'
 
 const SCREENS: Record<View, ComponentType<ReadyViewProps>> = {
@@ -20,6 +21,7 @@ const SCREENS: Record<View, ComponentType<ReadyViewProps>> = {
   practice: PracticeView,
   opponent: OpponentView,
   live: LiveView,
+  season: SeasonView,
   record: RecordView,
 }
 
@@ -48,12 +50,12 @@ const Workspace = () => {
 }
 
 export const Planner = () => {
-  const { value, error } = useDirectory()
+  const { value, error, checkedAt } = useDirectory()
   useEffect(() => void window.scrollTo(0, 0), [])
   if (error) return <Trouble message={error} />
   if (!value) return <PlannerSkeleton />
   return (
-    <PlannerProvider indexed={value}>
+    <PlannerProvider key={value.directory.games} indexed={value} checkedAt={checkedAt}>
       <Workspace />
     </PlannerProvider>
   )

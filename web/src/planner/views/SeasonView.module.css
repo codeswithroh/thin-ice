@@ -1,0 +1,102 @@
+.view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 20px;
+  padding: clamp(18px, 3vh, 36px) clamp(16px, 2.500vw, 40px) 40px;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.view h1 {
+  font-size: clamp(32px, 4.200vw, 68px);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.key i {
+  width: 26px;
+  height: 18px;
+  flex: none;
+  background: linear-gradient(90deg, var(--blue-soft) 7px, transparent 7px 10px, var(--blue-soft) 10px 16px, transparent 16px 19px, var(--signal) 19px);
+  clip-path: polygon(0 60%, 7px 60%, 7px 30%, 16px 30%, 16px 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.day {
+  display: grid;
+  gap: 10px;
+}
+
+.day h2,
+.none h2 {
+  font-size: 23px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
+  gap: 8px;
+}
+
+.none {
+  display: grid;
+  gap: 10px;
+  padding: 28px;
+  border-radius: var(--radius-large);
+  background: var(--sand-light);
+}
+
+.none p {
+  max-width: 56ch;
+}
+
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px 40px;
+}
+
+.total div {
+  display: grid;
+}
+
+.total strong {
+  font-size: clamp(56px, 6vw, 92px);
+  font-weight: 420;
+  letter-spacing: -0.06em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.total p {
+  max-width: 44ch;
+}
+
+.forecast {
+  color: var(--blue);
+}
+
+.drafted {
+  color: var(--signal-ink);
+}
+
+.source {
+  font-size: 15px;
+}

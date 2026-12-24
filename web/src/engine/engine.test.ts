@@ -10,6 +10,11 @@ import { PLANNING_AHEAD, readPlan, writePlan } from '@/planner/state/usePlan'
 
 const CASE_SERIES = 2432
 
+const JANUARY = 20836
+const CLOUD9_2027 = ['Frog', 'Blaber', 'Loki', 'Yeon', 'CoreJJ']
+
+const readData = (name: string) => readFileSync(new URL(`../../../data/${name}`, import.meta.url), 'utf8')
+
 let engine: ThinIce
 let indexed: IndexedDirectory
 
@@ -20,7 +25,7 @@ const CLOUD9 = 'Cloud9'
 const named = (name: string) => indexed.directory.teams.find(({ id }) => indexed.names.team(id) === name)!
 
 beforeAll(() => {
-  engine = new ThinIce(readFileSync(new URL('../../../data/archive.txt', import.meta.url), 'utf8'))
+  engine = new ThinIce(readData('archive.txt'), readData('season.json'), readData('second-division.txt'))
   indexed = indexDirectory(JSON.parse(engine.directoryJson()) as DirectoryView)
 })
 
@@ -28,7 +33,7 @@ describe('engine in JavaScript', () => {
   const caseRequest = (): Ask => {
     const replay = indexed.directory.series.find(({ index }) => index === CASE_SERIES)!
     const order = replay.teams[0] === named(CLOUD9).id ? [0, 1] : [1, 0]
-    return { teams: order.map((side) => replay.teams[side]), players: order.map((side) => replay.players[side]), bestOf: replay.bestOf, beforeSeries: CASE_SERIES, blocks: 8, checkIns: [] }
+    return { teams: order.map((side) => replay.teams[side]), players: order.map((side) => replay.players[side]), bestOf: replay.bestOf, beforeSeries: CASE_SERIES, day: 0, blocks: 8, checkIns: [] }
   }
 
   it('repeats the case study computed on the JVM', () => {
@@ -52,12 +57,19 @@ describe('engine in JavaScript', () => {
 
   it('lowers the late risk when scrims are logged', () => {
     const sides = [named(CLOUD9), named('LYON')]
-    const request = { teams: sides.map(({ id }) => id), players: sides.map(({ players }) => players), bestOf: 5, beforeSeries: PLANNING_AHEAD, blocks: 1, checkIns: [] }
+    const request = { teams: sides.map(({ id }) => id), players: sides.map(({ players }) => players), bestOf: 5, beforeSeries: PLANNING_AHEAD, day: JANUARY, blocks: 1, checkIns: [] }
     const { plan } = brief(request)
     const [step] = plan
     const late = (view: BriefView) => view.sides[0].seats[step.role].lateThin
     const logged = brief({ ...request, checkIns: [{ player: step.player, champion: step.champion, games: 5, avoid: false }] })
     expect(late(logged)).toBeLessThan(late(brief(request)))
+  })
+
+  it('fields the 2027 lineups', () => {
+    const cloud9 = named(CLOUD9)
+    expect(cloud9.current).toBe(true)
+    expect(cloud9.players.map(indexed.names.player)).toEqual(CLOUD9_2027)
+    expect(indexed.directory.fixtures.every(({ teams }) => teams.every((id) => indexed.teams.has(id)))).toBe(true)
   })
 
   it('has a portrait for every champion in the archive', () => {
