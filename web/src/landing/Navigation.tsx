@@ -20,7 +20,7 @@ export const Navigation = ({ arrived }: NavigationProps) => {
 
   useFrame(() => {
     setDocked(window.scrollY > window.innerHeight * 0.7)
-    setEnding(window.scrollY > document.body.scrollHeight - window.innerHeight * 1.7)
+    setEnding(window.scrollY > document.body.scrollHeight - window.innerHeight * 2.4)
   })
 
   useEffect(() => {

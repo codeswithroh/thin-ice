@@ -45,7 +45,7 @@ class Ledger(private val championCount: Int) {
     }
 
     fun recordRating(game: Game) {
-        val (first, second) = game.lineups.map { it.team }
+        val [first, second] = game.lineups.map { it.team }
         val expected = winChance(first, second)
         val shift = RATING_STEP * ((if (game.winner == first) 1.0 else 0.0) - expected)
         ratings[first] = ratingOf(first) + shift

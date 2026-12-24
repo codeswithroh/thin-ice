@@ -8,10 +8,10 @@ const COATS = [
 
 export const Figure = ({ className, variant = 0 }: FigureProps) => (
   <svg className={className} viewBox="0 0 60 160" aria-hidden="true" fill="currentColor">
-    <circle cx="30" cy="25" r="9.500" />
-    <path d="M18.600 26a11.400 11.400 0 0 1 22.800 0h-2.400a9 9 0 0 0-18 0z" />
-    <rect x="17.400" y="22.500" width="4.600" height="9" rx="2.200" />
-    <rect x="38" y="22.500" width="4.600" height="9" rx="2.200" />
+    <ellipse cx="30" cy="24.500" rx="7.400" ry="8.600" />
+    <path d="M19.200 24.500a10.800 11.600 0 0 1 21.600 0h-1.600a9.200 10 0 0 0-18.400 0z" />
+    <rect x="18.200" y="22" width="3.700" height="7" rx="1.800" />
+    <rect x="38.100" y="22" width="3.700" height="7" rx="1.800" />
     <path d="M26 32h8v9h-8z" />
     <path d={COATS[variant % COATS.length]} />
     <path d="M20 104h9l-1 46c0 2.500-1.500 4-3.500 4h-3c-2 0-2.700-1.500-2.500-3.500zM31 104h9l1 46.500c.2 2-.500 3.500-2.500 3.500h-3c-2 0-3.500-1.500-3.500-4z" />

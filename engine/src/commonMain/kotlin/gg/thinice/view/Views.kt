@@ -69,8 +69,7 @@ class SqueezeView(
     val role: Int,
     val champions: Array<Int>,
     val ladder: Array<Double>,
-    val before: Array<Double>,
-    val after: Array<Double>,
+    val thinByStep: Array<Array<Double>>,
 )
 
 @JsExport

@@ -79,39 +79,6 @@
   max-width: none;
 }
 
-.stepper {
-  display: flex;
-  align-items: center;
-  border-radius: 5px;
-  background: var(--sand);
-}
-
-.stepper button {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  transition: background 0.2s;
-  border-radius: 5px;
-}
-
-.stepper button:hover:not(:disabled) {
-  background: var(--sand-deep);
-}
-
-.stepper button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.stepper output {
-  min-width: 34px;
-  text-align: center;
-  font-size: 22px;
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-}
-
 .target {
   display: flex;
   gap: 14px;

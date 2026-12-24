@@ -119,7 +119,7 @@ private class Replay(archive: Archive) {
     private fun rowsOf(series: Series, ledger: Ledger): List<DraftRow> {
         val wins = series.teams.associateWith { 0 }.toMutableMap()
         return series.games.mapIndexed { number, game ->
-            val (first, second) = game.lineups
+            val [first, second] = game.lineups
             DraftRow(
                 series = series.index,
                 game = number,
@@ -140,7 +140,7 @@ private fun costOf(rows: List<DraftRow>): CostEstimate {
     return CostEstimate(rows.size, slope * scale, (slope - Z_95 * error) * scale, (slope + Z_95 * error) * scale, slope / error)
 }
 
-private fun thinByGame(rows: List<DraftRow>) = rows.groupBy { it.game }.toSortedMap().map { (game, members) ->
+private fun thinByGame(rows: List<DraftRow>) = rows.groupBy { it.game }.toSortedMap().map { [game, members] ->
     val counts = members.flatMap { it.thin }
     ThinByGame(game + 1, counts.size, counts.average(), counts.count { it >= 1 } / counts.size.toDouble(), counts.count { it >= 2 } / counts.size.toDouble())
 }
@@ -179,7 +179,7 @@ private fun checkSeries(snapshot: SeriesSnapshot): List<SeatCheck> {
         val outlook = exposure.outlook(index)
         val planned = planner.options.getValue(index).take(LIST_LENGTH).map { it.champion }
         val popular = popularThinPicks(index..index, exposure, snapshot).take(LIST_LENGTH).map { it.second }
-        snapshot.series.games.withIndex().drop(LATE_FROM).mapNotNull { (number, game) ->
+        snapshot.series.games.withIndex().drop(LATE_FROM).mapNotNull { [number, game] ->
             val lineup = game.lineups.first { it.team == snapshot.matchup.sides[index / ROLES].team }
             if (lineup.players[seat.role] != seat.player) return@mapNotNull null
             val pick = lineup.picks[seat.role]
@@ -200,7 +200,7 @@ private fun checkSeries(snapshot: SeriesSnapshot): List<SeatCheck> {
 private fun forecastCheck(snapshots: List<SeriesSnapshot>, history: List<DraftRow>): ForecastCheck = runBlocking(Dispatchers.Default) {
     val checks = coroutineScope { snapshots.map { async { checkSeries(it) } }.awaitAll() }.flatten()
     val thin = checks.filter { it.thin }
-    val baseline = history.groupBy { it.game }.mapValues { (_, rows) -> rows.flatMap { it.thin }.average() / ROLES }
+    val baseline = history.groupBy { it.game }.mapValues { [_, rows] -> rows.flatMap { it.thin }.average() / ROLES }
     val bins = checks.groupBy { (it.forecast * BINS).toInt().coerceAtMost(BINS - 1) }.toSortedMap().values.map { members ->
         CalibrationBin(members.map { it.forecast }.average(), members.count { it.thin } / members.size.toDouble(), members.size)
     }
@@ -221,10 +221,10 @@ private fun shareOf(checks: List<SeatCheck>, matches: (SeatCheck) -> Boolean) = 
 private fun outcome(happened: Boolean) = if (happened) 1.0 else 0.0
 
 fun main() {
-    val (report, elapsed) = measureTimedValue {
+    val [report, elapsed] = measureTimedValue {
         val archive = ArchiveFormat.read(File("data/archive.txt").readText())
         val replay = Replay(archive)
-        val (late, early) = replay.rows.partition { it.game >= LATE_FROM }
+        val [late, early] = replay.rows.partition { it.game >= LATE_FROM }
         val holdoutStart = archive.series.first { it.day >= HOLDOUT_FROM }.index
         StudyReport(
             games = archive.series.sumOf { it.games.size },

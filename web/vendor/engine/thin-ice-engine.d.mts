@@ -116,13 +116,12 @@ export declare namespace SkipView {
     }
 }
 export declare class SqueezeView {
-    constructor(player: number, role: number, champions: Array<number>, ladder: Array<number>, before: Array<number>, after: Array<number>);
+    constructor(player: number, role: number, champions: Array<number>, ladder: Array<number>, thinByStep: Array<Array<number>>);
     get player(): number;
     get role(): number;
     get champions(): Array<number>;
     get ladder(): Array<number>;
-    get before(): Array<number>;
-    get after(): Array<number>;
+    get thinByStep(): Array<Array<number>>;
 }
 export declare namespace SqueezeView {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */

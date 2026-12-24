@@ -1,4 +1,4 @@
-import { ArrowRightIcon, MinusIcon, PlusIcon, ProhibitIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon, ProhibitIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Calibration } from '@/charts/Calibration'
 import { RiskStairs } from '@/charts/RiskStairs'
@@ -10,6 +10,7 @@ import { study } from '@/lib/study'
 import { RisingText } from '@/motion/RisingText'
 import { LinkButton } from '@/ui/Button'
 import { ChampionTile } from '@/ui/ChampionTile'
+import { Stepper } from '@/ui/Stepper'
 import styles from './Features.module.css'
 
 const LINES = ours.seats.map((seat) => ({ key: String(seat.player), name: playerName(seat.player), thin: seat.thin }))
@@ -19,20 +20,11 @@ const WORST = String([...ours.seats].sort((a, b) => b.lateThin - a.lateThin)[0].
 const PlanCard = () => {
   const [blocks, setBlocks] = useState(5)
   const chosen = stairs.slice(0, blocks)
-  const change = (by: number) => () => setBlocks((value) => Math.min(stairs.length, Math.max(1, value + by)))
   return (
     <article className={`${styles.card} ${styles.plan}`}>
       <header>
         <h3>Tell it how many scrim blocks you have</h3>
-        <div className={styles.stepper}>
-          <button aria-label="One block fewer" onClick={change(-1)} disabled={blocks === 1}>
-            <MinusIcon weight="bold" />
-          </button>
-          <output>{blocks}</output>
-          <button aria-label="One block more" onClick={change(1)} disabled={blocks === stairs.length}>
-            <PlusIcon weight="bold" />
-          </button>
-        </div>
+        <Stepper value={blocks} min={1} max={stairs.length} unit="block" onChange={setBlocks} />
       </header>
       <div className={styles.stairs}>
         <RiskStairs start={startingRisk} stairs={chosen} />
@@ -44,7 +36,7 @@ const PlanCard = () => {
 
 const SqueezeCard = () => {
   const [banned, setBanned] = useState(1)
-  const risk = [SQUEEZE.ladder[0], ...SQUEEZE.ladder.slice(1)][banned]
+  const risk = SQUEEZE.ladder[banned]
   return (
     <article className={`${styles.card} ${styles.squeeze}`}>
       <h3>

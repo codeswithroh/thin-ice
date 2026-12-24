@@ -23,7 +23,6 @@ class Game(
     val winner: Int,
 ) {
     val picks: List<Int> get() = lineups.flatMap { it.picks }
-    val bans: List<Int> get() = lineups.flatMap { it.bans }
 
     fun lineupOf(team: Int): Lineup = lineups.first { it.team == team }
 }

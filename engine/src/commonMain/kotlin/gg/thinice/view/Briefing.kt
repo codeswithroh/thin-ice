@@ -40,7 +40,7 @@ class Briefing(private val archive: Archive) {
                 .map { SkipView(exposure.seat(it.seat).player, it.seat, it.champion, it.reason == SkipReason.SETTLED, it.experience, it.lateChance) }
                 .toTypedArray(),
             squeezes = PressurePlanner(exposure, ROSTER_B).squeezes(SQUEEZE_DEPTH).map {
-                SqueezeView(exposure.seat(it.seat).player, it.seat - ROLES, it.champions.toTypedArray(), it.ladder.toTypedArray(), it.before.toTypedArray(), it.after.toTypedArray())
+                SqueezeView(exposure.seat(it.seat).player, it.seat - ROLES, it.champions.toTypedArray(), it.ladder.toTypedArray(), it.thinByStep.map(DoubleArray::toTypedArray).toTypedArray())
             }.toTypedArray(),
             played = replayed?.takeIf { it.teams.toSet() == request.teams.toSet() }?.let { playedGames(it, matchup, exposure) }.orEmpty().toTypedArray(),
         )

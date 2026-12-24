@@ -38,12 +38,12 @@ class Matchup(val sides: List<Side>, val gameWinChance: Double) {
         var states = mapOf((0 to 0) to 1.0)
         return DoubleArray(bestOf) {
             val alive = states.values.sum()
-            states = states.flatMap { (score, chance) ->
+            states = states.flatMap { [score, chance] ->
                 listOf(
                     (score.first + 1 to score.second) to chance * gameWinChance,
                     (score.first to score.second + 1) to chance * (1 - gameWinChance),
                 )
-            }.filter { (score, _) -> maxOf(score.first, score.second) < target }
+            }.filter { [score, _] -> maxOf(score.first, score.second) < target }
                 .groupBy({ it.first }, { it.second })
                 .mapValues { it.value.sum() }
             alive

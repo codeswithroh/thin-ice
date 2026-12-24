@@ -1,0 +1,139 @@
+.view {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: clamp(18px, 3vh, 36px) clamp(16px, 2.500vw, 40px) 40px;
+}
+
+.view h1 {
+  font-size: clamp(32px, 4.200vw, 68px);
+}
+
+.strip {
+  display: flex;
+  gap: 6px;
+  margin-inline: calc(-1 * clamp(16px, 2.500vw, 40px));
+  padding: 3px clamp(16px, 2.500vw, 40px) 10px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--blue-soft) transparent;
+}
+
+.strip button {
+  flex: none;
+  display: grid;
+  justify-items: start;
+  min-width: 142px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--sand-light);
+  text-align: left;
+  line-height: 1.3;
+  transition: background 0.25s, color 0.25s, translate 0.3s var(--ease);
+}
+
+.strip button:hover {
+  translate: 0 -2px;
+}
+
+.strip b {
+  font-size: 25px;
+  font-weight: 480;
+  letter-spacing: -0.03em;
+}
+
+.strip small {
+  font-size: 13.500px;
+  opacity: 0.78;
+}
+
+.strip [aria-checked='true'] {
+  background: var(--blue);
+  color: var(--sand-light);
+}
+
+.board header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 14px 0;
+  border-radius: var(--radius-large) var(--radius-large) 0 0;
+  background: var(--blue);
+  color: var(--sand-light);
+}
+
+.board header > * {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 8px;
+}
+
+.score,
+.check {
+  padding: 22px;
+  border-radius: var(--radius-large);
+}
+
+.score {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  background: var(--sand-deep);
+}
+
+.lower h2 {
+  font-size: 25px;
+}
+
+.compare {
+  display: flex;
+  gap: 26px;
+}
+
+.compare div {
+  display: grid;
+}
+
+.compare strong {
+  font-size: 64px;
+  font-weight: 420;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.sealed {
+  display: flex;
+  gap: 9px;
+  align-items: start;
+}
+
+.sealed svg {
+  flex: none;
+  margin-top: 4px;
+}
+
+.check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 24px;
+  align-items: center;
+  background: var(--sand-light);
+}
+
+.check > div {
+  display: grid;
+  gap: 14px;
+}
+
+@media (max-width: 960px) {
+  .lower,
+  .check {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

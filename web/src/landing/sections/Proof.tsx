@@ -1,19 +1,27 @@
-import { ArrowRightIcon, CrosshairSimpleIcon } from '@phosphor-icons/react'
+import { ArrowRightIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
+import { DraftBoard } from '@/charts/DraftBoard'
 import { brief, caseLink, championName, drafts, planRank, plannedAndDrafted, playerName, stairs, theirs, teamName } from '@/lib/caseStudy'
 import { shortDate } from '@/lib/format'
-import { isThin, ROLES } from '@/lib/game'
 import { RisingText } from '@/motion/RisingText'
 import { LinkButton } from '@/ui/Button'
-import { ChampionTile } from '@/ui/ChampionTile'
 import styles from './Proof.module.css'
 
-const DEEP = 20
 const LAST_GAME = drafts.length - 1
 
 export const Proof = () => {
   const [selected, setSelected] = useState(LAST_GAME)
   const [first] = stairs
+  const columns = drafts[selected].picks.map((pick) => {
+    const rank = planRank(pick.player, pick.champion)
+    return {
+      role: pick.role,
+      player: playerName(pick.player),
+      champion: championName(pick.champion),
+      experience: pick.experience,
+      flag: rank === undefined ? undefined : `No. ${rank + 1} on the scrim list`,
+    }
+  })
   return (
     <section id="proof" className={styles.section}>
       <RisingText className={styles.title} text={`The night before Cloud9 played *${teamName(theirs.team)}*`} />
@@ -34,35 +42,7 @@ export const Proof = () => {
             </button>
           ))}
         </div>
-        <div className={styles.columns}>
-          {drafts[selected].picks.map((pick) => {
-            const rank = planRank(pick.player, pick.champion)
-            const thin = isThin(pick.experience)
-            return (
-              <div key={pick.role} className={styles.column}>
-                <div className={styles.shaft}>
-                  <div className={`${styles.ice} ${thin ? styles.thin : ''}`} style={{ height: `${Math.min(1, (pick.experience + 0.6) / DEEP) * 100}%` }}>
-                    <span className={styles.rider}>
-                      <ChampionTile key={pick.champion} name={championName(pick.champion)} size={74} tone={thin ? 'thin' : 'plain'} className={styles.portrait} />
-                    </span>
-                  </div>
-                </div>
-                <b>{playerName(pick.player)}</b>
-                <span>
-                  {championName(pick.champion)}, {pick.experience} {pick.experience === 1 ? 'game' : 'games'}
-                </span>
-                <span className={styles.flag}>
-                  {rank !== undefined && (
-                    <>
-                      <CrosshairSimpleIcon weight="bold" /> No. {rank + 1} on the scrim list
-                    </>
-                  )}
-                </span>
-                <span className="visually-hidden">{ROLES[pick.role]}</span>
-              </div>
-            )
-          })}
-        </div>
+        <DraftBoard columns={columns} />
       </figure>
       <div className={styles.outro}>
         <p>

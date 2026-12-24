@@ -74,7 +74,8 @@
   grid-template-columns: repeat(7, 1fr);
   gap: 6px;
   text-align: center;
-  font-size: 15px;
+  font-size: clamp(13px, 1.200vw, 15px);
+  white-space: nowrap;
 }
 
 .figure figcaption {

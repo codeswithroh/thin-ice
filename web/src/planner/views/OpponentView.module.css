@@ -1,0 +1,149 @@
+.view {
+  display: grid;
+}
+
+.stage {
+  position: relative;
+  height: clamp(430px, 62vh, 640px);
+  overflow: hidden;
+}
+
+.stage h1 {
+  position: relative;
+  z-index: 2;
+  max-width: 16ch;
+  padding: clamp(16px, 3vh, 32px) clamp(16px, 2.500vw, 40px);
+  font-size: clamp(32px, 4.200vw, 68px);
+  color: var(--sand-light);
+  pointer-events: none;
+}
+
+.controls {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.lower {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 8px;
+}
+
+.lower > div {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 20px;
+  border-radius: var(--radius-large);
+  background: var(--sand-light);
+}
+
+.lower h2 {
+  font-size: 23px;
+}
+
+.lower .squeeze {
+  background: var(--blue);
+  color: var(--sand-light);
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  margin: -6px 0 -8px -10px;
+}
+
+.targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.targets button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  font-size: 15px;
+  transition: translate 0.3s var(--ease);
+}
+
+.targets button:hover {
+  translate: 0 -3px;
+}
+
+.targets svg {
+  position: absolute;
+  top: 17px;
+  width: 44px;
+  height: 44px;
+  color: var(--signal);
+  animation: stamp 0.3s var(--ease);
+}
+
+.effect {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.effect strong {
+  font-size: 60px;
+  font-weight: 420;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.habits ul {
+  display: grid;
+  gap: 7px;
+}
+
+.habits li {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 92px;
+  align-items: center;
+  gap: 11px;
+}
+
+.habits i {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 34px;
+}
+
+.habits b {
+  flex: 1;
+  border-radius: 2px;
+  background: var(--blue-soft);
+  transition: height 0.5s var(--ease), background 0.25s;
+}
+
+.habits .now {
+  background: var(--signal);
+}
+
+.bans {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@keyframes stamp {
+  from {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1080px) {
+  .lower {
+    grid-template-columns: 1fr;
+  }
+}

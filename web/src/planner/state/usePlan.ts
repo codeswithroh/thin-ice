@@ -1,0 +1,72 @@
+import type { SeriesView } from '@engine'
+import { useCallback, useMemo } from 'react'
+import { useLocation, useSearch } from 'wouter'
+import type { IndexedDirectory } from '@/engine/names'
+
+export const VIEWS = ['rink', 'practice', 'opponent', 'record'] as const
+export type View = (typeof VIEWS)[number]
+
+export type Plan = {
+  team: number
+  against: number
+  bestOf: number
+  series: number
+  blocks: number
+  view: View
+  swaps: Record<string, number>
+}
+
+export const PLANNING_AHEAD = -1
+export const MAX_BLOCKS = 12
+const HOME_TEAM = 'Cloud9'
+
+const integer = (value: string | null, fallback: number) => (value !== null && /^-?\d+$/.test(value) ? Number(value) : fallback)
+
+const readSwaps = (text: string | null): Plan['swaps'] =>
+  Object.fromEntries((text ?? '').split(',').map((entry) => entry.split(':')).filter(([seat, player]) => seat && player).map(([seat, player]) => [seat, Number(player)]))
+
+const writeSwaps = (swaps: Plan['swaps']) => Object.entries(swaps).map(([seat, player]) => `${seat}:${player}`).join(',')
+
+const usualOpponent = (series: SeriesView[], team: number) => {
+  const meetings = new Map<number, number>()
+  series.filter((entry) => entry.teams.includes(team)).forEach((entry) => {
+    const other = entry.teams.find((id) => id !== team) ?? team
+    meetings.set(other, (meetings.get(other) ?? 0) + 1)
+  })
+  return [...meetings].sort((a, b) => b[1] - a[1])[0]?.[0]
+}
+
+export const readPlan = (search: string, { directory, teams }: IndexedDirectory): Plan => {
+  const params = new URLSearchParams(search)
+  const home = directory.teams.find(({ name }) => name === HOME_TEAM)?.id ?? directory.teams[0].id
+  const asked = integer(params.get('team'), home)
+  const team = teams.has(asked) ? asked : home
+  const series = integer(params.get('series'), PLANNING_AHEAD)
+  const replay = directory.series.find(({ index, teams: sides }) => index === series && sides.includes(team))
+  const opponent = replay?.teams.find((id) => id !== team) ?? integer(params.get('against'), usualOpponent(directory.series, team) ?? home)
+  const view = params.get('view') as View
+  return {
+    team,
+    against: teams.has(opponent) ? opponent : home,
+    bestOf: replay?.bestOf ?? (integer(params.get('bo'), 5) === 3 ? 3 : 5),
+    series: replay ? series : PLANNING_AHEAD,
+    blocks: Math.min(MAX_BLOCKS, Math.max(1, integer(params.get('blocks'), 6))),
+    view: VIEWS.includes(view) ? view : 'rink',
+    swaps: readSwaps(params.get('swap')),
+  }
+}
+
+export const writePlan = ({ team, against, bestOf, series, blocks, view, swaps }: Plan) => {
+  const params = new URLSearchParams({ team: String(team), against: String(against), bo: String(bestOf), blocks: String(blocks), view })
+  if (series !== PLANNING_AHEAD) params.set('series', String(series))
+  if (Object.keys(swaps).length) params.set('swap', writeSwaps(swaps))
+  return params.toString()
+}
+
+export const usePlan = (indexed: IndexedDirectory) => {
+  const search = useSearch()
+  const [, navigate] = useLocation()
+  const plan = useMemo(() => readPlan(search, indexed), [search, indexed])
+  const update = useCallback((change: Partial<Plan>) => navigate(`/plan?${writePlan({ ...plan, ...change })}`, { replace: !change.view }), [plan, navigate])
+  return [plan, update] as const
+}

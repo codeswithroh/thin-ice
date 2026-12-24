@@ -1,0 +1,78 @@
+.rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  padding: 12px 10px;
+  background: var(--blue-deep);
+  color: var(--sand-light);
+}
+
+.home img {
+  display: block;
+  border-radius: 9px;
+}
+
+.items {
+  position: relative;
+  display: grid;
+  gap: 4px;
+}
+
+.items button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 3px;
+  width: 68px;
+  height: 68px;
+  border-radius: 9px;
+  font-size: 14px;
+  transition: color 0.25s, background 0.25s;
+}
+
+.items button:hover:not([aria-current]) {
+  background: color-mix(in srgb, var(--sand) 10%, transparent);
+}
+
+.items [aria-current] {
+  color: var(--blue-deep);
+}
+
+.marker {
+  position: absolute;
+  width: 68px;
+  height: 68px;
+  border-radius: 9px;
+  background: var(--sand);
+  translate: 0 calc(var(--at) * 72px);
+  transition: translate 0.5s var(--ease);
+}
+
+@media (max-width: 760px) {
+  .rail {
+    order: 2;
+    flex-direction: row;
+    justify-content: center;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+  }
+
+  .home {
+    display: none;
+  }
+
+  .items {
+    grid-auto-flow: column;
+  }
+
+  .items button,
+  .marker {
+    width: 76px;
+    height: 54px;
+  }
+
+  .marker {
+    translate: calc(var(--at) * 80px) 0;
+  }
+}

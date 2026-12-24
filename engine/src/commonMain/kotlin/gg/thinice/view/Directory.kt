@@ -17,7 +17,7 @@ fun directoryOf(archive: Archive): DirectoryView {
             }
         }
     }
-    val teams = lastByTeam.map { (team, series) ->
+    val teams = lastByTeam.map { [team, series] ->
         val roster = series.games.last().lineupOf(team).players
         TeamView(team, archive.catalog.teams[team], series.event, series.day, roster.toTypedArray(), gamesByTeam.getValue(team))
     }

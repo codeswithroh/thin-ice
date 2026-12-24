@@ -1,0 +1,77 @@
+.view {
+  position: relative;
+  height: 100%;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.headline {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  width: fit-content;
+  padding: clamp(18px, 3.500vh, 38px) clamp(18px, 2.500vw, 40px);
+  color: var(--sand-light);
+  pointer-events: none;
+}
+
+.headline h1 {
+  max-width: 17ch;
+  font-size: clamp(34px, 4.600vw, 76px);
+  animation: settle 0.5s var(--ease);
+}
+
+.headline p {
+  width: fit-content;
+  font-size: 17px;
+  pointer-events: auto;
+  cursor: help;
+}
+
+.controls {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  transition: right 0.5s var(--ease);
+}
+
+.clear {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 16px;
+  border-radius: 7px;
+  background: var(--sand-light);
+  color: var(--blue-deep);
+}
+
+.clear:hover {
+  background: var(--blue-deep);
+  color: var(--sand-light);
+}
+
+@media (min-width: 1000px) {
+  .controls.aside {
+    right: 434px;
+  }
+}
+
+@media (max-width: 760px) {
+  .aside.controls {
+    visibility: hidden;
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}

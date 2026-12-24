@@ -36,7 +36,7 @@ class PracticePlanner(private val exposure: Exposure, private val seats: IntRang
 
     private fun optionsFor(index: Int, seat: Seat, outlook: Outlook): List<PracticeChoice> {
         val before = exposure.lateThin(outlook)
-        return seat.pool.indices
+        return seat.pool.indices.asSequence()
             .filter { seat.isThin[it] && seat.pool[it] > 0 }
             .sortedByDescending { exposure.lateChance(outlook, it) }
             .take(CANDIDATES)
@@ -45,6 +45,7 @@ class PracticePlanner(private val exposure: Exposure, private val seats: IntRang
                 PracticeChoice(index, champion, exposure.lateChance(outlook, champion), before, exposure.lateSum(practised), practised)
             }
             .sortedByDescending { it.saved }
+            .toList()
     }
 
     fun skips(index: Int, recent: Map<Int, Int>): List<PracticeSkip> {

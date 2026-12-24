@@ -1,0 +1,104 @@
+.rink {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(var(--blue) 46%, var(--sand) 46%);
+}
+
+.rink canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.skater {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  justify-items: center;
+  height: var(--height, 100px);
+  color: #05070f;
+  animation: arrive 0.7s var(--ease) calc(var(--order) * 70ms) backwards;
+}
+
+.body {
+  height: 100%;
+  overflow: hidden;
+  display: block;
+}
+
+.body svg {
+  display: block;
+  height: 100%;
+  transform: translateY(var(--sink, 0));
+  transition: color 0.3s;
+}
+
+.skater:hover .body svg {
+  color: var(--blue-deep);
+}
+
+.selected .body svg {
+  color: var(--signal);
+}
+
+.tag {
+  position: absolute;
+  top: calc(100% + 12px);
+  display: grid;
+  justify-items: center;
+  padding: 6px 12px 8px;
+  border-radius: var(--radius);
+  background: var(--sand-light);
+  color: var(--blue-deep);
+  font-size: 15px;
+  line-height: 1.15;
+  white-space: nowrap;
+  transition: background 0.25s, color 0.25s, translate 0.35s var(--ease);
+}
+
+.skater:hover .tag {
+  translate: 0 3px;
+}
+
+.selected .tag {
+  background: var(--blue-deep);
+  color: var(--sand-light);
+}
+
+.tag b {
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tag .hot {
+  color: var(--signal);
+}
+
+.selected .hot {
+  color: var(--signal-soft);
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .tag {
+    padding: 4px 6px 5px;
+    font-size: 11.500px;
+  }
+
+  .tag b {
+    font-size: 17px;
+  }
+
+  .skater:nth-of-type(odd) .tag {
+    top: calc(100% + 46px);
+  }
+}

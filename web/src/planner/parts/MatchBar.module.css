@@ -1,0 +1,112 @@
+.bar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 66px;
+  padding: 10px 18px;
+  background: var(--blue);
+  color: var(--sand-light);
+}
+
+.match,
+.settings {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  font-size: 18px;
+  transition: background 0.2s, rotate 0.4s var(--ease);
+}
+
+.icon:hover {
+  background: color-mix(in srgb, var(--sand) 16%, transparent);
+}
+
+.match .icon:active {
+  rotate: 180deg;
+}
+
+.replay {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding-left: 13px;
+  border-radius: 6px;
+  background: var(--sand);
+  color: var(--blue-deep);
+  white-space: nowrap;
+}
+
+.replay button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 42px;
+  border-radius: 6px;
+}
+
+.replay button:hover {
+  background: var(--sand-deep);
+}
+
+.progress {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.3s 0.15s;
+}
+
+.progress::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 36%;
+  background: var(--signal);
+}
+
+.busy {
+  opacity: 1;
+}
+
+.busy::after {
+  animation: sweep 1s linear infinite;
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(300%);
+  }
+}
+
+@media (max-width: 760px) {
+  .bar {
+    flex-wrap: wrap;
+    padding: 8px 10px;
+    gap: 4px;
+  }
+
+  .match,
+  .settings {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

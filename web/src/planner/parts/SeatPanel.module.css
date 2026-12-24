@@ -1,0 +1,179 @@
+.panel {
+  position: absolute;
+  z-index: 12;
+  inset: 14px 14px 14px auto;
+  width: min(420px, calc(100% - 28px));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-large);
+  background: var(--sand-light);
+  color: var(--blue-deep);
+  box-shadow: 0 0 0 1px var(--line);
+  animation: slide 0.5s var(--ease);
+}
+
+.panel header {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.panel header > div {
+  margin-left: -10px;
+  min-width: 0;
+}
+
+.panel header p {
+  padding-left: 10px;
+  color: var(--muted);
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+}
+
+.close:hover {
+  background: var(--sand);
+}
+
+.legend {
+  display: grid;
+  grid-template-columns: 1fr 62px 80px;
+  padding-left: 54px;
+  gap: 12px;
+  font-size: 13.500px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-right: -10px;
+  padding-right: 10px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) 62px auto;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+  border-radius: 8px;
+  transition: opacity 0.25s;
+}
+
+.avoided .depth,
+.avoided .games {
+  opacity: 0.35;
+}
+
+.depth {
+  display: grid;
+  gap: 5px;
+  line-height: 1.2;
+}
+
+.ice {
+  position: relative;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--sand);
+}
+
+.ice i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  min-width: 3px;
+  border-radius: 3px;
+  background: var(--blue);
+  transition: width 0.5s var(--ease), background 0.3s;
+}
+
+.ice .thin {
+  background: var(--signal);
+}
+
+.ice s {
+  position: absolute;
+  inset-block: -2px;
+  width: 1.500px;
+  background: var(--blue-deep);
+}
+
+.games {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 32px;
+}
+
+.games i {
+  flex: 1;
+  border-radius: 1.500px;
+  background: var(--blue-soft);
+  transition: height 0.5s var(--ease);
+}
+
+.actions {
+  display: flex;
+  gap: 2px;
+}
+
+.actions button {
+  display: grid;
+  place-items: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 6px;
+  transition: background 0.2s, color 0.2s, scale 0.2s;
+}
+
+.actions button:hover {
+  background: var(--blue);
+  color: var(--sand-light);
+}
+
+.actions button:active {
+  scale: 0.9;
+}
+
+.actions [aria-pressed='true'] {
+  background: var(--signal);
+  color: #fff;
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(60px);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .panel {
+    inset: auto 8px 8px;
+    width: auto;
+    max-height: 72%;
+    animation-name: lift;
+  }
+
+  .row {
+    gap: 9px;
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+}

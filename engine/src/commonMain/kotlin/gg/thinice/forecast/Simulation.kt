@@ -25,7 +25,7 @@ class Simulation(private val matchup: Matchup, private val runs: Int, seed: Int)
             spent.fill(false)
             repeat(MAX_GAMES) { game ->
                 spent.copyInto(blocked)
-                draftGame(slot(run, game, 0), blocked, spent)
+                draftGame(slot(run, game), blocked, spent)
             }
         }
     }
@@ -49,7 +49,7 @@ class Simulation(private val matchup: Matchup, private val runs: Int, seed: Int)
         repeat(runs) { run ->
             repeat(MAX_GAMES) { game ->
                 val active = if (game >= LATE_FROM) lateSeat else seat
-                val start = slot(run, game, 0)
+                val start = slot(run, game)
                 repeat(SEATS) { index ->
                     if (index != seatIndex) mark(picks[start + index], spentIn, run)
                     mark(bans[start + index], bannedIn, start)
@@ -118,5 +118,5 @@ class Simulation(private val matchup: Matchup, private val runs: Int, seed: Int)
         return last
     }
 
-    private fun slot(run: Int, game: Int, seat: Int) = (run * MAX_GAMES + game) * SEATS + seat
+    private fun slot(run: Int, game: Int) = (run * MAX_GAMES + game) * SEATS
 }

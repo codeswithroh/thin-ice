@@ -17,12 +17,19 @@ object ArchiveFormat {
 
     fun read(text: String): Archive {
         val lines = text.lineSequence().filter { it.isNotEmpty() }.toList()
-        val (champions, players, teams, events) = lines.take(4).map { it.split(NAMES) }
+        val [champions, players, teams, events] = lines.take(4).map { it.split(NAMES) }
         return Archive(Catalog(champions, players, teams, events), readSeries(lines.drop(4)))
     }
 
     private fun writeGame(game: Game): String {
-        val sides = game.lineups.flatMap { listOf(it.team) + it.players + it.picks + it.bans }
+        val sides = game.lineups.flatMap { lineup ->
+            buildList {
+                add(lineup.team)
+                addAll(lineup.players)
+                addAll(lineup.picks)
+                addAll(lineup.bans)
+            }
+        }
         return (listOf("G", game.winner) + sides).joinToString(FIELDS.toString())
     }
 
@@ -44,7 +51,7 @@ object ArchiveFormat {
     private fun readGame(fields: List<String>): Game {
         val numbers = fields.drop(2).map(String::toInt)
         val lineups = numbers.chunked(1 + ROLES * 3).map { side ->
-            val (players, picks, bans) = side.drop(1).chunked(ROLES)
+            val [players, picks, bans] = side.drop(1).chunked(ROLES)
             Lineup(side[0], players, picks, bans)
         }
         return Game(lineups, fields[1].toInt())
