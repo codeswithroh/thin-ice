@@ -4600,8 +4600,16 @@ function toList(_this__u8e3s4) {
 function withIndex(_this__u8e3s4) {
   return new IndexingIterable(withIndex$lambda(_this__u8e3s4));
 }
-function get_indices_1(_this__u8e3s4) {
-  return new IntRange(0, get_lastIndex_2(_this__u8e3s4));
+function sum(_this__u8e3s4) {
+  var sum = 0.0;
+  var inductionVariable = 0;
+  var last = _this__u8e3s4.length;
+  while (inductionVariable < last) {
+    var element = _this__u8e3s4[inductionVariable];
+    inductionVariable = inductionVariable + 1 | 0;
+    sum = sum + element;
+  }
+  return sum;
 }
 function max(_this__u8e3s4) {
   // Inline function 'kotlin.collections.isEmpty' call
@@ -4622,16 +4630,8 @@ function max(_this__u8e3s4) {
      while (!(i === last));
   return max;
 }
-function sum(_this__u8e3s4) {
-  var sum = 0.0;
-  var inductionVariable = 0;
-  var last = _this__u8e3s4.length;
-  while (inductionVariable < last) {
-    var element = _this__u8e3s4[inductionVariable];
-    inductionVariable = inductionVariable + 1 | 0;
-    sum = sum + element;
-  }
-  return sum;
+function get_indices_1(_this__u8e3s4) {
+  return new IntRange(0, get_lastIndex_2(_this__u8e3s4));
 }
 function toSet(_this__u8e3s4) {
   switch (_this__u8e3s4.length) {
@@ -4727,6 +4727,9 @@ function toBooleanArray(_this__u8e3s4) {
     result[_unary__edvuaz] = element;
   }
   return result;
+}
+function getOrNull_0(_this__u8e3s4, index) {
+  return (0 <= index ? index < _this__u8e3s4.v3() : false) ? _this__u8e3s4.w3(index) : null;
 }
 function toIntArray(_this__u8e3s4) {
   var result = new Int32Array(_this__u8e3s4.v3());
@@ -4859,9 +4862,6 @@ function last(_this__u8e3s4) {
   if (_this__u8e3s4.j3())
     throw NoSuchElementException.a1('List is empty.');
   return _this__u8e3s4.w3(get_lastIndex_3(_this__u8e3s4));
-}
-function getOrNull_0(_this__u8e3s4, index) {
-  return (0 <= index ? index < _this__u8e3s4.v3() : false) ? _this__u8e3s4.w3(index) : null;
 }
 function toSet_0(_this__u8e3s4) {
   if (isInterface(_this__u8e3s4, Collection)) {
@@ -6995,11 +6995,11 @@ function terminateCollectionToArray(collectionSize, array) {
 function collectionToArray(collection) {
   return collectionToArrayCommonImpl(collection);
 }
-function mapOf(pair) {
-  return hashMapOf([pair]);
-}
 function mapCapacity(expectedSize) {
   return expectedSize;
+}
+function mapOf(pair) {
+  return hashMapOf([pair]);
 }
 function checkCountOverflow(count) {
   if (count < 0) {
@@ -8074,10 +8074,6 @@ function _init_properties_stringJs_kt__bg7zye() {
     staticInitializationFailure(reason);
   }
 }
-function regionMatches(_this__u8e3s4, thisOffset, other, otherOffset, length, ignoreCase) {
-  ignoreCase = ignoreCase === VOID ? false : ignoreCase;
-  return regionMatchesImpl(_this__u8e3s4, thisOffset, other, otherOffset, length, ignoreCase);
-}
 function startsWith(_this__u8e3s4, prefix, ignoreCase) {
   ignoreCase = ignoreCase === VOID ? false : ignoreCase;
   if (!ignoreCase) {
@@ -8086,6 +8082,10 @@ function startsWith(_this__u8e3s4, prefix, ignoreCase) {
     return _this__u8e3s4.startsWith(prefix, 0);
   } else
     return regionMatches(_this__u8e3s4, 0, prefix, 0, prefix.length, ignoreCase);
+}
+function regionMatches(_this__u8e3s4, thisOffset, other, otherOffset, length, ignoreCase) {
+  ignoreCase = ignoreCase === VOID ? false : ignoreCase;
+  return regionMatchesImpl(_this__u8e3s4, thisOffset, other, otherOffset, length, ignoreCase);
 }
 function equals_0(_this__u8e3s4, other, ignoreCase) {
   ignoreCase = ignoreCase === VOID ? false : ignoreCase;

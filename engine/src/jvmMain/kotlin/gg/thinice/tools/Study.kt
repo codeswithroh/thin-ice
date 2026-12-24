@@ -96,7 +96,7 @@ private class Replay(archive: Archive) {
     val snapshots = mutableListOf<SeriesSnapshot>()
 
     init {
-        val ledger = Ledger(archive.catalog.champions.size)
+        val ledger = Ledger(archive.catalog)
         archive.series.forEach { series ->
             if (series.isSettled(ledger)) {
                 rows += rowsOf(series, ledger)
@@ -105,7 +105,7 @@ private class Replay(archive: Archive) {
                     snapshots += SeriesSnapshot(
                         series = series,
                         matchup = Matchup.of(ledger, series.day, lineups.map { it.team }, lineups.map { it.players }),
-                        rolePopularity = List(ROLES) { ledger.poolOf(NEWCOMER, it, series.day) },
+                        rolePopularity = List(ROLES) { ledger.affinityOf(NEWCOMER, it, series.day) },
                     )
                 }
             }

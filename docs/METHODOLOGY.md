@@ -25,7 +25,16 @@ The late effect is clear, and the early one isn't there. A sensible reading is t
 
 For each player in a role:
 
-1. **Champion pool.** Their own past picks, with a pick losing half its weight every 120 days, blended with what the role is playing now, with a 30 day half-life. The current meta counts for 15 games' worth of evidence.
+1. **Champion pool.** Four signals are added together, and each fades with age:
+
+   | Signal | Weight | Loses half its weight in |
+   |---|---|---|
+   | What the role is playing everywhere | 26 | 10 days |
+   | What the role is playing in the player's own region | 6 | 30 days |
+   | Each recent game of theirs on the champion | 1 | 14 days |
+   | Each older game of theirs on the champion | 0.04 | 180 days |
+
+   A champion the player has never used in a pro game then keeps 48% of its weight, and one with 1 to 4 games keeps 64%. Players return to what they know, even when the meta says otherwise.
 2. **Bans.** Half the team's own ban habits, half the overall ban trend.
 3. **Series.** 400 simulated series of up to five Fearless games. Each run drafts bans and picks, removes every used champion, and moves on.
 4. **Reaching game 5.** Team ratings (Elo, step 24) give the chance that each game is played at all.
@@ -52,14 +61,15 @@ We tested it on 240 series from March 2026 on that reached game 3, giving 3,509 
 
 - **Brier score:** 0.182, against 0.221 for using the average rate for that game number.
 - **Calibration:** forecasts and outcomes track each other closely, with outcomes about three points higher overall. The planner is slightly too optimistic.
-- **Finding the pick:** five suggestions per player covered 55.0% of the late thin picks that happened. Listing the five most popular unpractised champions covered 51.5%.
-- **Finding it on a budget:** eight blocks for a whole team covered 25.2%, against 23.9%.
+- **Finding the pick:** five suggestions per player covered 57.2% of the late thin picks that happened. Listing the five most popular unpractised champions covered 53.5%.
+- **Finding it on a budget:** eight blocks for a whole team covered 27.8%, against 25.1%.
 
-So the forecast of *who is exposed and when* is solid. The choice of *which champion* is a small improvement on common sense, and a coach should overrule it freely. That is why every plan can be edited.
+So the forecast of *who is exposed and when* is solid. The choice of *which champion* is a modest improvement on common sense, and a coach should overrule it freely. That is why every plan can be edited.
 
 ## What we would not claim
 
-- The two half-lives were chosen partly by looking at 2026 results, so the test isn't fully blind.
+- The pool's weights and fade rates were fitted only on series before March 2026. We had already seen how an earlier version scored on the later ones when we chose which signals to try, so the test isn't fully blind.
+- That earlier version, with two signals, covered 55.0% and 25.2%. The gain came from recent form and the shorter memory for the meta, and the Brier score barely moved.
 - Leaguepedia records can contain errors, and players change roles and names.
 - Lineups in the test are the ones that started the series. Picks by substitutes are left out.
 - Nobody has yet used a Thin Ice plan and then played the series. We don't know how much five scrims close the gap, only that players with five or more games on a champion did better than expected.

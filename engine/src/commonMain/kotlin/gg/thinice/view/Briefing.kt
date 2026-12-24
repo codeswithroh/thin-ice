@@ -19,7 +19,7 @@ import gg.thinice.planner.PressurePlanner
 import gg.thinice.planner.SkipReason
 
 class Briefing(private val archive: Archive) {
-    private var ledger = Ledger(archive.catalog.champions.size)
+    private var ledger = Ledger(archive.catalog)
     private var recorded = 0
 
     fun brief(request: BriefRequest): BriefView {
@@ -54,7 +54,7 @@ class Briefing(private val archive: Archive) {
 
     private fun advanceTo(index: Int) {
         if (index < recorded) {
-            ledger = Ledger(archive.catalog.champions.size)
+            ledger = Ledger(archive.catalog)
             recorded = 0
         }
         while (recorded < index) ledger.record(archive.series[recorded++])

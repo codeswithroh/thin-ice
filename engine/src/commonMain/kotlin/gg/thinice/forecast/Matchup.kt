@@ -4,27 +4,36 @@ import gg.thinice.model.ROLES
 
 const val THIN_BELOW = 5
 const val LATE_FROM = 2
+private const val NEW_CHAMPION_TRUST = 0.48
+private const val THIN_CHAMPION_TRUST = 0.64
 val ROSTER_A = 0 until ROLES
 val ROSTER_B = ROLES until ROLES * 2
+
+private fun trustIn(games: Int): Double = when {
+    games == 0 -> NEW_CHAMPION_TRUST
+    games < THIN_BELOW -> THIN_CHAMPION_TRUST
+    else -> 1.0
+}
 
 class Seat(
     val player: Int,
     val role: Int,
-    val pool: DoubleArray,
+    private val affinity: DoubleArray,
     val experience: IntArray,
     private val appeal: DoubleArray,
 ) {
+    val pool = DoubleArray(affinity.size) { affinity[it] * trustIn(experience[it]) }
     val isThin = BooleanArray(pool.size) { experience[it] < THIN_BELOW }
     val support: IntArray = pool.indices.filter { pool[it] > 0 }.toIntArray()
 
     fun practise(champion: Int, games: Int): Seat = copy(
-        pool = pool.copyOf().also { it[champion] += games * appeal[champion] },
+        affinity = affinity.copyOf().also { it[champion] += games * appeal[champion] },
         experience = experience.copyOf().also { it[champion] += games },
     )
 
-    fun without(champion: Int): Seat = copy(pool = pool.copyOf().also { it[champion] = 0.0 })
+    fun without(champion: Int): Seat = copy(affinity = affinity.copyOf().also { it[champion] = 0.0 })
 
-    private fun copy(pool: DoubleArray, experience: IntArray = this.experience) = Seat(player, role, pool, experience, appeal)
+    private fun copy(affinity: DoubleArray, experience: IntArray = this.experience) = Seat(player, role, affinity, experience, appeal)
 }
 
 class Side(val team: Int, val seats: List<Seat>, val bans: DoubleArray)
@@ -54,7 +63,7 @@ class Matchup(val sides: List<Side>, val gameWinChance: Double) {
         fun of(ledger: Ledger, day: Double, teams: List<Int>, players: List<List<Int>>): Matchup {
             val sides = teams.zip(players) { team, five ->
                 val seats = five.mapIndexed { role, player ->
-                    Seat(player, role, ledger.poolOf(player, role, day), ledger.experienceOf(player), ledger.appealOf(role))
+                    Seat(player, role, ledger.affinityOf(player, role, day), ledger.experienceOf(player), ledger.appealOf(role))
                 }
                 Side(team, seats, ledger.bansOf(team))
             }

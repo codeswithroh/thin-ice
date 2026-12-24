@@ -74,8 +74,8 @@ The forecast was tested on 240 series played since March 2026, replayed in order
 | Test | Thin Ice | Comparison |
 |---|---|---|
 | Error on 3,509 late picks (Brier score, lower is better) | **0.182** | 0.221 using the average for that game number |
-| Late thin picks found by a list of 5 champions per player | **55.0%** | 51.5% by listing the most popular unpractised champions |
-| Late thin picks found by an 8-block team plan | **25.2%** | 23.9% by the same popularity rule |
+| Late thin picks found by a list of 5 champions per player | **57.2%** | 53.5% by listing the most popular unpractised champions |
+| Late thin picks found by an 8-block team plan | **27.8%** | 25.1% by the same popularity rule |
 
 The strong result is the first row: when it says 60%, it happens about 60% of the time. The practice list beats "learn what is popular" by a small margin, and we would rather say so. Two decay settings were chosen partly on 2026 data, so treat the test as slightly optimistic. The full method is in [METHODOLOGY.md](docs/METHODOLOGY.md).
 
