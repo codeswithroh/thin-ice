@@ -25,9 +25,9 @@ An agent marking its own work is a weak check, so IntelliJ IDEA ran its full ins
 
 | Finding | Count | What we did |
 |---|---|---|
-| Position-based destructuring should use the Kotlin 2.5 bracket form | 14 | Changed |
+| Position-based destructuring should use the Kotlin 2.5 bracket form | 13 | Changed |
 | Collection chains that should be sequences | 2 | Changed |
-| Name mismatch in a destructuring declaration | 1 place | Changed |
+| Name mismatch in a destructuring declaration | 2, on one line | Changed |
 | Parameter that was always zero | 1 | Removed |
 | Property nobody used | 1 | Removed |
 | Destructuring and collection builder suggestions | 2 | Changed |
