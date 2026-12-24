@@ -1,0 +1,12 @@
+.gradle/
+build/
+node_modules/
+dist/
+.kotlin/
+kotlin-js-store/
+data/raw/
+.idea/workspace.xml
+.idea/shelf/
+.idea/caches/
+.vercel
+*.local

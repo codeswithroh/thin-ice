@@ -1,0 +1,134 @@
+package gg.thinice.view
+
+import gg.thinice.forecast.Ledger
+import gg.thinice.forecast.MAX_GAMES
+import gg.thinice.forecast.Matchup
+import gg.thinice.forecast.Outlook
+import gg.thinice.forecast.ROSTER_A
+import gg.thinice.forecast.ROSTER_B
+import gg.thinice.forecast.Seat
+import gg.thinice.forecast.Side
+import gg.thinice.forecast.Simulation
+import gg.thinice.model.Archive
+import gg.thinice.model.ROLES
+import gg.thinice.model.Series
+import gg.thinice.planner.Exposure
+import gg.thinice.planner.PracticeChoice
+import gg.thinice.planner.PracticePlanner
+import gg.thinice.planner.PressurePlanner
+import gg.thinice.planner.SkipReason
+
+class Briefing(private val archive: Archive) {
+    private var ledger = Ledger(archive.catalog.champions.size)
+    private var recorded = 0
+
+    fun brief(request: BriefRequest): BriefView {
+        val replayed = archive.series.getOrNull(request.beforeSeries)
+        val day = replayed?.day ?: (archive.series.last().day + DAYS_AHEAD)
+        advanceTo(replayed?.index ?: archive.series.size)
+        val matchup = adjusted(Matchup.of(ledger, day, request.teams.toList(), request.players.map { it.toList() }), request.checkIns)
+        val exposure = Exposure(matchup, Simulation(matchup, RUNS, SEED), request.bestOf)
+        val planner = PracticePlanner(exposure, ROSTER_A)
+        return BriefView(
+            day = day,
+            bestOf = request.bestOf,
+            reach = exposure.reach.toTypedArray(),
+            sides = matchup.sides.mapIndexed { index, side -> sideView(side, index * ROLES, exposure, day, request.checkIns) }.toTypedArray(),
+            plan = planner.plan(request.blocks).map { stepView(it, exposure) }.toTypedArray(),
+            options = planner.options.values.flatten().map { stepView(it, exposure) }.toTypedArray(),
+            skips = ROSTER_A.flatMap { planner.skips(it, recentPicks(exposure.seat(it), day)) }
+                .map { SkipView(exposure.seat(it.seat).player, it.seat, it.champion, it.reason == SkipReason.SETTLED, it.experience, it.lateChance) }
+                .toTypedArray(),
+            squeezes = PressurePlanner(exposure, ROSTER_B).squeezes(SQUEEZE_DEPTH).map {
+                SqueezeView(exposure.seat(it.seat).player, it.seat - ROLES, it.champions.toTypedArray(), it.ladder.toTypedArray(), it.before.toTypedArray(), it.after.toTypedArray())
+            }.toTypedArray(),
+            played = replayed?.takeIf { it.teams.toSet() == request.teams.toSet() }?.let { playedGames(it, matchup, exposure) }.orEmpty().toTypedArray(),
+        )
+    }
+
+    private fun advanceTo(index: Int) {
+        if (index < recorded) {
+            ledger = Ledger(archive.catalog.champions.size)
+            recorded = 0
+        }
+        while (recorded < index) ledger.record(archive.series[recorded++])
+    }
+
+    private fun adjusted(matchup: Matchup, checkIns: Array<CheckIn>): Matchup {
+        if (checkIns.isEmpty()) return matchup
+        val byPlayer = checkIns.groupBy { it.player }
+        val sides = matchup.sides.map { side -> Side(side.team, side.seats.map { seat -> byPlayer[seat.player].orEmpty().fold(seat, ::applied) }, side.bans) }
+        return Matchup(sides, matchup.gameWinChance)
+    }
+
+    private fun applied(seat: Seat, checkIn: CheckIn): Seat =
+        if (checkIn.avoid) seat.without(checkIn.champion) else seat.practise(checkIn.champion, checkIn.games)
+
+    private fun sideView(side: Side, offset: Int, exposure: Exposure, day: Double, checkIns: Array<CheckIn>) = SideView(
+        team = side.team,
+        rating = ledger.ratingOf(side.team),
+        seats = side.seats.mapIndexed { role, seat -> seatView(seat, exposure.outlook(offset + role), exposure, day, checkIns) }.toTypedArray(),
+        bans = side.bans.indices.sortedByDescending { side.bans[it] }.take(LISTED_BANS).toTypedArray(),
+    )
+
+    private fun seatView(seat: Seat, outlook: Outlook, exposure: Exposure, day: Double, checkIns: Array<CheckIn>): SeatView {
+        val history = ledger.appearancesOf(seat.player)
+        val lastPlayed = history.associate { it.champion to it.day }
+        val stage = ledger.experienceOf(seat.player)
+        val listed = seat.pool.indices.filter { champion -> outlook.picks.any { it[champion] >= LISTED_CHANCE } || stage[champion] > 0 }
+        return SeatView(
+            player = seat.player,
+            role = seat.role,
+            games = history.size,
+            thin = outlook.thin.toTypedArray(),
+            debut = outlook.debut.toTypedArray(),
+            lateThin = exposure.lateThin(outlook),
+            champions = listed.map { champion ->
+                ChampionOutlook(
+                    champion = champion,
+                    experience = stage[champion],
+                    scrims = checkIns.filter { it.player == seat.player && it.champion == champion }.sumOf { it.games },
+                    lastPlayedDaysAgo = lastPlayed[champion]?.let { (day - it).toInt() } ?: NEVER,
+                    byGame = Array(MAX_GAMES) { outlook.picks[it][champion] },
+                    lateChance = exposure.lateChance(outlook, champion),
+                )
+            }.sortedByDescending { it.lateChance }.toTypedArray(),
+        )
+    }
+
+    private fun stepView(choice: PracticeChoice, exposure: Exposure): PracticeStep {
+        val seat = exposure.seat(choice.seat)
+        return PracticeStep(seat.player, seat.role, choice.champion, seat.experience[choice.champion], choice.lateChance, choice.before, choice.after, choice.thinAfter.toTypedArray())
+    }
+
+    private fun recentPicks(seat: Seat, day: Double): Map<Int, Int> =
+        ledger.appearancesOf(seat.player).filter { day - it.day <= RECENT_DAYS }.groupingBy { it.champion }.eachCount()
+
+    private fun playedGames(series: Series, matchup: Matchup, exposure: Exposure): List<PlayedGame> {
+        val seats = matchup.seats.withIndex().associateBy { it.value.player }
+        return series.games.mapIndexed { number, game ->
+            val picks = matchup.sides.flatMap { side ->
+                val lineup = game.lineupOf(side.team)
+                lineup.players.mapIndexed { role, player ->
+                    val champion = lineup.picks[role]
+                    val seat = seats[player]
+                    val chances = seat?.let { exposure.outlook(it.index).picks[number] }
+                    val rank = chances?.count { it > chances[champion] }?.plus(1) ?: NEVER
+                    DraftedPick(player, role, champion, ledger.experienceOf(player)[champion], rank)
+                }
+            }
+            PlayedGame(game.winner, picks.toTypedArray())
+        }
+    }
+
+    private companion object {
+        const val RUNS = 400
+        const val SEED = 20260113
+        const val DAYS_AHEAD = 7.0
+        const val RECENT_DAYS = 90.0
+        const val LISTED_BANS = 6
+        const val LISTED_CHANCE = 0.01
+        const val SQUEEZE_DEPTH = 3
+        const val NEVER = -1
+    }
+}

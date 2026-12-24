@@ -1,0 +1,119 @@
+package gg.thinice.view
+
+import kotlinx.serialization.Serializable
+import kotlin.js.JsExport
+
+@JsExport
+@Serializable
+class CheckIn(val player: Int, val champion: Int, val games: Int, val avoid: Boolean)
+
+@JsExport
+@Serializable
+class BriefRequest(
+    val teams: Array<Int>,
+    val players: Array<Array<Int>>,
+    val bestOf: Int,
+    val beforeSeries: Int,
+    val blocks: Int,
+    val checkIns: Array<CheckIn>,
+)
+
+@JsExport
+@Serializable
+class ChampionOutlook(
+    val champion: Int,
+    val experience: Int,
+    val scrims: Int,
+    val lastPlayedDaysAgo: Int,
+    val byGame: Array<Double>,
+    val lateChance: Double,
+)
+
+@JsExport
+@Serializable
+class SeatView(
+    val player: Int,
+    val role: Int,
+    val games: Int,
+    val thin: Array<Double>,
+    val debut: Array<Double>,
+    val lateThin: Double,
+    val champions: Array<ChampionOutlook>,
+)
+
+@JsExport
+@Serializable
+class SideView(val team: Int, val rating: Double, val seats: Array<SeatView>, val bans: Array<Int>)
+
+@JsExport
+@Serializable
+class PracticeStep(
+    val player: Int,
+    val role: Int,
+    val champion: Int,
+    val experience: Int,
+    val lateChance: Double,
+    val before: Double,
+    val after: Double,
+    val thinAfter: Array<Double>,
+)
+
+@JsExport
+@Serializable
+class SkipView(val player: Int, val role: Int, val champion: Int, val settled: Boolean, val experience: Int, val lateChance: Double)
+
+@JsExport
+@Serializable
+class SqueezeView(
+    val player: Int,
+    val role: Int,
+    val champions: Array<Int>,
+    val ladder: Array<Double>,
+    val before: Array<Double>,
+    val after: Array<Double>,
+)
+
+@JsExport
+@Serializable
+class DraftedPick(val player: Int, val role: Int, val champion: Int, val experience: Int, val forecastRank: Int)
+
+@JsExport
+@Serializable
+class PlayedGame(val winner: Int, val picks: Array<DraftedPick>)
+
+@JsExport
+@Serializable
+class BriefView(
+    val day: Double,
+    val bestOf: Int,
+    val reach: Array<Double>,
+    val sides: Array<SideView>,
+    val plan: Array<PracticeStep>,
+    val options: Array<PracticeStep>,
+    val skips: Array<SkipView>,
+    val squeezes: Array<SqueezeView>,
+    val played: Array<PlayedGame>,
+)
+
+@JsExport
+@Serializable
+class TeamView(val id: Int, val name: String, val event: Int, val lastDay: Double, val players: Array<Int>, val games: Int)
+
+@JsExport
+@Serializable
+class PlayerView(val id: Int, val name: String, val role: Int, val team: Int, val games: Int, val lastDay: Double)
+
+@JsExport
+@Serializable
+class SeriesView(val index: Int, val day: Double, val event: Int, val bestOf: Int, val teams: Array<Int>, val wins: Array<Int>, val players: Array<Array<Int>>)
+
+@JsExport
+@Serializable
+class DirectoryView(
+    val champions: Array<String>,
+    val events: Array<String>,
+    val teams: Array<TeamView>,
+    val players: Array<PlayerView>,
+    val series: Array<SeriesView>,
+    val games: Int,
+)
