@@ -31,10 +31,10 @@ export const PlannerProvider = ({ indexed, children }: { indexed: IndexedDirecto
 
   const goTo = useCallback(
     (view: View) => {
-      if (view === 'record' && plan.series === PLANNING_AHEAD) parked.current = { team: plan.team, against: plan.against, bestOf: plan.bestOf, swaps: plan.swaps, games: plan.games }
-      const leavingRecord = plan.view === 'record' && view !== 'record'
-      const returning = parked.current.team === plan.team ? parked.current : {}
-      update({ view, ...(leavingRecord ? { ...returning, series: PLANNING_AHEAD } : {}) })
+      if (view === plan.view) return
+      if (view === 'record') parked.current = { team: plan.team, against: plan.against, bestOf: plan.bestOf, series: plan.series, swaps: plan.swaps, games: plan.games }
+      const returning = parked.current.team === plan.team ? parked.current : { series: PLANNING_AHEAD }
+      update({ view, ...(plan.view === 'record' ? returning : {}) })
     },
     [plan, update],
   )
