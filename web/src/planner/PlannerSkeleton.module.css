@@ -1,0 +1,230 @@
+.planner {
+  display: flex;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--sand);
+}
+
+.rail {
+  flex: none;
+  width: 88px;
+  background: var(--blue-deep);
+}
+
+.column {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.top {
+  flex: none;
+  height: 66px;
+  background: var(--blue);
+}
+
+.skeleton {
+  --ghost: color-mix(in srgb, var(--blue) 14%, var(--sand));
+
+  position: relative;
+  height: 100%;
+  min-height: 460px;
+  overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.skeleton i {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--ghost);
+}
+
+.skeleton i::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / 0.28) 50%, transparent 80%);
+  animation: shine 1.3s linear infinite;
+}
+
+.title {
+  display: block;
+  width: min(66%, 620px);
+  height: clamp(44px, 8vh, 72px);
+}
+
+.ice {
+  display: grid;
+  grid-template-rows: 46% 1fr;
+  background: linear-gradient(var(--blue) 46%, var(--sand) 46%);
+}
+
+.ice .title {
+  height: clamp(70px, 14vh, 130px);
+  margin: 34px;
+}
+
+.ice .title,
+.head i {
+  background: color-mix(in srgb, var(--sand) 16%, transparent);
+}
+
+.pools {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: start;
+  padding: 0 4%;
+}
+
+.pools ellipse {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.5;
+  stroke-dasharray: 9 4;
+  transform-origin: 60px 30px;
+  animation: ripple 1.5s ease-in-out infinite;
+}
+
+.skeleton .bar {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  width: min(420px, 80%);
+  height: 50px;
+  translate: -50% 0;
+  background: var(--sand-light);
+}
+
+.sheet {
+  display: grid;
+  align-content: start;
+  gap: 26px;
+  padding: 28px clamp(16px, 2.5vw, 40px);
+}
+
+.stairs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 34vh;
+}
+
+.stairs i {
+  flex: 1;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 10px;
+}
+
+.cards i {
+  height: 84px;
+}
+
+.tiles {
+  display: flex;
+  gap: 8px;
+  overflow: hidden;
+}
+
+.tiles i {
+  flex: 1 0 140px;
+  height: 90px;
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: end;
+  gap: 18px;
+  height: 46vh;
+  padding: 30px;
+  border-radius: var(--radius-large);
+  background: var(--blue);
+}
+
+.panel i {
+  height: 60%;
+  background: color-mix(in srgb, var(--sand) 16%, transparent);
+}
+
+.panel i:nth-child(even) {
+  height: 35%;
+}
+
+.live {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+}
+
+.head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 28px clamp(16px, 2.5vw, 40px) 24px;
+  background: var(--blue);
+}
+
+.head .tiles i {
+  height: 118px;
+}
+
+.tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 560px), 1fr));
+  gap: 8px;
+  padding: 0 8px;
+}
+
+.tables i {
+  height: 370px;
+}
+
+@keyframes shine {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes ripple {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.94);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+@media (max-width: 760px) {
+  .planner {
+    flex-direction: column;
+  }
+
+  .rail {
+    order: 2;
+    width: auto;
+    height: 66px;
+  }
+
+  .column {
+    min-height: 0;
+  }
+
+  .panel {
+    gap: 8px;
+    padding: 16px;
+  }
+}

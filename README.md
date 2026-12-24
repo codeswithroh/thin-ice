@@ -15,7 +15,7 @@ See who runs out of champions, when it happens, and what to practise before it d
 [![Live demo](https://img.shields.io/badge/live_demo-open-0b3aa8?style=flat-square)](https://thin-ice-seven.vercel.app)
 [![Checks](https://github.com/codeswithroh/thin-ice/actions/workflows/checks.yml/badge.svg)](https://github.com/codeswithroh/thin-ice/actions/workflows/checks.yml)
 [![Kotlin 2.5](https://img.shields.io/badge/Kotlin_Multiplatform-2.5-07256f?style=flat-square&logo=kotlin&logoColor=white)](engine)
-[![Inspected with IntelliJ IDEA](https://img.shields.io/badge/inspected_with-IntelliJ_IDEA-041545?style=flat-square&logo=intellijidea&logoColor=white)](docs/intellij)
+[![Built with IntelliJ IDEA](https://img.shields.io/badge/built_with-IntelliJ_IDEA-041545?style=flat-square&logo=intellijidea&logoColor=white)](AI_SHOWCASE.md)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-f0481c?style=flat-square)](LICENSE)
 
 [Open the planner](https://thin-ice-seven.vercel.app/plan) · [How it works](docs/METHODOLOGY.md) · [How it was built](AI_SHOWCASE.md)
@@ -53,13 +53,17 @@ A team has a handful of scrim blocks before a series. Thin Ice helps decide who 
 
 **Ice.** Step through the series and watch the ice thin under each player. Click a player to see their pool, log scrims, rule a champion out or swap in a substitute.
 
+<img src="docs/images/live.jpg" alt="Before game 4 of Cloud9 against FURIA: one player has no settled champions left, with ban lists for both sides below" width="100%">
+
+**Live.** Between games, enter what was drafted and who won. Thin Ice forecasts the games that are left, prices every champion by what spending it now costs you later, and lists the bans that hurt each side most.
+
 <table>
 <tr>
 <td width="50%"><img src="docs/images/scrims.jpg" alt="A staircase of falling risk above six ranked practice cards"></td>
 <td width="50%"><img src="docs/images/them.jpg" alt="The opposing five on the ice with two of the top laner's champions struck out"></td>
 </tr>
 <tr>
-<td><strong>Scrims.</strong> Set how many blocks you have. The plan ranks player and champion pairs by how much late-series risk each block removes, and names the picks to leave alone.</td>
+<td><strong>Scrims.</strong> Say how many champions there is time to practise. The plan ranks them by how much late-series risk each one removes, then builds drafts for all five players so nobody sits out a block. Bring in your own scrim sheet as a CSV.</td>
 <td><strong>Them.</strong> Take champions away from an opponent and see how much thinner their late games get.</td>
 </tr>
 <tr>
@@ -80,11 +84,11 @@ The forecast was tested on 240 series played since March 2026, replayed in order
 |---|---|---|
 | Error on 3,509 late picks (Brier score, lower is better) | **0.182** | 0.221 using the average for that game number |
 | Late thin picks found by a list of 5 champions per player | **57.2%** | 53.5% by listing the most popular unpractised champions |
-| Late thin picks found by an 8-block team plan | **27.8%** | 25.1% by the same popularity rule |
+| Late thin picks found by a team plan of 8 champions | **27.8%** | 25.1% by the same popularity rule |
 
-The strong result is the first row: when it says 60%, it happens about 60% of the time. The practice list beats "learn what is popular" by a modest margin, and we would rather say so. The settings were fitted on series before March 2026 and tested on the ones after. The full method is in [METHODOLOGY.md](docs/METHODOLOGY.md).
+The strong result is the first row: forecasts and results stay close across the range, though thin picks happened about 3 points more often than forecast. The practice list beats "learn what is popular" by a modest margin, and we would rather say so. The settings were fitted on series before March 2026 and tested on the ones after. The full method is in [METHODOLOGY.md](docs/METHODOLOGY.md).
 
-**One real series.** Before Cloud9 met FURIA at Worlds on October 16, 2026, the plan's first suggestion was Tactical on Ziggs, a champion they had played four times. They drafted it in game 4. [See the replay](https://thin-ice-seven.vercel.app/plan?team=51&against=53&view=record&series=2432).
+**One real series.** Before Cloud9 met FURIA at Worlds on October 16, 2026, the plan's first suggestion was Tactical on Ziggs, a champion they had played four times. They drafted it in game 4. By then every champion they had settled on was gone. [See the replay](https://thin-ice-seven.vercel.app/plan?team=51&against=53&view=record&series=2432).
 
 ## How it fits together
 
@@ -95,6 +99,8 @@ flowchart LR
   subgraph K [One Kotlin engine]
     F[Forecast] --> P[Practice planner]
     F --> Q[Pressure planner]
+    F --> N[Next game planner]
+    P --> D[Scrim scheduler]
   end
   A --> K
   K -->|compiled to JavaScript| W[Web Worker]
@@ -115,7 +121,7 @@ npm install
 npm run dev
 ```
 
-To work on the engine, open the root folder in IntelliJ IDEA or use JDK 21:
+To work on the engine, open the root folder in IntelliJ IDEA. Five run configurations for the tests, study and web build are already in the Run menu. From a terminal you need JDK 21:
 
 ```bash
 ./gradlew :engine:allTests
@@ -141,7 +147,7 @@ engine/src/jsMain       the small API the web app calls
 data/                   packed match archive and generated results
 web/src/ice             the WebGL ice
 web/src/landing         landing page
-web/src/planner         the four planner views
+web/src/planner         the five planner views
 docs/                   method, IntelliJ reports and images
 ```
 

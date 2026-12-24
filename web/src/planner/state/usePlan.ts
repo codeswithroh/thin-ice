@@ -40,6 +40,11 @@ const usualOpponent = (series: SeriesView[], team: number) => {
 
 const whileOpen = (games: GameEntry[], bestOf: number) => games.filter((_, index) => !isDecided(games.slice(0, index), bestOf))
 
+export const viewIn = (search: string): View => {
+  const view = new URLSearchParams(search).get('view')
+  return VIEWS.find((known) => known === view) ?? 'rink'
+}
+
 export const readPlan = (search: string, { directory, teams }: IndexedDirectory): Plan => {
   const params = new URLSearchParams(search)
   const home = directory.teams.find(({ name }) => name === HOME_TEAM)?.id ?? directory.teams[0].id
@@ -48,7 +53,6 @@ export const readPlan = (search: string, { directory, teams }: IndexedDirectory)
   const series = integer(params.get('series'), PLANNING_AHEAD)
   const replay = directory.series.find(({ index, teams: sides }) => index === series && sides.includes(team))
   const opponent = replay?.teams.find((id) => id !== team) ?? integer(params.get('against'), usualOpponent(directory.series, team) ?? home)
-  const view = params.get('view') as View
   const bestOf = replay?.bestOf ?? (integer(params.get('bo'), 5) === 3 ? 3 : 5)
   return {
     team,
@@ -56,7 +60,7 @@ export const readPlan = (search: string, { directory, teams }: IndexedDirectory)
     bestOf,
     series: replay ? series : PLANNING_AHEAD,
     blocks: Math.min(MAX_BLOCKS, Math.max(1, integer(params.get('blocks'), 6))),
-    view: VIEWS.includes(view) ? view : 'rink',
+    view: viewIn(search),
     swaps: readSwaps(params.get('swap')),
     games: whileOpen(readGames(params.get('games'), directory.champions.length), bestOf),
   }
