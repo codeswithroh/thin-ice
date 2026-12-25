@@ -1,0 +1,49 @@
+.frame {
+  position: relative;
+  min-height: 220px;
+  max-height: min(62dvh, 640px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-radius: var(--radius-large);
+  background: var(--blue-deep);
+}
+
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  animation: appear 0.4s var(--ease);
+}
+
+.frame[aria-busy='true']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--sand-light) 14%, transparent) 50%, transparent 70%);
+  animation: sweep 1.2s linear infinite;
+}
+
+.note:empty {
+  display: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}

@@ -1,4 +1,4 @@
-import { CheckIcon, CopySimpleIcon, SnowflakeIcon } from '@phosphor-icons/react'
+import { CheckIcon, PaperPlaneTiltIcon, SnowflakeIcon } from '@phosphor-icons/react'
 import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import { RiskStairs } from '@/charts/RiskStairs'
@@ -11,6 +11,7 @@ import { Stepper } from '@/ui/Stepper'
 import { Tooltip } from '@/ui/Tooltip'
 import { ScrimBook } from '../parts/ScrimBook'
 import { ScrimSchedule } from '../parts/ScrimSchedule'
+import { SharePlan } from '../parts/SharePlan'
 import { WhyPick } from '../parts/WhyPick'
 import { usePlanner } from '../state/PlannerContext'
 import { MAX_BLOCKS, PLANNING_AHEAD } from '../state/usePlan'
@@ -19,13 +20,12 @@ import styles from './PracticeView.module.css'
 
 const SPRING = { type: 'spring', stiffness: 420, damping: 38 } as const
 const MAX_SKIPS = 14
-const COPIED_MS = 1600
 
 export const PracticeView = ({ brief }: ReadyViewProps) => {
   const { names, plan, update, addScrims, gamesOn } = usePlanner()
   const [hovered, setHovered] = useState<number>()
   const [asked, setAsked] = useState('')
-  const [copied, setCopied] = useState(false)
+  const [sharing, setSharing] = useState(false)
   const start = sum(brief.sides[0].seats.map(({ lateThin }) => lateThin))
   const stairs = brief.plan.map((step) => ({
     key: `${step.player}-${step.champion}`,
@@ -38,14 +38,6 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
   const step = brief.plan[explained]
   const removed = sum(stairs.map(({ saved }) => saved))
   const editable = plan.series === PLANNING_AHEAD
-  const copyPlan = async () => {
-    const title = `${names.team(plan.team)} against ${names.team(plan.against)}, best of ${brief.bestOf}`
-    const lines = stairs.map(({ player, champion, experience }, index) => `${index + 1}. ${player}: ${champion}, ${BLOCK_GAMES} scrims (${plural(experience, 'game')} so far)`)
-    const drafts = brief.scrims.map(({ champions, practice }, index) => `Scrim ${index + 1}: ${champions.map((champion, role) => `${names.champion(champion)}${practice[role] ? '*' : ''}`).join(', ')}`)
-    await navigator.clipboard.writeText([title, ...lines, '', ...drafts, '* to practise', '', window.location.href].join('\n'))
-    setCopied(true)
-    setTimeout(() => setCopied(false), COPIED_MS)
-  }
   const loads = brief.sides[0].seats.map((seat) => ({ player: seat.player, role: seat.role, count: brief.plan.filter((step) => step.player === seat.player).length }))
   const busiest = Math.max(1, ...loads.map(({ count }) => count))
 
@@ -58,13 +50,14 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
         <div className={styles.budget}>
           <span>Champions to practise</span>
           <Stepper value={plan.blocks} min={1} max={MAX_BLOCKS} unit="champion" onChange={(blocks) => update({ blocks })} />
-          <Tooltip label="Copy the list as text for the team chat">
-            <Button onClick={() => void copyPlan()}>
-              <CopySimpleIcon weight="bold" /> {copied ? 'Copied' : 'Copy plan'}
+          <Tooltip label="A picture of the plan for the team chat">
+            <Button disabled={!brief.scrims.length} onClick={() => setSharing(true)}>
+              <PaperPlaneTiltIcon weight="bold" /> Send to the team
             </Button>
           </Tooltip>
         </div>
       </header>
+      {sharing && <SharePlan brief={brief} removed={removed} onClose={() => setSharing(false)} />}
       <div className={styles.chart}>
         <RiskStairs start={start} stairs={stairs} active={hovered} onHover={setHovered} />
         <p>

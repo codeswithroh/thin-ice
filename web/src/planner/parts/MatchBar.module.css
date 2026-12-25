@@ -5,6 +5,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-width: 0;
   min-height: 66px;
   padding: 10px 18px;
   background: var(--blue);
@@ -17,6 +18,10 @@
   align-items: center;
   gap: 6px;
   min-width: 0;
+}
+
+.match > div {
+  min-width: 104px;
 }
 
 .icon {

@@ -87,4 +87,10 @@
   .footer button {
     flex: 1;
   }
+
+  .footer button {
+    padding: 6px 12px;
+    line-height: 1.15;
+    white-space: normal;
+  }
 }

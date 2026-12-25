@@ -74,19 +74,25 @@ A coach could fairly ask why "thin" means fewer than five games. The agent rebui
 
 We ran it with the kernel from the command line, not inside the IDE.
 
-## 5. One model, two machines
+## 5. The same checks for every push
+
+An inspection that runs once goes stale. [JetBrains Qodana](.github/workflows/qodana.yml) now runs IntelliJ's inspections on GitHub for every push and fails the build on any new problem. [Kover](engine/build.gradle.kts) fails it if the engine tests cover less than 90% of lines. They cover 96% today, leaving out the study and data tools.
+
+The first Qodana run failed. Most of it was one false alarm: Qodana can't see that the web app reads fields the Kotlin code never does. Before silencing those we checked each name against the web app, and three fields really were dead. They are gone. The rest is listed in [`qodana.yaml`](qodana.yaml), by path, so the check still covers all other code.
+
+## 6. One model, two machines
 
 The study that proves the idea and the planner a coach uses are the same Kotlin code. The JVM build replays 5,977 games in about 15 seconds. The JavaScript build runs in a Web Worker and re-plans a series in the browser with typed results. A test checks that the browser build gives the same first suggestion as the JVM for Cloud9 against FURIA.
 
 Without Kotlin Multiplatform we would have had to write the model twice, or run a server and ask teams to send it their plans.
 
-## 6. A bug that only showed up in new data
+## 7. A bug that only showed up in new data
 
 Loading the 2027 lineups showed that Leaguepedia writes some names with different capitals. Eleven players had been counted as two people each, so their experience was split. We merged them, re-ran the whole study and updated every published number. The main result kept its size: 3.4 points, now over 633 games instead of 632.
 
 **Lesson:** keep the study one command away, so fixing a fact is cheaper than defending it.
 
-## 7. Rules we gave the agent
+## 8. Rules we gave the agent
 
 - State the sample size and the range, not just the headline.
 - Say "went with", never "caused".

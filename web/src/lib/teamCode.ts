@@ -4,7 +4,7 @@ export type OwnChampion = { champion: number; games: number }
 export type OwnPlayer = { name: string; champions: OwnChampion[] }
 export type OwnTeam = { id: number; name: string; players: OwnPlayer[] }
 
-export const MAX_NAME = 24
+export const MAX_NAME = 18
 export const MAX_GAMES = 500
 const FIRST_ID = 1_000_000
 const LAST_ID = 2 ** 28

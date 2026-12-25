@@ -59,7 +59,6 @@ class PracticeStep(
     val role: Int,
     val champion: Int,
     val experience: Int,
-    val lateChance: Double,
     val before: Double,
     val after: Double,
     val thinBefore: Array<Double>,
@@ -77,7 +76,7 @@ class ScrimView(val champions: Array<Int>, val practice: Array<Boolean>, val anc
 
 @JsExport
 @Serializable
-class SkipView(val player: Int, val role: Int, val champion: Int, val settled: Boolean, val experience: Int, val lateChance: Double)
+class SkipView(val player: Int, val role: Int, val champion: Int, val settled: Boolean, val experience: Int)
 
 @JsExport
 @Serializable
@@ -169,7 +168,6 @@ class ChallengeView(val rounds: Array<RoundView>, val risk: Double, val targets:
 @Serializable
 class DirectoryView(
     val champions: Array<String>,
-    val events: Array<String>,
     val teams: Array<TeamView>,
     val players: Array<PlayerView>,
     val series: Array<SeriesView>,

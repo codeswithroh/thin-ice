@@ -6,6 +6,7 @@ import type { OwnTeam } from '@/lib/teamCode'
 import { Picker } from '@/ui/Picker'
 import { Segmented } from '@/ui/Segmented'
 import { Tooltip } from '@/ui/Tooltip'
+import { useCopied } from '@/ui/useCopied'
 import { usePlanner } from '../state/PlannerContext'
 import { flipSides } from '../state/entries'
 import { PLANNING_AHEAD } from '../state/usePlan'
@@ -23,7 +24,7 @@ const LENGTHS = [
 
 export const MatchBar = () => {
   const { directory, names, teams, plan, update, busy } = usePlanner()
-  const [copied, setCopied] = useState(false)
+  const { copied, copy } = useCopied<'link'>()
   const [editing, setEditing] = useState<{ side: Side; team?: OwnTeam }>()
   const replay = directory.series.find(({ index }) => index === plan.series)
 
@@ -49,12 +50,6 @@ export const MatchBar = () => {
     const other = key === 'team' ? 'against' : 'team'
     const clash = plan[other] === id
     update({ [key]: id, ...(clash ? { [other]: plan[key] } : {}), series: PLANNING_AHEAD, swaps: {} })
-  }
-
-  const copyLink = async () => {
-    await navigator.clipboard.writeText(window.location.href)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 1600)
   }
 
   return (
@@ -85,7 +80,7 @@ export const MatchBar = () => {
           <Segmented value={plan.bestOf} options={LENGTHS} label="Series length" onChange={(bestOf) => update({ bestOf })} />
         )}
         <Tooltip label={copied ? 'Copied' : 'Copy a link to this plan'}>
-          <button className={styles.icon} aria-label="Copy link" onClick={() => void copyLink()}>
+          <button className={styles.icon} aria-label="Copy link" onClick={() => void copy('link', window.location.href)}>
             <LinkSimpleIcon weight="bold" />
           </button>
         </Tooltip>

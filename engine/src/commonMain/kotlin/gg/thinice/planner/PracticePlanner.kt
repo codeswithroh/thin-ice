@@ -10,7 +10,6 @@ const val SCRIM_GAMES = 5
 class PracticeChoice(
     val seat: Int,
     val champion: Int,
-    val lateChance: Double,
     val before: Double,
     val after: Double,
     val thinBefore: DoubleArray,
@@ -44,7 +43,7 @@ class PracticePlanner(private val exposure: Exposure, private val seats: IntRang
             .take(CANDIDATES)
             .map { champion ->
                 val practised = exposure.thinByGame(index, Route(seat.practise(champion, SCRIM_GAMES)))
-                PracticeChoice(index, champion, exposure.lateChance(outlook, champion), before, exposure.lateSum(practised), outlook.thin, practised)
+                PracticeChoice(index, champion, before, exposure.lateSum(practised), outlook.thin, practised)
             }
             .sortedByDescending { it.saved }
             .toList()
@@ -54,10 +53,10 @@ class PracticePlanner(private val exposure: Exposure, private val seats: IntRang
         val seat = exposure.seat(index)
         val outlook = exposure.outlook(index)
         return recent.keys.mapNotNull { champion ->
-            val chance = exposure.lateChance(outlook, champion)
+            val experience = seat.experience[champion]
             when {
-                seat.experience[champion] >= SETTLED -> PracticeSkip(index, champion, SkipReason.SETTLED, seat.experience[champion], chance)
-                seat.experience[champion] < THIN_BELOW && chance < RARE -> PracticeSkip(index, champion, SkipReason.RARELY_NEEDED, seat.experience[champion], chance)
+                experience >= SETTLED -> PracticeSkip(index, champion, SkipReason.SETTLED, experience)
+                experience < THIN_BELOW && exposure.lateChance(outlook, champion) < RARE -> PracticeSkip(index, champion, SkipReason.RARELY_NEEDED, experience)
                 else -> null
             }
         }.sortedByDescending { recent.getValue(it.champion) }
@@ -73,4 +72,4 @@ class PracticePlanner(private val exposure: Exposure, private val seats: IntRang
 
 enum class SkipReason { SETTLED, RARELY_NEEDED }
 
-class PracticeSkip(val seat: Int, val champion: Int, val reason: SkipReason, val experience: Int, val lateChance: Double)
+class PracticeSkip(val seat: Int, val champion: Int, val reason: SkipReason, val experience: Int)

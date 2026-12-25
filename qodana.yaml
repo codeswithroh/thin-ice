@@ -15,6 +15,7 @@ exclude:
   - name: UnusedSymbol
     paths:
       - engine/src/jsMain
+      - engine/src/commonMain/kotlin/gg/thinice/view/Views.kt
       - engine/src/jvmMain/kotlin/gg/thinice/tools
   - name: UnstableApiUsage
     paths:

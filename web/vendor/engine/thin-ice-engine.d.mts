@@ -101,12 +101,11 @@ export declare namespace SideView {
     }
 }
 export declare class PracticeStep {
-    constructor(player: number, role: number, champion: number, experience: number, lateChance: number, before: number, after: number, thinBefore: Array<number>, thinAfter: Array<number>, sources: SourcesView);
+    constructor(player: number, role: number, champion: number, experience: number, before: number, after: number, thinBefore: Array<number>, thinAfter: Array<number>, sources: SourcesView);
     get player(): number;
     get role(): number;
     get champion(): number;
     get experience(): number;
-    get lateChance(): number;
     get before(): number;
     get after(): number;
     get thinBefore(): Array<number>;
@@ -146,13 +145,12 @@ export declare namespace ScrimView {
     }
 }
 export declare class SkipView {
-    constructor(player: number, role: number, champion: number, settled: boolean, experience: number, lateChance: number);
+    constructor(player: number, role: number, champion: number, settled: boolean, experience: number);
     get player(): number;
     get role(): number;
     get champion(): number;
     get settled(): boolean;
     get experience(): number;
-    get lateChance(): number;
 }
 export declare namespace SkipView {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -400,9 +398,8 @@ export declare namespace ChallengeView {
     }
 }
 export declare class DirectoryView {
-    constructor(champions: Array<string>, events: Array<string>, teams: Array<TeamView>, players: Array<PlayerView>, series: Array<SeriesView>, fixtures: Array<FixtureView>, games: number, seasonStart: number);
+    constructor(champions: Array<string>, teams: Array<TeamView>, players: Array<PlayerView>, series: Array<SeriesView>, fixtures: Array<FixtureView>, games: number, seasonStart: number);
     get champions(): Array<string>;
-    get events(): Array<string>;
     get teams(): Array<TeamView>;
     get players(): Array<PlayerView>;
     get series(): Array<SeriesView>;

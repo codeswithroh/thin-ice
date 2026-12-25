@@ -46,7 +46,6 @@ fun directoryOf(archive: Archive, season: Season): DirectoryView {
     }
     return DirectoryView(
         champions = archive.catalog.champions.toTypedArray(),
-        events = archive.catalog.events.toTypedArray(),
         teams = teams.sortedByDescending { it.lastDay }.toTypedArray(),
         players = players.values.sortedByDescending { it.games }.toTypedArray(),
         series = archive.series.filter { it.bestOf >= 3 }.map(::seriesView).toTypedArray(),

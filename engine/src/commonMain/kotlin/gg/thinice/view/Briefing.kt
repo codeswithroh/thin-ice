@@ -48,7 +48,7 @@ class Briefing(private val archive: Archive, private val season: Season? = null)
             scrims = ScrimScheduler(matchup.sides.first().seats, ledger.pairings).schedule(plan).map(::scrimView).toTypedArray(),
             options = planner.options.values.flatten().map { stepView(it, exposure, day) }.toTypedArray(),
             skips = ROSTER_A.flatMap { planner.skips(it, recentPicks(exposure.seat(it), day)) }
-                .map { SkipView(exposure.seat(it.seat).player, it.seat, it.champion, it.reason == SkipReason.SETTLED, it.experience, it.lateChance) }
+                .map { SkipView(exposure.seat(it.seat).player, it.seat, it.champion, it.reason == SkipReason.SETTLED, it.experience) }
                 .toTypedArray(),
             squeezes = PressurePlanner(exposure, ROSTER_B).squeezes(SQUEEZE_DEPTH).map {
                 SqueezeView(
@@ -186,7 +186,6 @@ class Briefing(private val archive: Archive, private val season: Season? = null)
             seat.role,
             choice.champion,
             seat.experience[choice.champion],
-            choice.lateChance,
             choice.before,
             choice.after,
             choice.thinBefore.toTypedArray(),

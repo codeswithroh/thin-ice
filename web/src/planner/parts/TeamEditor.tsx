@@ -1,5 +1,5 @@
 import { PlusIcon, TrashIcon, UploadSimpleIcon, XIcon } from '@phosphor-icons/react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { removeTeam, saveTeam } from '@/engine/client'
 import { plural } from '@/lib/format'
 import { isThin, ROLES } from '@/lib/game'
@@ -7,6 +7,7 @@ import { readTeamSheet } from '@/lib/scrimSheet'
 import { cleanGames, cleanName, emptyTeam, MAX_NAME, type OwnPlayer, type OwnTeam } from '@/lib/teamCode'
 import { Button } from '@/ui/Button'
 import { ChampionTile } from '@/ui/ChampionTile'
+import { Modal } from '@/ui/Modal'
 import { Picker } from '@/ui/Picker'
 import { Tooltip } from '@/ui/Tooltip'
 import { usePlanner } from '../state/PlannerContext'
@@ -43,20 +44,13 @@ const ready = ({ id, name, players }: OwnTeam): OwnTeam => ({
 
 export const TeamEditor = ({ team, onClose, onSaved, onRemoved }: TeamEditorProps) => {
   const { directory, names } = usePlanner()
-  const dialog = useRef<HTMLDialogElement>(null)
   const file = useRef<HTMLInputElement>(null)
-  const heading = useRef<HTMLHeadingElement>(null)
   const [draft, setDraft] = useState(() => team ?? emptyTeam())
   const [note, setNote] = useState('')
   const [busy, setBusy] = useState(false)
   const [sure, setSure] = useState(false)
   const champions = useMemo(() => directory.champions.map((name, id) => ({ id, name, note: '' })).sort((a, b) => a.name.localeCompare(b.name)), [directory])
   const isEmpty = draft.players.every(({ champions }) => !champions.length)
-
-  useEffect(() => {
-    dialog.current?.showModal()
-    heading.current?.focus()
-  }, [])
 
   const setPlayer = (seat: number, change: (player: OwnPlayer) => OwnPlayer) => setDraft((current) => ({ ...current, players: current.players.map((player, index) => (index === seat ? change(player) : player)) }))
   const setGames = (seat: number, champion: number, games: number) =>
@@ -84,24 +78,18 @@ export const TeamEditor = ({ team, onClose, onSaved, onRemoved }: TeamEditorProp
   }
 
   return (
-    <dialog ref={dialog} className={styles.editor} aria-labelledby="team-title" onClose={onClose} onPointerDown={(event) => event.target === dialog.current && onClose()}>
+    <Modal
+      title={team ? 'Edit your team' : 'Add your own team'}
+      intro="List what each player knows and how many games they have on it. Count whatever you trust: scrims, matches or ranked. It stays in this browser unless you share the link."
+      onClose={onClose}
+    >
       <form
+        className={styles.form}
         onSubmit={(event) => {
           event.preventDefault()
           void save()
         }}
       >
-        <header>
-          <div>
-            <h2 ref={heading} id="team-title" tabIndex={-1}>{team ? 'Edit your team' : 'Add your own team'}</h2>
-            <p>List what each player knows and how many games they have on it. Count whatever you trust: scrims, matches or ranked. It stays in this browser unless you share the link.</p>
-          </div>
-          <Tooltip label="Close">
-            <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>
-              <XIcon weight="bold" />
-            </button>
-          </Tooltip>
-        </header>
         <div className={styles.start}>
           <label className={styles.field}>
             <span>Team name</span>
@@ -168,6 +156,6 @@ export const TeamEditor = ({ team, onClose, onSaved, onRemoved }: TeamEditorProp
           )}
         </footer>
       </form>
-    </dialog>
+    </Modal>
   )
 }

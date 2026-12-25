@@ -15,6 +15,7 @@ See who runs out of champions, when it happens, and what to practise before it d
 [![Live demo](https://img.shields.io/badge/live_demo-open-0b3aa8?style=flat-square)](https://thin-ice-seven.vercel.app)
 [![Checks](https://github.com/codeswithroh/thin-ice/actions/workflows/checks.yml/badge.svg)](https://github.com/codeswithroh/thin-ice/actions/workflows/checks.yml)
 [![Kotlin 2.5](https://img.shields.io/badge/Kotlin_Multiplatform-2.5-07256f?style=flat-square&logo=kotlin&logoColor=white)](engine)
+[![Qodana](https://github.com/codeswithroh/thin-ice/actions/workflows/qodana.yml/badge.svg)](https://github.com/codeswithroh/thin-ice/actions/workflows/qodana.yml)
 [![Built with IntelliJ IDEA](https://img.shields.io/badge/built_with-IntelliJ_IDEA-041545?style=flat-square&logo=intellijidea&logoColor=white)](AI_SHOWCASE.md)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-f0481c?style=flat-square)](LICENSE)
 
@@ -65,6 +66,10 @@ A team has a handful of scrim blocks before a series. Thin Ice helps decide who 
 **Your own team.** Not a pro? Add any five players with the champions they know and the games they have on each, by hand or from a CSV. Every screen then works for them, against a pro team or against another five you added. The team travels inside the link, so sending the plan needs no account.
 
 <img src="docs/images/own-team.jpg" alt="The team editor with five players, each with a row of champions and game counts, thin ones in orange" width="100%">
+
+**Send it to the team.** The Scrims screen turns the week's drafts into one picture you can paste into the team chat, or into plain text.
+
+<img src="docs/images/plan-card.png" alt="A picture of four scrim drafts, five champions each, the ones to practise in orange" width="100%">
 
 **Ice.** Step through the series and watch the ice thin under each player. Click a player to see their pool, log scrims, rule a champion out or swap in a substitute.
 
@@ -158,6 +163,7 @@ To work on the engine, open the root folder in IntelliJ IDEA. Five run configura
 | `./gradlew :engine:study` | Replays all 2,480 series and rewrites `data/study.json` (about 15 seconds) |
 | `./gradlew :engine:caseStudy` | Rebuilds the landing page example |
 | `./gradlew :engine:syncWeb` | Compiles the engine and its TypeScript types into the web app |
+| `./gradlew :engine:koverLog` | Prints the engine's test coverage, measured by Kover |
 | `IDEA_HOME=... scripts/inspect.sh` | Runs IntelliJ IDEA's inspections and format check from the command line |
 | [`notebooks/study.ipynb`](notebooks/study.ipynb) | Reruns the main result in a Kotlin Notebook, after `./gradlew :engine:jvmJar` |
 | `npm test` in `web` | Checks that the JavaScript engine repeats the JVM result |

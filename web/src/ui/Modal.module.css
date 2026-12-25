@@ -1,0 +1,59 @@
+.modal {
+  width: min(960px, 100vw - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-large);
+  background: var(--sand);
+  color: var(--blue-deep);
+  overscroll-behavior: contain;
+  animation: rise 0.4s var(--ease);
+}
+
+.modal::backdrop {
+  background: color-mix(in srgb, var(--blue-night) 72%, transparent);
+}
+
+.body {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 3vw, 30px);
+}
+
+.header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.header h2 {
+  outline: 0;
+  margin-bottom: 8px;
+  font-size: clamp(28px, 4vw, 40px);
+}
+
+.header p {
+  max-width: 62ch;
+}
+
+.close {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.close:hover {
+  background: var(--sand-deep);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
