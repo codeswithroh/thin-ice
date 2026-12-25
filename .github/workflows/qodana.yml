@@ -22,4 +22,4 @@ jobs:
           post-pr-comment: false
           pr-mode: false
       - if: always()
-        run: jq -r '.runs[].results[] | [.ruleId, .level, .locations[0].physicalLocation.artifactLocation.uri, .locations[0].physicalLocation.region.startLine, .message.text] | @tsv' "$RUNNER_TEMP/qodana/results/qodana.sarif.json"
+        run: jq -r '[.runs[].results[] | [.ruleId, .locations[0].physicalLocation.artifactLocation.uri, .locations[0].physicalLocation.region.startLine, .message.text] | @tsv] | if length == 0 then "No problems" else .[] end' "$RUNNER_TEMP/qodana/results/qodana.sarif.json" >> "$GITHUB_STEP_SUMMARY"

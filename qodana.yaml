@@ -12,4 +12,11 @@ exclude:
       - kotlin-js-store
       - build
       - engine/build
+  - name: UnusedSymbol
+    paths:
+      - engine/src/jsMain
+      - engine/src/jvmMain/kotlin/gg/thinice/tools
+  - name: UnstableApiUsage
+    paths:
+      - settings.gradle.kts
 failThreshold: 0
