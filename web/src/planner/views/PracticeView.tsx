@@ -68,7 +68,7 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
       <div className={styles.chart}>
         <RiskStairs start={start} stairs={stairs} active={hovered} onHover={setHovered} />
         <p>
-          Expected thin picks in games 3 to {brief.bestOf}, as each champion is practised. In past results, each extra thin pick in a late game went with {THIN_COST.toFixed(1)} fewer points of win chance.
+          Expected thin picks in games 3 to {brief.bestOf}, as each champion is practised. In past pro games, each extra thin pick in a late game went with {THIN_COST.toFixed(1)} fewer points of win chance.
         </p>
       </div>
       <ol className={styles.list}>
