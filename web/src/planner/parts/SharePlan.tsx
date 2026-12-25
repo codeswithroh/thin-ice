@@ -63,7 +63,7 @@ export const SharePlan = ({ brief, removed, onClose }: SharePlanProps) => {
 
   return (
     <Modal title="Send it to the team" intro="One picture with every scrim draft, ready for the team chat." onClose={onClose}>
-      <div className={styles.frame} aria-busy={!card && !note}>
+      <div className={styles.frame} tabIndex={0} role="group" aria-label="Plan picture" aria-busy={!card && !note}>
         {card && <img src={card.url} alt={`${title}: ${plural(brief.scrims.length, 'scrim draft')} covering ${headline}`} />}
       </div>
       <p role="status" className={styles.note}>
