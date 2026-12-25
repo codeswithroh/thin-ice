@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.kover)
 }
 
 kotlin {
@@ -55,4 +56,11 @@ tasks.register<Sync>("syncWeb") {
     from(tasks.named("jsNodeProductionLibraryDistribution"))
     into(rootDir.resolve("web/vendor/engine"))
     exclude("*.map")
+}
+
+kover {
+    reports {
+        filters.excludes.packages("gg.thinice.tools")
+        verify.rule { minBound(90) }
+    }
 }

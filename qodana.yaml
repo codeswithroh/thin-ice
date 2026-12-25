@@ -1,0 +1,15 @@
+version: "1.0"
+linter: jetbrains/qodana-jvm-community:2026.3
+projectJDK: "21"
+profile:
+  name: qodana.recommended
+exclude:
+  - name: All
+    paths:
+      - web
+      - data
+      - docs
+      - kotlin-js-store
+      - build
+      - engine/build
+failThreshold: 0
