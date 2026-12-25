@@ -78,11 +78,13 @@ class StudyReport(
     val forecast: ForecastCheck,
 )
 
-private class DraftRow(val series: Int, val game: Int, val ratingEdge: Double, val scoreEdge: Double, val won: Boolean, val counts: List<List<Int>>) {
-    val thin: List<Int> = counts.map { side -> side.count { it < THIN_BELOW } }
+class DraftRow(val series: Int, val game: Int, val ratingEdge: Double, val scoreEdge: Double, val won: Boolean, val counts: List<List<Int>>) {
+    val thin: List<Int> = thinPicks(THIN_BELOW)
+
+    fun thinPicks(below: Int): List<Int> = counts.map { side -> side.count { it < below } }
 }
 
-private class SeriesSnapshot(val series: Series, val matchup: Matchup, val rolePopularity: List<DoubleArray>)
+class SeriesSnapshot(val series: Series, val matchup: Matchup, val rolePopularity: List<DoubleArray>)
 
 private class SeatCheck(
     val forecast: Double,
@@ -95,7 +97,7 @@ private class SeatCheck(
     val teamMeta: Boolean,
 )
 
-private class Replay(archive: Archive) {
+class Replay(archive: Archive) {
     val rows = mutableListOf<DraftRow>()
     val snapshots = mutableListOf<SeriesSnapshot>()
 
@@ -136,8 +138,14 @@ private class Replay(archive: Archive) {
     }
 }
 
-private fun costOf(rows: List<DraftRow>): CostEstimate {
-    val fit = LogisticFit(rows.map { Observation(doubleArrayOf(it.ratingEdge, it.scoreEdge, (it.thin[0] - it.thin[1]).toDouble()), it.won, it.series) })
+fun costOf(rows: List<DraftRow>, thinPicks: (DraftRow) -> List<Int> = DraftRow::thin): CostEstimate {
+    val fit = LogisticFit(rows.map {
+        Observation(
+            doubleArrayOf(it.ratingEdge, it.scoreEdge, thinPicks(it).let { [ours, theirs] -> ours - theirs }.toDouble()),
+            it.won,
+            it.series
+        )
+    })
     val scale = fit.averageSlope * 100
     val slope = fit.coefficients.last()
     val error = fit.standardErrors.last()

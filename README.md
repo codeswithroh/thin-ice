@@ -44,7 +44,7 @@ We call that a **thin pick**: a champion the player has used in fewer than five 
 |---|---|---|---|---|---|
 | Teams with two or more thin picks | 33% | 39% | 49% | 59% | 76% |
 
-In games 3 to 5, each extra thin pick a team drafted went with **3.4 fewer points of win chance** (95% interval 0.7 to 6.0, 633 games), after allowing for team strength and the series score. In games 1 and 2 there was no measurable effect. This is an association in past results, not proof of cause.
+In games 3 to 5, each extra thin pick a team drafted went with **3.4 fewer points of win chance** (95% interval 0.7 to 6.0, 633 games), after allowing for team strength and the series score. In games 1 and 2 there was no measurable effect. This is an association in past results, not proof of cause. The cost stays below zero whether "thin" means fewer than one game or fewer than ten, and the [Kotlin Notebook](notebooks/study.ipynb) lets you check that yourself.
 
 A team has a handful of scrim blocks before a series. Thin Ice helps decide who should spend them on what.
 
@@ -159,6 +159,7 @@ To work on the engine, open the root folder in IntelliJ IDEA. Five run configura
 | `./gradlew :engine:caseStudy` | Rebuilds the landing page example |
 | `./gradlew :engine:syncWeb` | Compiles the engine and its TypeScript types into the web app |
 | `IDEA_HOME=... scripts/inspect.sh` | Runs IntelliJ IDEA's inspections and format check from the command line |
+| [`notebooks/study.ipynb`](notebooks/study.ipynb) | Reruns the main result in a Kotlin Notebook, after `./gradlew :engine:jvmJar` |
 | `npm test` in `web` | Checks that the JavaScript engine repeats the JVM result |
 
 ## Project layout
@@ -168,6 +169,7 @@ engine/src/commonMain   forecast, planners and views shared by every target
 engine/src/jvmMain      data ingest, the study and the case study
 engine/src/jsMain       the small API the web app calls
 data/                   packed match archive and generated results
+notebooks/              the study as a Kotlin Notebook
 web/src/ice             the WebGL ice
 web/src/landing         landing page
 web/src/challenge       the 30-second challenge

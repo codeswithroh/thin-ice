@@ -64,21 +64,29 @@ One thing we did not automate: IntelliJ asks a person before a connected agent m
 
 The Season screen and the challenge came later. IntelliJ's inspections went over that new Kotlin too and found a value `Study.kt` no longer used, three places to destructure, a test parameter that never changed and one file with untidy formatting. All are fixed, and the study's numbers did not move.
 
+The team editor's Kotlin went through the same inspections and came back clean, apart from the "never used" notes on fields that only the JSON export reads.
+
 **Lesson:** give the agent the IDE's knowledge, and keep the IDE's brakes.
 
-## 4. One model, two machines
+## 4. A number you can argue with
+
+A coach could fairly ask why "thin" means fewer than five games. The agent rebuilt the study as a [Kotlin Notebook](notebooks/study.ipynb) with JetBrains' Kotlin kernel, DataFrame and Lets-Plot. It loads the engine's own jar, so it can't drift from the app. It tries every cut-off from one to ten. The cost stayed below zero at all ten, and three intervals crossed zero, which the notebook says plainly. It also caught a rounding slip in our method page.
+
+We ran it with the kernel from the command line, not inside the IDE.
+
+## 5. One model, two machines
 
 The study that proves the idea and the planner a coach uses are the same Kotlin code. The JVM build replays 5,977 games in about 15 seconds. The JavaScript build runs in a Web Worker and re-plans a series in the browser with typed results. A test checks that the browser build gives the same first suggestion as the JVM for Cloud9 against FURIA.
 
 Without Kotlin Multiplatform we would have had to write the model twice, or run a server and ask teams to send it their plans.
 
-## 5. A bug that only showed up in new data
+## 6. A bug that only showed up in new data
 
 Loading the 2027 lineups showed that Leaguepedia writes some names with different capitals. Eleven players had been counted as two people each, so their experience was split. We merged them, re-ran the whole study and updated every published number. The main result kept its size: 3.4 points, now over 633 games instead of 632.
 
 **Lesson:** keep the study one command away, so fixing a fact is cheaper than defending it.
 
-## 6. Rules we gave the agent
+## 7. Rules we gave the agent
 
 - State the sample size and the range, not just the headline.
 - Say "went with", never "caused".

@@ -28,10 +28,16 @@ A logistic regression then predicts the winner from three things: the gap in tea
 
 | Games | Sample | Win chance per extra thin pick | 95% interval |
 |---|---|---|---|
-| 1 and 2 | 1,393 | −0.3 points | −2.2 to +1.5 |
+| 1 and 2 | 1,393 | −0.3 points | −2.1 to +1.6 |
 | 3 to 5 | 633 | **−3.4 points** | −6.0 to −0.7 |
 
 The late effect is clear, and the early one isn't there. A sensible reading is that early thin picks are often chosen, while late ones are often forced. We can't prove that from drafts alone, so the app always says "went with", never "caused".
+
+Five games was our own cut-off, so we tried every cut-off from one to ten. The late cost stays below zero at all ten. Its interval clears zero at seven and crosses it at one, four and ten.
+
+<img src="images/cutoffs.png" alt="Late-game cost of a thin pick at ten different cut-offs, all below zero, three with intervals that cross it" width="720">
+
+The [Kotlin Notebook](../notebooks/study.ipynb) reruns this with the engine's own code, and you can put your own filter in the last cell.
 
 ## The forecast
 
