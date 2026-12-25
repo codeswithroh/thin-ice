@@ -3,9 +3,11 @@ import { today } from './format'
 
 const WEEK = 7
 
-const isSoon = ({ day }: FixtureView) => day > today() - 0.25
+const SHORTEST = 3
 
-export const fixturesOf = ({ fixtures }: DirectoryView) => fixtures.filter(isSoon)
+const isPlannable = ({ day, bestOf }: FixtureView) => day > today() - 0.25 && bestOf >= SHORTEST
+
+export const fixturesOf = ({ fixtures }: DirectoryView) => fixtures.filter(isPlannable)
 
 export const nextFixture = (directory: DirectoryView, team: number, against?: number) =>
   fixturesOf(directory).find(({ teams }) => teams.includes(team) && (against === undefined || teams.includes(against)))
