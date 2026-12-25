@@ -1,7 +1,11 @@
 package gg.thinice
 
+import gg.thinice.model.ChampionCount
 import gg.thinice.model.GameRecord
 import gg.thinice.model.Library
+import gg.thinice.model.OwnPlayer
+import gg.thinice.model.OwnTeam
+import gg.thinice.model.ROLES
 import gg.thinice.model.SeasonRecord
 import gg.thinice.model.dayOf
 import gg.thinice.model.readRecords
@@ -105,5 +109,24 @@ class LibraryTest {
         assertEquals(2, check.game)
         assertEquals(PLAYERS_WITH_HISTORY, check.picks)
         assertTrue(check.forecast in 0.0..forecast.expected.sumOf { it[2] })
+    }
+
+    @Test
+    fun plansForATeamThatNeverPlayedPro() {
+        val id = 1_000_007
+        library.field(listOf(OwnTeam(id, "Night School", List(ROLES) { OwnPlayer("Friend $it", listOf(ChampionCount(it, 30), ChampionCount(it + 10, 2))) })))
+        playSeries()
+        val directory = directoryOf(library.archive, library.season)
+        val team = directory.teams.single { it.own }
+        assertEquals("Night School", team.name)
+        assertEquals(listOf(id, id * ROLES), listOf(team.id, team.players.first()))
+        assertEquals("Friend 3", directory.players.first { it.id == team.players[3] }.name)
+
+        val rival = directory.teams.first { it.id == 0 }
+        val request = BriefRequest(arrayOf(id, rival.id), arrayOf(team.players, rival.players), 5, -1, 20835.0, 2, emptyArray())
+        val seats = Briefing(library.archive, library.season).brief(request).sides[0].seats
+        assertEquals(List(ROLES) { 32 }, seats.map { it.games })
+        assertEquals(listOf(30, 2), listOf(0, 10).map { champion -> seats[0].champions.first { it.champion == champion }.experience })
+        assertTrue(seats.all { it.thin[4] > it.thin[0] })
     }
 }

@@ -1,5 +1,7 @@
 import type { BriefRequest, BriefView, ChallengeRequest, ChallengeView, DirectoryView, ForecastView } from '@engine'
 import { DAY_MS } from '@/lib/format'
+import { dropTeam, keepTeam, ownTeams } from '@/lib/ownTeams'
+import type { OwnTeam } from '@/lib/teamCode'
 import { readFeed } from './feed'
 import type { Call, Reply } from './worker'
 
@@ -36,7 +38,32 @@ const ask = <Result>(request: Request) =>
 
 let directory: Promise<DirectoryView> | undefined
 
-export const loadDirectory = () => (directory ??= ask<DirectoryView>({ kind: 'directory' }))
+const fieldTeams = () => ask<DirectoryView>({ kind: 'field', teams: JSON.stringify(ownTeams()) })
+
+export const loadDirectory = () => (directory ??= ownTeams().length ? fieldTeams() : ask<DirectoryView>({ kind: 'directory' }))
+
+const listeners = new Set<(directory: DirectoryView) => void>()
+
+export const onTeamsChange = (listener: (directory: DirectoryView) => void) => {
+  listeners.add(listener)
+  return () => void listeners.delete(listener)
+}
+
+const afterChange = async () => {
+  directory = fieldTeams()
+  const changed = await directory
+  listeners.forEach((listener) => listener(changed))
+}
+
+export const saveTeam = (team: OwnTeam) => {
+  keepTeam(team)
+  return afterChange()
+}
+
+export const removeTeam = (id: number) => {
+  dropTeam(id)
+  return afterChange()
+}
 
 const refresh = async (known: DirectoryView) => {
   const { games, fixtures, checkedAt } = await readFeed(Math.max(...known.series.map(({ day }) => day)) * DAY_MS)

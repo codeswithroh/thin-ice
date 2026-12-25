@@ -22,7 +22,7 @@ const MAX_SKIPS = 14
 const COPIED_MS = 1600
 
 export const PracticeView = ({ brief }: ReadyViewProps) => {
-  const { names, plan, update, addScrims } = usePlanner()
+  const { names, plan, update, addScrims, gamesOn } = usePlanner()
   const [hovered, setHovered] = useState<number>()
   const [asked, setAsked] = useState('')
   const [copied, setCopied] = useState(false)
@@ -132,7 +132,7 @@ export const PracticeView = ({ brief }: ReadyViewProps) => {
           <ul>
             {brief.skips.slice(0, MAX_SKIPS).map((skip) => (
               <li key={`${skip.player}-${skip.champion}`}>
-                <Tooltip label={skip.settled ? `${names.player(skip.player)} already has ${plural(skip.experience, 'pro game')} on ${names.champion(skip.champion)}.` : `${names.player(skip.player)} is unlikely to need ${names.champion(skip.champion)} late in this series.`}>
+                <Tooltip label={skip.settled ? `${names.player(skip.player)} already has ${gamesOn(skip.player, skip.experience)} on ${names.champion(skip.champion)}.` : `${names.player(skip.player)} is unlikely to need ${names.champion(skip.champion)} late in this series.`}>
                   <div tabIndex={0} role="note">
                     <ChampionTile name={names.champion(skip.champion)} size={46} />
                     <span>{names.player(skip.player)}</span>

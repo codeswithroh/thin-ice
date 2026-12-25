@@ -62,6 +62,10 @@ A team has a handful of scrim blocks before a series. Thin Ice helps decide who 
 
 <img src="docs/images/season.jpg" alt="Upcoming 2027 matches, each with rising bars of expected thin picks for both teams" width="100%">
 
+**Your own team.** Not a pro? Add any five players with the champions they know and the games they have on each, by hand or from a CSV. Every screen then works for them, against a pro team or against another five you added. The team travels inside the link, so sending the plan needs no account.
+
+<img src="docs/images/own-team.jpg" alt="The team editor with five players, each with a row of champions and game counts, thin ones in orange" width="100%">
+
 **Ice.** Step through the series and watch the ice thin under each player. Click a player to see their pool, log scrims, rule a champion out or swap in a substitute.
 
 <img src="docs/images/live.jpg" alt="Before game 4 of Cloud9 against FURIA: one player has no settled champions left, with ban lists for both sides below" width="100%">

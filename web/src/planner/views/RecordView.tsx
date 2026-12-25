@@ -14,7 +14,30 @@ import styles from './RecordView.module.css'
 
 const SHOWN = 24
 
-export const RecordView = ({ brief }: ReadyViewProps) => {
+const NoRecord = () => {
+  const { directory, names, plan, update } = usePlanner()
+  const latest = directory.series.at(-1)
+  return (
+    <section className={styles.view}>
+      <h1>
+        No pro series <em>for {names.team(plan.team)}</em>
+      </h1>
+      <p>Records come from pro matches. Replay one to see how the forecast held up.</p>
+      {latest && (
+        <Button className={styles.replay} onClick={() => update({ series: latest.index, team: latest.teams[0], against: latest.teams[1], swaps: {} })}>
+          Replay {names.team(latest.teams[0])} against {names.team(latest.teams[1])} <ArrowRightIcon weight="bold" />
+        </Button>
+      )}
+    </section>
+  )
+}
+
+export const RecordView = (props: ReadyViewProps) => {
+  const { teams, plan } = usePlanner()
+  return teams.get(plan.team)?.own ? <NoRecord /> : <TeamRecord {...props} />
+}
+
+const TeamRecord = ({ brief }: ReadyViewProps) => {
   const { directory, names, plan, update } = usePlanner()
   const [game, setGame] = useState(0)
   const [side, setSide] = useState(0)

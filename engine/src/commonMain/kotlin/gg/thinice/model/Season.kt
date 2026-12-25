@@ -10,4 +10,5 @@ class Season(
     val rosters: Map<Int, List<Int>>,
     val fixtures: List<Fixture>,
     val priors: List<PriorGames>,
+    val own: List<OwnTeam> = emptyList(),
 )

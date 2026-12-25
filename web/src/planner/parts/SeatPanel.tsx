@@ -20,8 +20,9 @@ const MIN_GAMES = 5
 const lastPlayed = (days: number) => (days < 0 ? 'never on record' : days < 1 ? 'today' : `${plural(days, 'day')} ago`)
 
 export const SeatPanel = ({ seat, side, games, onClose }: SeatPanelProps) => {
-  const { players, names, plan, update, checkIns, addScrims, toggleAvoid } = usePlanner()
+  const { players, teams, gamesOn, names, plan, update, checkIns, addScrims, toggleAvoid } = usePlanner()
   const [all, setAll] = useState(false)
+  const isOwn = teams.get(players.get(seat.player)?.team ?? -1)?.own
   const editable = plan.series === PLANNING_AHEAD
   const listed = all ? seat.champions : seat.champions.slice(0, SHORT_LIST)
   const peak = Math.max(0.01, ...seat.champions.flatMap(({ byGame }) => byGame))
@@ -45,7 +46,7 @@ export const SeatPanel = ({ seat, side, games, onClose }: SeatPanelProps) => {
         <ChampionTile name={name} size={42} tone={isThin(total) ? 'thin' : 'plain'} />
         <div className={styles.depth}>
           <span>{name}</span>
-          <Tooltip label={`${plural(champion.experience, 'pro game')}${champion.scrims ? ` and ${champion.scrims} scrims` : ''}. Last played ${lastPlayed(champion.lastPlayedDaysAgo)}.`}>
+          <Tooltip label={`${gamesOn(seat.player, champion.experience)}${champion.scrims ? ` and ${champion.scrims} scrims` : ''}.${isOwn ? '' : ` Last played ${lastPlayed(champion.lastPlayedDaysAgo)}.`}`}>
             <div className={styles.ice}>
               <i className={isThin(total) ? styles.thin : ''} style={{ width: `${Math.min(1, total / DEEP) * 100}%` }} />
               <s style={{ left: `${(THIN_BELOW / DEEP) * 100}%` }} />
@@ -83,7 +84,7 @@ export const SeatPanel = ({ seat, side, games, onClose }: SeatPanelProps) => {
         <div>
           <Picker value={seat.player} options={replacements} label={`Swap in another ${ROLES[seat.role].toLowerCase()}`} onPick={swap} display={names.player(seat.player)} />
           <p>
-            {ROLES[seat.role]}, {plural(seat.games, 'pro game')} on record
+            {ROLES[seat.role]}, {gamesOn(seat.player, seat.games)} on record
           </p>
         </div>
         <Tooltip label="Close">

@@ -88,6 +88,12 @@ Once a game is played, its ten champions leave every pool, the score sets which 
 - **What a pick costs later.** We force a champion into the next game, simulate the remaining ones without it, and compare that with a next game that uses up nothing from the player's pool. The difference is the price of using it now.
 - **What to ban.** We remove each settled champion from an opponent for one game and see how much likelier a thin pick becomes in that game.
 
+## Your own team
+
+A team added by hand has no pro record, so the counts typed in become each player's experience, dated to the day the data ends. From there the forecast is the same one: their own champions, the current role meta, bans and the series rules. The team starts at an average rating.
+
+The study tested pro players on pro games. It says nothing about ranked or scrim counts, so for an amateur team the plan is the same logic without the same proof.
+
 ## The challenge
 
 The [challenge](https://thin-ice-seven.vercel.app/break) uses the same simulation for one player. The visitor's two bans apply to that player's team, the rest of the draft is simulated, and the player falls when their pick has fewer than five games behind it. The final figure is the share of 200 simulated series with the visitor's bans in which the player falls. The second figure repeats those series after five scrims on each of the planner's top two suggestions for that player. It counts a scrim as a game played, the same assumption as above.

@@ -1,6 +1,7 @@
 import type { BriefRequest, BriefView } from '@engine'
 import { createContext, useCallback, useContext, useMemo, useRef, type ReactNode } from 'react'
 import type { IndexedDirectory } from '@/engine/names'
+import { plural } from '@/lib/format'
 import { ROLES } from '@/lib/game'
 import { planningDay } from '@/lib/season'
 import { PLANNING_AHEAD, usePlan, type Plan, type View } from './usePlan'
@@ -16,6 +17,7 @@ type PlannerValue = IndexedDirectory &
     busy: boolean
     error?: string
     checkedAt?: number
+    gamesOn: (player: number, games: number) => string
   }
 
 const PlannerContext = createContext<PlannerValue | undefined>(undefined)
@@ -59,7 +61,8 @@ export const PlannerProvider = ({ indexed, checkedAt, children }: { indexed: Ind
   }, [indexed, plan, checkIns])
 
   const { brief, busy, error } = useBrief(request)
-  const value = useMemo(() => ({ ...indexed, ...actions, plan, update, goTo, brief, busy, error, checkedAt }), [indexed, actions, plan, update, goTo, brief, busy, error, checkedAt])
+  const gamesOn = useCallback((player: number, games: number) => plural(games, indexed.teams.get(indexed.players.get(player)?.team ?? -1)?.own ? 'game' : 'pro game'), [indexed])
+  const value = useMemo(() => ({ ...indexed, ...actions, plan, update, goTo, brief, busy, error, checkedAt, gamesOn }), [indexed, actions, plan, update, goTo, brief, busy, error, checkedAt, gamesOn])
   return <PlannerContext value={value}>{children}</PlannerContext>
 }
 

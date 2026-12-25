@@ -1,7 +1,7 @@
 import type { SeatView, SpendView } from '@engine'
 import { PlusIcon } from '@phosphor-icons/react'
 import { useMemo } from 'react'
-import { percent, plural } from '@/lib/format'
+import { percent } from '@/lib/format'
 import { isThin } from '@/lib/game'
 import { ChampionTile } from '@/ui/ChampionTile'
 import { Picker } from '@/ui/Picker'
@@ -30,15 +30,15 @@ const splitByRisk = (choices: SpendView[]) => ({
   thin: choices.filter(({ experience }) => isThin(experience)),
 })
 
-const adviceFor = (name: string, { experience, price, chance }: SpendView, last: boolean) => {
+const adviceFor = (name: string, games: string, { experience, price, chance }: SpendView, last: boolean) => {
   const likely = `${percent(chance)} likely next game`
-  if (isThin(experience)) return `${name}: only ${plural(experience, 'pro game')}. Risky now, but it costs nothing later. ${likely}.`
-  if (last) return `${name}: ${plural(experience, 'pro game')}. Nothing left to save it for. ${likely}.`
-  return `${name}: ${plural(experience, 'pro game')}. Using it now adds ${price.toFixed(2)} thin picks later. ${likely}.`
+  if (isThin(experience)) return `${name}: only ${games}. Risky now, but it costs nothing later. ${likely}.`
+  if (last) return `${name}: ${games}. Nothing left to save it for. ${likely}.`
+  return `${name}: ${games}. Using it now adds ${price.toFixed(2)} thin picks later. ${likely}.`
 }
 
 export const SpendTable = ({ title, seats, spending, game, bestOf, draft, taken, own, onPick }: SpendTableProps) => {
-  const { directory, names } = usePlanner()
+  const { directory, names, gamesOn } = usePlanner()
   const last = game === bestOf - 1
   const free = useMemo(() => directory.champions.map((name, id) => ({ id, name, note: '' })).filter(({ id }) => !taken.has(id)).sort((a, b) => a.name.localeCompare(b.name)), [directory, taken])
 
@@ -58,7 +58,7 @@ export const SpendTable = ({ title, seats, spending, game, bestOf, draft, taken,
             const name = names.champion(choice.champion)
             const chosen = held === choice.champion
             return (
-              <Tooltip key={choice.champion} label={adviceFor(name, choice, last)}>
+              <Tooltip key={choice.champion} label={adviceFor(name, gamesOn(seat.player, choice.experience), choice, last)}>
                 <button aria-pressed={chosen} aria-label={`${names.player(seat.player)} on ${name}`} disabled={!chosen && taken.has(choice.champion)} onClick={() => onPick(role, choice.champion)}>
                   <ChampionTile name={name} size={42} tone={isThin(choice.experience) ? 'thin' : 'plain'} />
                   <i>

@@ -9875,6 +9875,12 @@ function toMap(_this__u8e3s4) {
   }
   return optimizeReadOnlyMap(toMap_1(_this__u8e3s4, LinkedHashMap.s7()));
 }
+function plus_2(_this__u8e3s4, map) {
+  // Inline function 'kotlin.apply' call
+  var this_0 = LinkedHashMap.vc(_this__u8e3s4);
+  this_0.f6(map);
+  return this_0;
+}
 function toMutableMap(_this__u8e3s4) {
   return LinkedHashMap.vc(_this__u8e3s4);
 }
@@ -14002,6 +14008,7 @@ export {
   mapOf_0 as mapOf1xd03cq9cnmy8,
   max as max24g76kiy3kp20,
   mutableListOf as mutableListOf6oorvk2mtdmp,
+  plus_2 as plus2m1vv33moko5t,
   plus_0 as plus1ogy4liedzq5j,
   plus as plus310ted5e4i90h,
   removeLast as removeLast3759euu1xvfa3,

@@ -1,20 +1,21 @@
-import { CaretUpDownIcon, MagnifyingGlassIcon } from '@phosphor-icons/react'
+import { CaretUpDownIcon, MagnifyingGlassIcon, PlusIcon } from '@phosphor-icons/react'
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import styles from './Picker.module.css'
 
 export type Option = { id: number; name: string; note: string }
 
-type PickerProps = { value: number; options: Option[]; label: string; onPick: (id: number) => void; display?: string; look?: 'title' | 'quiet' | 'bare'; trigger?: ReactNode }
+type PickerProps = { value: number; options: Option[]; label: string; onPick: (id: number) => void; display?: string; look?: 'title' | 'quiet' | 'bare'; trigger?: ReactNode; footer?: { label: string; onChoose: () => void } }
 
 const SHOWN = 60
 
-export const Picker = ({ value, options, label, onPick, display, look = 'title', trigger }: PickerProps) => {
+export const Picker = ({ value, options, label, onPick, display, look = 'title', trigger, footer }: PickerProps) => {
   const id = useId()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [cursor, setCursor] = useState(0)
   const root = useRef<HTMLDivElement>(null)
   const list = useRef<HTMLUListElement>(null)
+  const popover = useRef<HTMLDivElement>(null)
 
   const found = useMemo(() => {
     const wanted = query.trim().toLowerCase()
@@ -23,6 +24,7 @@ export const Picker = ({ value, options, label, onPick, display, look = 'title',
 
   useEffect(() => {
     if (!open) return
+    if (root.current?.closest('dialog')) popover.current?.scrollIntoView({ block: 'nearest' })
     const dismiss = (event: PointerEvent) => !root.current?.contains(event.target as Node) && setOpen(false)
     document.addEventListener('pointerdown', dismiss)
     return () => document.removeEventListener('pointerdown', dismiss)
@@ -43,6 +45,7 @@ export const Picker = ({ value, options, label, onPick, display, look = 'title',
   }
 
   const onKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key === 'Escape' || event.key === 'Enter') event.preventDefault()
     if (event.key === 'Escape') setOpen(false)
     if (event.key === 'Enter') pick(found[cursor])
     const step = { ArrowDown: 1, ArrowUp: -1 }[event.key]
@@ -53,7 +56,7 @@ export const Picker = ({ value, options, label, onPick, display, look = 'title',
 
   return (
     <div ref={root} className={styles.picker}>
-      <button className={`${styles.trigger} ${styles[look]}`} onClick={toggle} aria-expanded={open} aria-haspopup="listbox" aria-label={`${label}: ${display ?? options.find((option) => option.id === value)?.name}`}>
+      <button type="button" className={`${styles.trigger} ${styles[look]}`} onClick={toggle} aria-expanded={open} aria-haspopup="listbox" aria-label={`${label}: ${display ?? options.find((option) => option.id === value)?.name}`}>
         {trigger ?? (
           <>
             <span>{display ?? options.find((option) => option.id === value)?.name}</span>
@@ -62,7 +65,7 @@ export const Picker = ({ value, options, label, onPick, display, look = 'title',
         )}
       </button>
       {open && (
-        <div className={styles.popover} onKeyDown={onKeyDown}>
+        <div ref={popover} className={styles.popover} onKeyDown={onKeyDown}>
           <label className={styles.search}>
             <MagnifyingGlassIcon weight="bold" />
             <input
@@ -88,6 +91,18 @@ export const Picker = ({ value, options, label, onPick, display, look = 'title',
             ))}
             {!found.length && <li className={styles.none}>No match for “{query}”</li>}
           </ul>
+          {footer && (
+            <button
+              type="button"
+              className={styles.footer}
+              onClick={() => {
+                setOpen(false)
+                footer.onChoose()
+              }}
+            >
+              <PlusIcon weight="bold" /> {footer.label}
+            </button>
+          )}
         </div>
       )}
     </div>

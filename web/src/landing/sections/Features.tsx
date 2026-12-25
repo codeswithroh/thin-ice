@@ -147,6 +147,7 @@ export const Features = () => (
         <LinkButton to="/plan?view=season" look="light">
           Open the season <ArrowRightIcon weight="bold" />
         </LinkButton>
+        <p>Not on a pro team? Add your own five inside the planner.</p>
       </article>
     </div>
     <p className={styles.fine}>

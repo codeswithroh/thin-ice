@@ -134,3 +134,21 @@
 .bare[aria-expanded='true'] {
   background: none;
 }
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 11px;
+  border-radius: 6px;
+  background: var(--blue-deep);
+  color: var(--sand-light);
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.footer:hover {
+  background: var(--signal-ink);
+}

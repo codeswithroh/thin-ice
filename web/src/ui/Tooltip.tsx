@@ -28,7 +28,7 @@ export const Tooltip = ({ label, children, block = false }: TooltipProps) => {
           <span id={id} role="tooltip" className={`${styles.bubble} ${spot.below ? styles.below : ''}`} style={{ left: spot.x, top: spot.y }}>
             {label}
           </span>,
-          document.body,
+          anchor.current?.closest('dialog') ?? document.body,
         )}
     </span>
   )

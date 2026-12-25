@@ -4,6 +4,7 @@ import gg.thinice.model.ArchiveFormat
 import gg.thinice.model.FixtureRecord
 import gg.thinice.model.GameRecord
 import gg.thinice.model.Library
+import gg.thinice.model.OwnTeam
 import gg.thinice.model.readRecords
 import gg.thinice.view.BriefRequest
 import gg.thinice.view.Briefing
@@ -26,6 +27,11 @@ class ThinIce(archiveText: String, seasonJson: String, secondDivision: String) {
 
     fun update(gamesJson: String, fixturesJson: String) {
         library.update(readRecords<List<GameRecord>>(gamesJson), readRecords<List<FixtureRecord>>(fixturesJson))
+        briefing = Briefing(library.archive, library.season)
+    }
+
+    fun field(teamsJson: String) {
+        library.field(Json.decodeFromString<List<OwnTeam>>(teamsJson))
         briefing = Briefing(library.archive, library.season)
     }
 

@@ -1,6 +1,6 @@
 import type { BriefRequest, BriefView, DirectoryView, ForecastView } from '@engine'
 import { useEffect, useState } from 'react'
-import { loadBrief, loadDirectory, loadForecast, refreshDirectory } from '@/engine/client'
+import { loadBrief, loadDirectory, loadForecast, onTeamsChange, refreshDirectory } from '@/engine/client'
 import { indexDirectory, type IndexedDirectory } from '@/engine/names'
 
 type Loaded<Value> = { value?: Value; error?: string }
@@ -23,7 +23,14 @@ export const useDirectory = () => {
       },
       (error: Error) => current && setState({ error: error.message }),
     )
-    return () => void (current = false)
+    const stopListening = onTeamsChange((directory) => {
+      forget()
+      setState((before) => ({ ...before, value: indexDirectory(directory) }))
+    })
+    return () => {
+      current = false
+      stopListening()
+    }
   }, [])
   return state
 }

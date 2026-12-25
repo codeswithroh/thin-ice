@@ -127,7 +127,7 @@ class BriefView(
 
 @JsExport
 @Serializable
-class TeamView(val id: Int, val name: String, val lastDay: Double, val players: Array<Int>, val games: Int, val current: Boolean)
+class TeamView(val id: Int, val name: String, val lastDay: Double, val players: Array<Int>, val games: Int, val current: Boolean, val own: Boolean)
 
 @JsExport
 @Serializable

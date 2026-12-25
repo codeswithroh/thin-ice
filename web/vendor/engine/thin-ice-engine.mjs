@@ -49,6 +49,8 @@ import {
   take3onnpy6q7ctcz as take,
   initMetadataForObject1cxne3s9w65el as initMetadataForObject,
   plus310ted5e4i90h as plus,
+  last1vo29oleiqj36 as last,
+  plus2m1vv33moko5t as plus_0,
   withIndex37cl61h9v5txo as withIndex,
   toMap1vec9topfei08 as toMap,
   flatMap1gb3cjy1dqv3d as flatMap,
@@ -57,7 +59,11 @@ import {
   constructCallableReference23y65rf941mch as constructCallableReference,
   ensureNotNull1e947j3ixpazm as ensureNotNull,
   throwUninitializedPropertyAccessException14fok093f3k3t as throwUninitializedPropertyAccessException,
-  last1vo29oleiqj36 as last,
+  THROW_CCE2g6jy02ryeudk as THROW_CCE,
+  protoOf180f3jzyo7rfj as protoOf,
+  LazyThreadSafetyMode$PUBLICATION$getInstance23f213579at67 as LazyThreadSafetyMode$PUBLICATION$getInstance,
+  lazy1261dae0bgscp as lazy,
+  get_indices3txodfl5wuu5j as get_indices_0,
   emptyMapr06gerzljqtm as emptyMap,
   toMutableList20rdgwi7d3cwi as toMutableList,
   equals2au1ep9vhcato as equals,
@@ -68,10 +74,6 @@ import {
   toList3jhuyej2anx2q as toList_0,
   sortedWith2csnbbb21k0lg as sortedWith,
   StringCompanionObject$instance2dx16b5pp3v3z as StringCompanionObject$instance,
-  THROW_CCE2g6jy02ryeudk as THROW_CCE,
-  protoOf180f3jzyo7rfj as protoOf,
-  LazyThreadSafetyMode$PUBLICATION$getInstance23f213579at67 as LazyThreadSafetyMode$PUBLICATION$getInstance,
-  lazy1261dae0bgscp as lazy,
   replace3le3ie7l9k8aq as replace,
   startsWith26w8qjqapeeq6 as startsWith,
   enumEntries20mr21zbe3az4 as enumEntries,
@@ -79,7 +81,6 @@ import {
   LinkedHashSet2tkztfx86kyx2 as LinkedHashSet,
   emptySetcxexqki71qfa as emptySet,
   toSet2orjxp16sotqu as toSet,
-  get_indices3txodfl5wuu5j as get_indices_0,
   Paire9pteg33gng7 as Pair,
   coerceAtLeastklytehohcpeq as coerceAtLeast_0,
   asSequence2phdjljfh9jhx as asSequence,
@@ -100,7 +101,7 @@ import {
   eachCount1imd75z0wkpbt as eachCount,
   toSet1glep2u1u9tcb as toSet_0,
   chunked4gi28vgwta9o as chunked_0,
-  plus1ogy4liedzq5j as plus_0,
+  plus1ogy4liedzq5j as plus_1,
   KtMap140uvy3s5zad8 as KtMap,
   substringBeforekje8w2lxhyb6 as substringBefore,
   PrimitiveClasses$getInstance13wbaztpz3e2d as PrimitiveClasses$getInstance,
@@ -112,6 +113,26 @@ import {
   createInvariantKTypeProjection3h5364czc0a8w as createInvariantKTypeProjection,
 } from './kotlin-kotlin-stdlib.mjs';
 import {
+  PluginGeneratedSerialDescriptorqdzeg5asqhfg as PluginGeneratedSerialDescriptor,
+  UnknownFieldExceptiona60e3a6v1xqo as UnknownFieldException,
+  IntSerializer$getInstance3jyhns9ue706g as IntSerializer$getInstance,
+  typeParametersSerializers2likxjr48tr7y as typeParametersSerializers,
+  GeneratedSerializer1f7t7hssdd2ws as GeneratedSerializer,
+  throwMissingFieldException2cmke0v3ynf14 as throwMissingFieldException,
+  ArrayListSerializer7k5wnrulb3y6 as ArrayListSerializer,
+  StringSerializer$getInstance1p9zda6r6kb23 as StringSerializer$getInstance,
+  SerializableWithd2dap36updxd as SerializableWith,
+  serializer1x79l67jvwntn as serializer,
+  ListSerializer1hxuk9dx5n9du as ListSerializer,
+  get_nullable197rfua9r7fsz as get_nullable,
+  LinkedHashMapSerializermaoj2nyji7op as LinkedHashMapSerializer,
+  BooleanSerializer$getInstance22aja3hu17sxf as BooleanSerializer$getInstance,
+  ReferenceArraySerializer3juj1vqolxkrs as ReferenceArraySerializer,
+  DoubleSerializer$getInstance1tuvibnyg07o1 as DoubleSerializer$getInstance,
+  serializer1i4e9ym37oxmo as serializer_0,
+  KSerializerzf77vz1967fq as KSerializer,
+} from './kotlinx-serialization-kotlinx-serialization-core.mjs';
+import {
   JsonTransformingSerializer2p5ygofrif00k as JsonTransformingSerializer,
   JsonPrimitiveolttw629wj53 as JsonPrimitive,
   JsonArray2urf8ey7u44sd as JsonArray,
@@ -119,26 +140,6 @@ import {
   Jsonsmkyu9xjl7fv as Json,
   Json$Default$getInstancevb13yk0g3h3e as Json$Default$getInstance,
 } from './kotlinx-serialization-kotlinx-serialization-json.mjs';
-import {
-  serializer1x79l67jvwntn as serializer,
-  ListSerializer1hxuk9dx5n9du as ListSerializer,
-  PluginGeneratedSerialDescriptorqdzeg5asqhfg as PluginGeneratedSerialDescriptor,
-  StringSerializer$getInstance1p9zda6r6kb23 as StringSerializer$getInstance,
-  UnknownFieldExceptiona60e3a6v1xqo as UnknownFieldException,
-  get_nullable197rfua9r7fsz as get_nullable,
-  IntSerializer$getInstance3jyhns9ue706g as IntSerializer$getInstance,
-  typeParametersSerializers2likxjr48tr7y as typeParametersSerializers,
-  GeneratedSerializer1f7t7hssdd2ws as GeneratedSerializer,
-  throwMissingFieldException2cmke0v3ynf14 as throwMissingFieldException,
-  ArrayListSerializer7k5wnrulb3y6 as ArrayListSerializer,
-  LinkedHashMapSerializermaoj2nyji7op as LinkedHashMapSerializer,
-  SerializableWithd2dap36updxd as SerializableWith,
-  BooleanSerializer$getInstance22aja3hu17sxf as BooleanSerializer$getInstance,
-  ReferenceArraySerializer3juj1vqolxkrs as ReferenceArraySerializer,
-  DoubleSerializer$getInstance1tuvibnyg07o1 as DoubleSerializer$getInstance,
-  serializer1i4e9ym37oxmo as serializer_0,
-  KSerializerzf77vz1967fq as KSerializer,
-} from './kotlinx-serialization-kotlinx-serialization-core.mjs';
 import './kotlin-kotlin-stdlib.mjs';
 //region block: imports
 var imul = Math.imul;
@@ -1106,8 +1107,8 @@ class ArchiveFormat {
 class Library$Companion {
   constructor() {
     Library$Companion$instance = this;
-    this.h1w_1 = 0.5;
-    this.i1w_1 = Regex.hg('(.+) (\\d+) (\\S+)');
+    this.r1x_1 = 0.5;
+    this.s1x_1 = Regex.hg('(.+) (\\d+) (\\S+)');
   }
 }
 class Library {
@@ -1117,9 +1118,12 @@ class Library {
     this.c1w_1 = base;
     this.d1w_1 = record;
     this.e1w_1 = secondDivision;
-    this.s1w(emptyList(), this.d1w_1.r1w_1);
+    this.h1w_1 = emptyList();
+    this.i1w_1 = this.d1w_1.n1w_1;
+    this.j1w_1 = emptyList();
+    Library$rebuild(this);
   }
-  t1w() {
+  t1x() {
     var tmp = this.f1w_1;
     if (!(tmp == null))
       return tmp;
@@ -1127,7 +1131,7 @@ class Library {
       throwUninitializedPropertyAccessException('season');
     }
   }
-  u1w() {
+  l1x() {
     var tmp = this.g1w_1;
     if (!(tmp == null))
       return tmp;
@@ -1135,56 +1139,395 @@ class Library {
       throwUninitializedPropertyAccessException('archive');
     }
   }
-  s1w(games, fixtures) {
-    var packer = new Packer(this.c1w_1.w1v_1, this.d1w_1.q1w_1);
-    // Inline function 'kotlin.collections.associate' call
-    var this_0 = this.d1w_1.p1w_1.b6();
-    var capacity = coerceAtLeast(mapCapacity(collectionSizeOrDefault(this_0, 10)), 16);
-    // Inline function 'kotlin.collections.associateTo' call
-    var destination = LinkedHashMap.uc(capacity);
-    var _iterator__ex2g4s = this_0.p3();
-    while (_iterator__ex2g4s.q3()) {
-      var element = _iterator__ex2g4s.r3();
-      // Inline function 'kotlin.collections.component1' call
-      var team = element.u5();
-      // Inline function 'kotlin.collections.component2' call
-      var five = element.v5();
-      var tmp = packer.v1w(team);
-      // Inline function 'kotlin.collections.map' call
-      // Inline function 'kotlin.collections.mapTo' call
-      var destination_0 = ArrayList.e4(collectionSizeOrDefault(five, 10));
-      var _iterator__ex2g4s_0 = five.p3();
-      while (_iterator__ex2g4s_0.q3()) {
-        var item = _iterator__ex2g4s_0.r3();
-        var tmp$ret$7 = packer.n1w(item);
-        destination_0.f4(tmp$ret$7);
-      }
-      // Inline function 'kotlin.collections.plusAssign' call
-      var pair = to(tmp, destination_0);
-      destination.e6(pair.dj_1, pair.ej_1);
-    }
-    var rosters = destination;
-    this.f1w_1 = new Season(dayOf(this.d1w_1.o1w_1), this.c1w_1.x1v_1.i4(), rosters, packer.w1w(fixtures), Library$priorsOf(this, packer, rosters));
-    var recordedUntil = last(this.c1w_1.x1v_1).d1t_1 + 0.5;
+  u1x(games, fixtures) {
+    this.h1w_1 = games;
+    this.i1w_1 = fixtures;
+    Library$rebuild(this);
+  }
+  v1x(teams) {
     // Inline function 'kotlin.collections.filter' call
     // Inline function 'kotlin.collections.filterTo' call
-    var destination_1 = ArrayList.k4();
-    var _iterator__ex2g4s_1 = games.p3();
-    while (_iterator__ex2g4s_1.q3()) {
-      var element_0 = _iterator__ex2g4s_1.r3();
-      if (dayOf(element_0.z1w_1) > recordedUntil) {
-        destination_1.f4(element_0);
+    var destination = ArrayList.k4();
+    var _iterator__ex2g4s = teams.p3();
+    while (_iterator__ex2g4s.q3()) {
+      var element = _iterator__ex2g4s.r3();
+      if (element.o1x_1.i4() === 5) {
+        destination.f4(element);
       }
     }
-    var added = packer.l1x(destination_1, this.c1w_1.x1v_1.i4());
-    this.g1w_1 = new Archive(packer.m1x(), plus(this.c1w_1.x1v_1, added));
+    this.j1w_1 = destination;
+    Library$rebuild(this);
+  }
+}
+class ChampionCount$Companion {}
+class ChampionCount$$serializer {
+  constructor() {
+    ChampionCount$$serializer$instance = this;
+    var tmp0_serialDesc = new PluginGeneratedSerialDescriptor('gg.thinice.model.ChampionCount', this, 2);
+    tmp0_serialDesc.l11('champion', false);
+    tmp0_serialDesc.l11('games', false);
+    this.w1x_1 = tmp0_serialDesc;
+  }
+  x1x(encoder, value) {
+    var tmp0_desc = this.w1x_1;
+    var tmp1_output = encoder.hu(tmp0_desc);
+    tmp1_output.rv(tmp0_desc, 0, value.y1x_1);
+    tmp1_output.rv(tmp0_desc, 1, value.z1x_1);
+    tmp1_output.iu(tmp0_desc);
+  }
+  pq(encoder, value) {
+    var tmp = ensureNotNull(value);
+    return this.x1x(encoder, tmp instanceof ChampionCount ? tmp : THROW_CCE());
+  }
+  qq(decoder) {
+    var tmp0_desc = this.w1x_1;
+    var tmp1_flag = true;
+    var tmp2_index = 0;
+    var tmp3_bitMask0 = 0;
+    var tmp4_local0 = 0;
+    var tmp5_local1 = 0;
+    var tmp6_input = decoder.hu(tmp0_desc);
+    if (tmp6_input.xu()) {
+      tmp4_local0 = tmp6_input.mu(tmp0_desc, 0);
+      tmp3_bitMask0 = tmp3_bitMask0 | 1;
+      tmp5_local1 = tmp6_input.mu(tmp0_desc, 1);
+      tmp3_bitMask0 = tmp3_bitMask0 | 2;
+    } else
+      while (tmp1_flag) {
+        tmp2_index = tmp6_input.yu(tmp0_desc);
+        switch (tmp2_index) {
+          case -1:
+            tmp1_flag = false;
+            break;
+          case 0:
+            tmp4_local0 = tmp6_input.mu(tmp0_desc, 0);
+            tmp3_bitMask0 = tmp3_bitMask0 | 1;
+            break;
+          case 1:
+            tmp5_local1 = tmp6_input.mu(tmp0_desc, 1);
+            tmp3_bitMask0 = tmp3_bitMask0 | 2;
+            break;
+          default:
+            throw UnknownFieldException.ur(tmp2_index);
+        }
+      }
+    tmp6_input.iu(tmp0_desc);
+    return ChampionCount.a1y(tmp3_bitMask0, tmp4_local0, tmp5_local1, null);
+  }
+  oq() {
+    return this.w1x_1;
+  }
+  n11() {
+    // Inline function 'kotlin.arrayOf' call
+    // Inline function 'kotlin.js.unsafeCast' call
+    // Inline function 'kotlin.js.asDynamic' call
+    return [IntSerializer$getInstance(), IntSerializer$getInstance()];
+  }
+}
+class ChampionCount {
+  constructor(champion, games) {
+    this.y1x_1 = champion;
+    this.z1x_1 = games;
+  }
+  static a1y(seen0, champion, games, serializationConstructorMarker) {
+    if (!(3 === (3 & seen0))) {
+      throwMissingFieldException(seen0, 3, ChampionCount$$serializer$getInstance().w1x_1);
+    }
+    var $this = createThis(this);
+    $this.y1x_1 = champion;
+    $this.z1x_1 = games;
+    return $this;
+  }
+}
+class OwnPlayer$Companion {
+  constructor() {
+    OwnPlayer$Companion$instance = this;
+    var tmp = LazyThreadSafetyMode$PUBLICATION$getInstance();
+    // Inline function 'kotlin.arrayOf' call
+    // Inline function 'kotlin.js.unsafeCast' call
+    // Inline function 'kotlin.js.asDynamic' call
+    this.b1y_1 = [null, lazy(tmp, OwnPlayer$Companion$OwnPlayer$Companion$$childSerializers$_anonymous__xi2fu0)];
+  }
+}
+class OwnPlayer$$serializer {
+  constructor() {
+    OwnPlayer$$serializer$instance = this;
+    var tmp0_serialDesc = new PluginGeneratedSerialDescriptor('gg.thinice.model.OwnPlayer', this, 2);
+    tmp0_serialDesc.l11('name', false);
+    tmp0_serialDesc.l11('champions', false);
+    this.c1y_1 = tmp0_serialDesc;
+  }
+  d1y(encoder, value) {
+    var tmp0_desc = this.c1y_1;
+    var tmp1_output = encoder.hu(tmp0_desc);
+    var tmp2_cached = OwnPlayer$Companion$getInstance().b1y_1;
+    tmp1_output.wv(tmp0_desc, 0, value.e1y_1);
+    tmp1_output.yv(tmp0_desc, 1, tmp2_cached[1].v5(), value.f1y_1);
+    tmp1_output.iu(tmp0_desc);
+  }
+  pq(encoder, value) {
+    var tmp = ensureNotNull(value);
+    return this.d1y(encoder, tmp instanceof OwnPlayer ? tmp : THROW_CCE());
+  }
+  qq(decoder) {
+    var tmp0_desc = this.c1y_1;
+    var tmp1_flag = true;
+    var tmp2_index = 0;
+    var tmp3_bitMask0 = 0;
+    var tmp4_local0 = null;
+    var tmp5_local1 = null;
+    var tmp6_input = decoder.hu(tmp0_desc);
+    var tmp7_cached = OwnPlayer$Companion$getInstance().b1y_1;
+    if (tmp6_input.xu()) {
+      tmp4_local0 = tmp6_input.ru(tmp0_desc, 0);
+      tmp3_bitMask0 = tmp3_bitMask0 | 1;
+      tmp5_local1 = tmp6_input.tu(tmp0_desc, 1, tmp7_cached[1].v5(), tmp5_local1);
+      tmp3_bitMask0 = tmp3_bitMask0 | 2;
+    } else
+      while (tmp1_flag) {
+        tmp2_index = tmp6_input.yu(tmp0_desc);
+        switch (tmp2_index) {
+          case -1:
+            tmp1_flag = false;
+            break;
+          case 0:
+            tmp4_local0 = tmp6_input.ru(tmp0_desc, 0);
+            tmp3_bitMask0 = tmp3_bitMask0 | 1;
+            break;
+          case 1:
+            tmp5_local1 = tmp6_input.tu(tmp0_desc, 1, tmp7_cached[1].v5(), tmp5_local1);
+            tmp3_bitMask0 = tmp3_bitMask0 | 2;
+            break;
+          default:
+            throw UnknownFieldException.ur(tmp2_index);
+        }
+      }
+    tmp6_input.iu(tmp0_desc);
+    return OwnPlayer.g1y(tmp3_bitMask0, tmp4_local0, tmp5_local1, null);
+  }
+  oq() {
+    return this.c1y_1;
+  }
+  n11() {
+    var tmp0_cached = OwnPlayer$Companion$getInstance().b1y_1;
+    // Inline function 'kotlin.arrayOf' call
+    // Inline function 'kotlin.js.unsafeCast' call
+    // Inline function 'kotlin.js.asDynamic' call
+    return [StringSerializer$getInstance(), tmp0_cached[1].v5()];
+  }
+}
+class OwnPlayer {
+  constructor(name, champions) {
+    OwnPlayer$Companion$getInstance();
+    OwnPlayer$static_init();
+    this.e1y_1 = name;
+    this.f1y_1 = champions;
+  }
+  static g1y(seen0, name, champions, serializationConstructorMarker) {
+    OwnPlayer$Companion$getInstance();
+    OwnPlayer$static_init();
+    if (!(3 === (3 & seen0))) {
+      throwMissingFieldException(seen0, 3, OwnPlayer$$serializer$getInstance().c1y_1);
+    }
+    var $this = createThis(this);
+    $this.e1y_1 = name;
+    $this.f1y_1 = champions;
+    return $this;
+  }
+}
+class OwnTeam$Companion {
+  constructor() {
+    OwnTeam$Companion$instance = this;
+    var tmp = LazyThreadSafetyMode$PUBLICATION$getInstance();
+    // Inline function 'kotlin.arrayOf' call
+    // Inline function 'kotlin.js.unsafeCast' call
+    // Inline function 'kotlin.js.asDynamic' call
+    this.h1y_1 = [null, null, lazy(tmp, OwnTeam$Companion$OwnTeam$Companion$$childSerializers$_anonymous__xjeycg)];
+  }
+}
+class OwnTeam$$serializer {
+  constructor() {
+    OwnTeam$$serializer$instance = this;
+    var tmp0_serialDesc = new PluginGeneratedSerialDescriptor('gg.thinice.model.OwnTeam', this, 3);
+    tmp0_serialDesc.l11('id', false);
+    tmp0_serialDesc.l11('name', false);
+    tmp0_serialDesc.l11('players', false);
+    this.i1y_1 = tmp0_serialDesc;
+  }
+  j1y(encoder, value) {
+    var tmp0_desc = this.i1y_1;
+    var tmp1_output = encoder.hu(tmp0_desc);
+    var tmp2_cached = OwnTeam$Companion$getInstance().h1y_1;
+    tmp1_output.rv(tmp0_desc, 0, value.m1x_1);
+    tmp1_output.wv(tmp0_desc, 1, value.n1x_1);
+    tmp1_output.yv(tmp0_desc, 2, tmp2_cached[2].v5(), value.o1x_1);
+    tmp1_output.iu(tmp0_desc);
+  }
+  pq(encoder, value) {
+    var tmp = ensureNotNull(value);
+    return this.j1y(encoder, tmp instanceof OwnTeam ? tmp : THROW_CCE());
+  }
+  qq(decoder) {
+    var tmp0_desc = this.i1y_1;
+    var tmp1_flag = true;
+    var tmp2_index = 0;
+    var tmp3_bitMask0 = 0;
+    var tmp4_local0 = 0;
+    var tmp5_local1 = null;
+    var tmp6_local2 = null;
+    var tmp7_input = decoder.hu(tmp0_desc);
+    var tmp8_cached = OwnTeam$Companion$getInstance().h1y_1;
+    if (tmp7_input.xu()) {
+      tmp4_local0 = tmp7_input.mu(tmp0_desc, 0);
+      tmp3_bitMask0 = tmp3_bitMask0 | 1;
+      tmp5_local1 = tmp7_input.ru(tmp0_desc, 1);
+      tmp3_bitMask0 = tmp3_bitMask0 | 2;
+      tmp6_local2 = tmp7_input.tu(tmp0_desc, 2, tmp8_cached[2].v5(), tmp6_local2);
+      tmp3_bitMask0 = tmp3_bitMask0 | 4;
+    } else
+      while (tmp1_flag) {
+        tmp2_index = tmp7_input.yu(tmp0_desc);
+        switch (tmp2_index) {
+          case -1:
+            tmp1_flag = false;
+            break;
+          case 0:
+            tmp4_local0 = tmp7_input.mu(tmp0_desc, 0);
+            tmp3_bitMask0 = tmp3_bitMask0 | 1;
+            break;
+          case 1:
+            tmp5_local1 = tmp7_input.ru(tmp0_desc, 1);
+            tmp3_bitMask0 = tmp3_bitMask0 | 2;
+            break;
+          case 2:
+            tmp6_local2 = tmp7_input.tu(tmp0_desc, 2, tmp8_cached[2].v5(), tmp6_local2);
+            tmp3_bitMask0 = tmp3_bitMask0 | 4;
+            break;
+          default:
+            throw UnknownFieldException.ur(tmp2_index);
+        }
+      }
+    tmp7_input.iu(tmp0_desc);
+    return OwnTeam.k1y(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, null);
+  }
+  oq() {
+    return this.i1y_1;
+  }
+  n11() {
+    var tmp0_cached = OwnTeam$Companion$getInstance().h1y_1;
+    // Inline function 'kotlin.arrayOf' call
+    // Inline function 'kotlin.js.unsafeCast' call
+    // Inline function 'kotlin.js.asDynamic' call
+    return [IntSerializer$getInstance(), StringSerializer$getInstance(), tmp0_cached[2].v5()];
+  }
+}
+class OwnTeam {
+  constructor(id, name, players) {
+    OwnTeam$Companion$getInstance();
+    OwnTeam$static_init();
+    this.m1x_1 = id;
+    this.n1x_1 = name;
+    this.o1x_1 = players;
+  }
+  p1x() {
+    // Inline function 'kotlin.collections.map' call
+    var this_0 = get_indices_0(this.o1x_1);
+    // Inline function 'kotlin.collections.mapTo' call
+    var destination = ArrayList.e4(collectionSizeOrDefault(this_0, 10));
+    var inductionVariable = this_0.x4_1;
+    var last = this_0.y4_1;
+    if (inductionVariable <= last)
+      do {
+        var item = inductionVariable;
+        inductionVariable = inductionVariable + 1 | 0;
+        var p0 = item;
+        var tmp$ret$2 = OwnTeam$playerId(this, p0);
+        destination.f4(tmp$ret$2);
+      }
+       while (!(item === last));
+    return destination;
+  }
+  l1y() {
+    var tmp0 = this.p1x();
+    // Inline function 'kotlin.collections.zip' call
+    var other = this.o1x_1;
+    var first = tmp0.p3();
+    var second = other.p3();
+    var tmp0_0 = collectionSizeOrDefault(tmp0, 10);
+    // Inline function 'kotlin.comparisons.minOf' call
+    var b = collectionSizeOrDefault(other, 10);
+    var tmp$ret$1 = Math.min(tmp0_0, b);
+    var list = ArrayList.e4(tmp$ret$1);
+    while (first.q3() && second.q3()) {
+      var tmp0_1 = first.r3();
+      var player = second.r3();
+      var tmp$ret$2 = to(tmp0_1, player.e1y_1);
+      list.f4(tmp$ret$2);
+    }
+    return toMap(list);
+  }
+  q1x(day, championCount) {
+    // Inline function 'kotlin.collections.flatMapIndexed' call
+    var tmp0 = this.o1x_1;
+    // Inline function 'kotlin.collections.flatMapIndexedTo' call
+    var destination = ArrayList.k4();
+    var index = 0;
+    var _iterator__ex2g4s = tmp0.p3();
+    while (_iterator__ex2g4s.q3()) {
+      var element = _iterator__ex2g4s.r3();
+      var _unary__edvuaz = index;
+      index = _unary__edvuaz + 1 | 0;
+      var role = checkIndexOverflow(_unary__edvuaz);
+      // Inline function 'kotlin.collections.filter' call
+      var tmp0_0 = element.f1y_1;
+      // Inline function 'kotlin.collections.filterTo' call
+      var destination_0 = ArrayList.k4();
+      var _iterator__ex2g4s_0 = tmp0_0.p3();
+      while (_iterator__ex2g4s_0.q3()) {
+        var element_0 = _iterator__ex2g4s_0.r3();
+        var tmp;
+        var containsArg = element_0.y1x_1;
+        if (0 <= containsArg ? containsArg < championCount : false) {
+          tmp = element_0.z1x_1 > 0;
+        } else {
+          tmp = false;
+        }
+        if (tmp) {
+          destination_0.f4(element_0);
+        }
+      }
+      // Inline function 'kotlin.collections.map' call
+      // Inline function 'kotlin.collections.mapTo' call
+      var destination_1 = ArrayList.e4(collectionSizeOrDefault(destination_0, 10));
+      var _iterator__ex2g4s_1 = destination_0.p3();
+      while (_iterator__ex2g4s_1.q3()) {
+        var item = _iterator__ex2g4s_1.r3();
+        var tmp$ret$8 = new PriorGames(OwnTeam$playerId(this, role), role, item.y1x_1, item.z1x_1, day);
+        destination_1.f4(tmp$ret$8);
+      }
+      var list = destination_1;
+      addAll(destination, list);
+    }
+    return destination;
+  }
+  static k1y(seen0, id, name, players, serializationConstructorMarker) {
+    OwnTeam$Companion$getInstance();
+    OwnTeam$static_init();
+    if (!(7 === (7 & seen0))) {
+      throwMissingFieldException(seen0, 7, OwnTeam$$serializer$getInstance().i1y_1);
+    }
+    var $this = createThis(this);
+    $this.m1x_1 = id;
+    $this.n1x_1 = name;
+    $this.o1x_1 = players;
+    return $this;
   }
 }
 class NameIndex {
   constructor(known, renames) {
     renames = renames === VOID ? emptyMap() : renames;
-    this.n1x_1 = renames;
-    this.o1x_1 = toMutableList(known);
+    this.m1y_1 = renames;
+    this.n1y_1 = toMutableList(known);
     var tmp0 = withIndex(known);
     // Inline function 'kotlin.collections.mutableMapOf' call
     // Inline function 'kotlin.collections.associateTo' call
@@ -1201,12 +1544,12 @@ class NameIndex {
       var pair = to(tmp$ret$3, index);
       destination.e6(pair.dj_1, pair.ej_1);
     }
-    this.p1x_1 = destination;
+    this.o1y_1 = destination;
   }
-  q1x(name) {
-    var tmp0_elvis_lhs = this.n1x_1.y5(name);
+  p1y(name) {
+    var tmp0_elvis_lhs = this.m1y_1.y5(name);
     var original = tmp0_elvis_lhs == null ? name : tmp0_elvis_lhs;
-    var tmp0 = this.p1x_1;
+    var tmp0 = this.o1y_1;
     // Inline function 'kotlin.text.lowercase' call
     // Inline function 'kotlin.js.asDynamic' call
     // Inline function 'kotlin.collections.getOrPut' call
@@ -1215,9 +1558,9 @@ class NameIndex {
     var tmp;
     if (value == null) {
       // Inline function 'kotlin.also' call
-      var this_0 = this.o1x_1.i4();
+      var this_0 = this.n1y_1.i4();
       // Inline function 'kotlin.collections.plusAssign' call
-      this.o1x_1.f4(original);
+      this.n1y_1.f4(original);
       var answer = this_0;
       tmp0.e6(key, answer);
       tmp = answer;
@@ -1229,16 +1572,16 @@ class NameIndex {
 }
 class Packer$sam$kotlin_Comparator$0 {
   constructor(function_0) {
-    this.r1x_1 = function_0;
+    this.q1y_1 = function_0;
   }
   kh(a, b) {
-    return this.r1x_1(a, b);
+    return this.q1y_1(a, b);
   }
   compare(a, b) {
     return this.kh(a, b);
   }
   q6() {
-    return this.r1x_1;
+    return this.q1y_1;
   }
   equals(other) {
     var tmp;
@@ -1263,22 +1606,22 @@ class Packer {
   constructor(known, renames) {
     known = known === VOID ? Catalog$Companion$getInstance().s1v_1 : known;
     renames = renames === VOID ? emptyMap() : renames;
-    this.j1w_1 = new NameIndex(known.k1s_1);
-    this.k1w_1 = new NameIndex(known.l1s_1, renames);
-    this.l1w_1 = new NameIndex(known.m1s_1, renames);
-    this.m1w_1 = new NameIndex(known.n1s_1);
+    this.o1w_1 = new NameIndex(known.k1s_1);
+    this.p1w_1 = new NameIndex(known.l1s_1, renames);
+    this.q1w_1 = new NameIndex(known.m1s_1, renames);
+    this.r1w_1 = new NameIndex(known.n1s_1);
   }
-  m1x() {
-    return new Catalog(toList_0(this.j1w_1.o1x_1), toList_0(this.k1w_1.o1x_1), toList_0(this.l1w_1.o1x_1), toList_0(this.m1w_1.o1x_1));
+  k1x() {
+    return new Catalog(toList_0(this.o1w_1.n1y_1), toList_0(this.p1w_1.n1y_1), toList_0(this.q1w_1.n1y_1), toList_0(this.r1w_1.n1y_1));
   }
-  l1x(records, firstIndex) {
+  j1x(records, firstIndex) {
     // Inline function 'kotlin.collections.filter' call
     // Inline function 'kotlin.collections.filterTo' call
     var destination = ArrayList.k4();
     var _iterator__ex2g4s = records.p3();
     while (_iterator__ex2g4s.q3()) {
       var element = _iterator__ex2g4s.r3();
-      if (element.s1x()) {
+      if (element.r1y()) {
         destination.f4(element);
       }
     }
@@ -1288,7 +1631,7 @@ class Packer {
     var _iterator__ex2g4s_0 = destination.p3();
     while (_iterator__ex2g4s_0.q3()) {
       var element_0 = _iterator__ex2g4s_0.r3();
-      var key = element_0.x1w_1;
+      var key = element_0.v1w_1;
       // Inline function 'kotlin.collections.getOrPut' call
       var value = destination_0.y5(key);
       var tmp;
@@ -1336,20 +1679,20 @@ class Packer {
     }
     return destination_2;
   }
-  v1w(name) {
-    return this.l1w_1.q1x(name);
+  s1w(name) {
+    return this.q1w_1.p1y(name);
   }
-  n1w(name) {
-    return this.k1w_1.q1x(name);
+  t1w(name) {
+    return this.p1w_1.p1y(name);
   }
-  w1w(records) {
+  u1w(records) {
     // Inline function 'kotlin.collections.map' call
     // Inline function 'kotlin.collections.mapTo' call
     var destination = ArrayList.e4(collectionSizeOrDefault(records, 10));
     var _iterator__ex2g4s = records.p3();
     while (_iterator__ex2g4s.q3()) {
       var item = _iterator__ex2g4s.r3();
-      var tmp$ret$2 = new Fixture(dayOf(item.u1x_1), this.m1w_1.q1x(item.t1x_1), item.x1x_1, listOf([this.l1w_1.q1x(item.v1x_1), this.l1w_1.q1x(item.w1x_1)]));
+      var tmp$ret$2 = new Fixture(dayOf(item.t1y_1), this.r1w_1.p1y(item.s1y_1), item.w1y_1, listOf([this.q1w_1.p1y(item.u1y_1), this.q1w_1.p1y(item.v1y_1)]));
       destination.f4(tmp$ret$2);
     }
     return destination;
@@ -1400,47 +1743,47 @@ class GameRecord$$serializer {
     tmp0_serialDesc.l11('Team2Players', true);
     tmp0_serialDesc.l11('N GameInMatch', false);
     tmp0_serialDesc.l11('BestOf', false);
-    this.z1x_1 = tmp0_serialDesc;
+    this.y1y_1 = tmp0_serialDesc;
   }
-  a1y(encoder, value) {
-    var tmp0_desc = this.z1x_1;
+  z1y(encoder, value) {
+    var tmp0_desc = this.y1y_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    tmp1_output.wv(tmp0_desc, 0, value.x1w_1);
-    tmp1_output.wv(tmp0_desc, 1, value.y1w_1);
-    tmp1_output.wv(tmp0_desc, 2, value.z1w_1);
-    tmp1_output.wv(tmp0_desc, 3, value.a1x_1);
-    tmp1_output.wv(tmp0_desc, 4, value.b1x_1);
-    if (tmp1_output.ew(tmp0_desc, 5) ? true : !(value.c1x_1 == null)) {
-      tmp1_output.aw(tmp0_desc, 5, StringSerializer$getInstance(), value.c1x_1);
+    tmp1_output.wv(tmp0_desc, 0, value.v1w_1);
+    tmp1_output.wv(tmp0_desc, 1, value.w1w_1);
+    tmp1_output.wv(tmp0_desc, 2, value.x1w_1);
+    tmp1_output.wv(tmp0_desc, 3, value.y1w_1);
+    tmp1_output.wv(tmp0_desc, 4, value.z1w_1);
+    if (tmp1_output.ew(tmp0_desc, 5) ? true : !(value.a1x_1 == null)) {
+      tmp1_output.aw(tmp0_desc, 5, StringSerializer$getInstance(), value.a1x_1);
     }
-    if (tmp1_output.ew(tmp0_desc, 6) ? true : !equals(value.d1x_1, emptyList())) {
-      tmp1_output.yv(tmp0_desc, 6, NameList$getInstance(), value.d1x_1);
+    if (tmp1_output.ew(tmp0_desc, 6) ? true : !equals(value.b1x_1, emptyList())) {
+      tmp1_output.yv(tmp0_desc, 6, NameList$getInstance(), value.b1x_1);
     }
-    if (tmp1_output.ew(tmp0_desc, 7) ? true : !equals(value.e1x_1, emptyList())) {
-      tmp1_output.yv(tmp0_desc, 7, NameList$getInstance(), value.e1x_1);
+    if (tmp1_output.ew(tmp0_desc, 7) ? true : !equals(value.c1x_1, emptyList())) {
+      tmp1_output.yv(tmp0_desc, 7, NameList$getInstance(), value.c1x_1);
     }
-    if (tmp1_output.ew(tmp0_desc, 8) ? true : !equals(value.f1x_1, emptyList())) {
-      tmp1_output.yv(tmp0_desc, 8, NameList$getInstance(), value.f1x_1);
+    if (tmp1_output.ew(tmp0_desc, 8) ? true : !equals(value.d1x_1, emptyList())) {
+      tmp1_output.yv(tmp0_desc, 8, NameList$getInstance(), value.d1x_1);
     }
-    if (tmp1_output.ew(tmp0_desc, 9) ? true : !equals(value.g1x_1, emptyList())) {
-      tmp1_output.yv(tmp0_desc, 9, NameList$getInstance(), value.g1x_1);
+    if (tmp1_output.ew(tmp0_desc, 9) ? true : !equals(value.e1x_1, emptyList())) {
+      tmp1_output.yv(tmp0_desc, 9, NameList$getInstance(), value.e1x_1);
     }
-    if (tmp1_output.ew(tmp0_desc, 10) ? true : !equals(value.h1x_1, emptyList())) {
-      tmp1_output.yv(tmp0_desc, 10, NameList$getInstance(), value.h1x_1);
+    if (tmp1_output.ew(tmp0_desc, 10) ? true : !equals(value.f1x_1, emptyList())) {
+      tmp1_output.yv(tmp0_desc, 10, NameList$getInstance(), value.f1x_1);
     }
-    if (tmp1_output.ew(tmp0_desc, 11) ? true : !equals(value.i1x_1, emptyList())) {
-      tmp1_output.yv(tmp0_desc, 11, NameList$getInstance(), value.i1x_1);
+    if (tmp1_output.ew(tmp0_desc, 11) ? true : !equals(value.g1x_1, emptyList())) {
+      tmp1_output.yv(tmp0_desc, 11, NameList$getInstance(), value.g1x_1);
     }
-    tmp1_output.rv(tmp0_desc, 12, value.j1x_1);
-    tmp1_output.rv(tmp0_desc, 13, value.k1x_1);
+    tmp1_output.rv(tmp0_desc, 12, value.h1x_1);
+    tmp1_output.rv(tmp0_desc, 13, value.i1x_1);
     tmp1_output.iu(tmp0_desc);
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.a1y(encoder, tmp instanceof GameRecord ? tmp : THROW_CCE());
+    return this.z1y(encoder, tmp instanceof GameRecord ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.z1x_1;
+    var tmp0_desc = this.y1y_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -1556,10 +1899,10 @@ class GameRecord$$serializer {
         }
       }
     tmp18_input.iu(tmp0_desc);
-    return GameRecord.b1y(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, tmp11_local7, tmp12_local8, tmp13_local9, tmp14_local10, tmp15_local11, tmp16_local12, tmp17_local13, null);
+    return GameRecord.a1z(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, tmp11_local7, tmp12_local8, tmp13_local9, tmp14_local10, tmp15_local11, tmp16_local12, tmp17_local13, null);
   }
   oq() {
-    return this.z1x_1;
+    return this.y1y_1;
   }
   n11() {
     // Inline function 'kotlin.arrayOf' call
@@ -1577,25 +1920,25 @@ class GameRecord {
     bans2 = bans2 === VOID ? emptyList() : bans2;
     players1 = players1 === VOID ? emptyList() : players1;
     players2 = players2 === VOID ? emptyList() : players2;
-    this.x1w_1 = match;
-    this.y1w_1 = tournament;
-    this.z1w_1 = playedAt;
-    this.a1x_1 = team1;
-    this.b1x_1 = team2;
-    this.c1x_1 = winner;
-    this.d1x_1 = picks1;
-    this.e1x_1 = picks2;
-    this.f1x_1 = bans1;
-    this.g1x_1 = bans2;
-    this.h1x_1 = players1;
-    this.i1x_1 = players2;
-    this.j1x_1 = number;
-    this.k1x_1 = bestOf;
+    this.v1w_1 = match;
+    this.w1w_1 = tournament;
+    this.x1w_1 = playedAt;
+    this.y1w_1 = team1;
+    this.z1w_1 = team2;
+    this.a1x_1 = winner;
+    this.b1x_1 = picks1;
+    this.c1x_1 = picks2;
+    this.d1x_1 = bans1;
+    this.e1x_1 = bans2;
+    this.f1x_1 = players1;
+    this.g1x_1 = players2;
+    this.h1x_1 = number;
+    this.i1x_1 = bestOf;
   }
-  s1x() {
+  r1y() {
     var tmp;
-    if (this.c1x_1 === this.a1x_1 || this.c1x_1 === this.b1x_1) {
-      var tmp0 = listOf([this.d1x_1, this.e1x_1, this.h1x_1, this.i1x_1]);
+    if (this.a1x_1 === this.y1w_1 || this.a1x_1 === this.z1w_1) {
+      var tmp0 = listOf([this.b1x_1, this.c1x_1, this.f1x_1, this.g1x_1]);
       var tmp$ret$0;
       $l$block_1: {
         // Inline function 'kotlin.collections.all' call
@@ -1650,46 +1993,46 @@ class GameRecord {
     }
     return tmp;
   }
-  static b1y(seen0, match, tournament, playedAt, team1, team2, winner, picks1, picks2, bans1, bans2, players1, players2, number, bestOf, serializationConstructorMarker) {
+  static a1z(seen0, match, tournament, playedAt, team1, team2, winner, picks1, picks2, bans1, bans2, players1, players2, number, bestOf, serializationConstructorMarker) {
     if (!(12319 === (12319 & seen0))) {
-      throwMissingFieldException(seen0, 12319, GameRecord$$serializer$getInstance().z1x_1);
+      throwMissingFieldException(seen0, 12319, GameRecord$$serializer$getInstance().y1y_1);
     }
     var $this = createThis(this);
-    $this.x1w_1 = match;
-    $this.y1w_1 = tournament;
-    $this.z1w_1 = playedAt;
-    $this.a1x_1 = team1;
-    $this.b1x_1 = team2;
+    $this.v1w_1 = match;
+    $this.w1w_1 = tournament;
+    $this.x1w_1 = playedAt;
+    $this.y1w_1 = team1;
+    $this.z1w_1 = team2;
     if (0 === (seen0 & 32))
-      $this.c1x_1 = null;
+      $this.a1x_1 = null;
     else
-      $this.c1x_1 = winner;
+      $this.a1x_1 = winner;
     if (0 === (seen0 & 64))
+      $this.b1x_1 = emptyList();
+    else
+      $this.b1x_1 = picks1;
+    if (0 === (seen0 & 128))
+      $this.c1x_1 = emptyList();
+    else
+      $this.c1x_1 = picks2;
+    if (0 === (seen0 & 256))
       $this.d1x_1 = emptyList();
     else
-      $this.d1x_1 = picks1;
-    if (0 === (seen0 & 128))
+      $this.d1x_1 = bans1;
+    if (0 === (seen0 & 512))
       $this.e1x_1 = emptyList();
     else
-      $this.e1x_1 = picks2;
-    if (0 === (seen0 & 256))
+      $this.e1x_1 = bans2;
+    if (0 === (seen0 & 1024))
       $this.f1x_1 = emptyList();
     else
-      $this.f1x_1 = bans1;
-    if (0 === (seen0 & 512))
+      $this.f1x_1 = players1;
+    if (0 === (seen0 & 2048))
       $this.g1x_1 = emptyList();
     else
-      $this.g1x_1 = bans2;
-    if (0 === (seen0 & 1024))
-      $this.h1x_1 = emptyList();
-    else
-      $this.h1x_1 = players1;
-    if (0 === (seen0 & 2048))
-      $this.i1x_1 = emptyList();
-    else
-      $this.i1x_1 = players2;
-    $this.j1x_1 = number;
-    $this.k1x_1 = bestOf;
+      $this.g1x_1 = players2;
+    $this.h1x_1 = number;
+    $this.i1x_1 = bestOf;
     return $this;
   }
 }
@@ -1703,24 +2046,24 @@ class FixtureRecord$$serializer {
     tmp0_serialDesc.l11('Team1', false);
     tmp0_serialDesc.l11('Team2', false);
     tmp0_serialDesc.l11('BestOf', false);
-    this.c1y_1 = tmp0_serialDesc;
+    this.b1z_1 = tmp0_serialDesc;
   }
-  d1y(encoder, value) {
-    var tmp0_desc = this.c1y_1;
+  c1z(encoder, value) {
+    var tmp0_desc = this.b1z_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    tmp1_output.wv(tmp0_desc, 0, value.t1x_1);
-    tmp1_output.wv(tmp0_desc, 1, value.u1x_1);
-    tmp1_output.wv(tmp0_desc, 2, value.v1x_1);
-    tmp1_output.wv(tmp0_desc, 3, value.w1x_1);
-    tmp1_output.rv(tmp0_desc, 4, value.x1x_1);
+    tmp1_output.wv(tmp0_desc, 0, value.s1y_1);
+    tmp1_output.wv(tmp0_desc, 1, value.t1y_1);
+    tmp1_output.wv(tmp0_desc, 2, value.u1y_1);
+    tmp1_output.wv(tmp0_desc, 3, value.v1y_1);
+    tmp1_output.rv(tmp0_desc, 4, value.w1y_1);
     tmp1_output.iu(tmp0_desc);
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.d1y(encoder, tmp instanceof FixtureRecord ? tmp : THROW_CCE());
+    return this.c1z(encoder, tmp instanceof FixtureRecord ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.c1y_1;
+    var tmp0_desc = this.b1z_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -1773,10 +2116,10 @@ class FixtureRecord$$serializer {
         }
       }
     tmp9_input.iu(tmp0_desc);
-    return FixtureRecord.e1y(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, null);
+    return FixtureRecord.d1z(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, null);
   }
   oq() {
-    return this.c1y_1;
+    return this.b1z_1;
   }
   n11() {
     // Inline function 'kotlin.arrayOf' call
@@ -1787,22 +2130,22 @@ class FixtureRecord$$serializer {
 }
 class FixtureRecord {
   constructor(tournament, startsAt, team1, team2, bestOf) {
-    this.t1x_1 = tournament;
-    this.u1x_1 = startsAt;
-    this.v1x_1 = team1;
-    this.w1x_1 = team2;
-    this.x1x_1 = bestOf;
+    this.s1y_1 = tournament;
+    this.t1y_1 = startsAt;
+    this.u1y_1 = team1;
+    this.v1y_1 = team2;
+    this.w1y_1 = bestOf;
   }
-  static e1y(seen0, tournament, startsAt, team1, team2, bestOf, serializationConstructorMarker) {
+  static d1z(seen0, tournament, startsAt, team1, team2, bestOf, serializationConstructorMarker) {
     if (!(31 === (31 & seen0))) {
-      throwMissingFieldException(seen0, 31, FixtureRecord$$serializer$getInstance().c1y_1);
+      throwMissingFieldException(seen0, 31, FixtureRecord$$serializer$getInstance().b1z_1);
     }
     var $this = createThis(this);
-    $this.t1x_1 = tournament;
-    $this.u1x_1 = startsAt;
-    $this.v1x_1 = team1;
-    $this.w1x_1 = team2;
-    $this.x1x_1 = bestOf;
+    $this.s1y_1 = tournament;
+    $this.t1y_1 = startsAt;
+    $this.u1y_1 = team1;
+    $this.v1y_1 = team2;
+    $this.w1y_1 = bestOf;
     return $this;
   }
 }
@@ -1817,7 +2160,7 @@ class SeasonRecord$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.f1y_1 = [null, tmp_0, tmp_2, lazy(tmp_3, SeasonRecord$Companion$SeasonRecord$Companion$$childSerializers$_anonymous__smwhea_1)];
+    this.e1z_1 = [null, tmp_0, tmp_2, lazy(tmp_3, SeasonRecord$Companion$SeasonRecord$Companion$$childSerializers$_anonymous__smwhea_1)];
   }
 }
 class SeasonRecord$$serializer {
@@ -1828,24 +2171,24 @@ class SeasonRecord$$serializer {
     tmp0_serialDesc.l11('rosters', false);
     tmp0_serialDesc.l11('renames', false);
     tmp0_serialDesc.l11('fixtures', false);
-    this.g1y_1 = tmp0_serialDesc;
+    this.f1z_1 = tmp0_serialDesc;
   }
-  h1y(encoder, value) {
-    var tmp0_desc = this.g1y_1;
+  g1z(encoder, value) {
+    var tmp0_desc = this.f1z_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = SeasonRecord$Companion$getInstance().f1y_1;
-    tmp1_output.wv(tmp0_desc, 0, value.o1w_1);
-    tmp1_output.yv(tmp0_desc, 1, tmp2_cached[1].v5(), value.p1w_1);
-    tmp1_output.yv(tmp0_desc, 2, tmp2_cached[2].v5(), value.q1w_1);
-    tmp1_output.yv(tmp0_desc, 3, tmp2_cached[3].v5(), value.r1w_1);
+    var tmp2_cached = SeasonRecord$Companion$getInstance().e1z_1;
+    tmp1_output.wv(tmp0_desc, 0, value.k1w_1);
+    tmp1_output.yv(tmp0_desc, 1, tmp2_cached[1].v5(), value.l1w_1);
+    tmp1_output.yv(tmp0_desc, 2, tmp2_cached[2].v5(), value.m1w_1);
+    tmp1_output.yv(tmp0_desc, 3, tmp2_cached[3].v5(), value.n1w_1);
     tmp1_output.iu(tmp0_desc);
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.h1y(encoder, tmp instanceof SeasonRecord ? tmp : THROW_CCE());
+    return this.g1z(encoder, tmp instanceof SeasonRecord ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.g1y_1;
+    var tmp0_desc = this.f1z_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -1854,7 +2197,7 @@ class SeasonRecord$$serializer {
     var tmp6_local2 = null;
     var tmp7_local3 = null;
     var tmp8_input = decoder.hu(tmp0_desc);
-    var tmp9_cached = SeasonRecord$Companion$getInstance().f1y_1;
+    var tmp9_cached = SeasonRecord$Companion$getInstance().e1z_1;
     if (tmp8_input.xu()) {
       tmp4_local0 = tmp8_input.ru(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -1892,13 +2235,13 @@ class SeasonRecord$$serializer {
         }
       }
     tmp8_input.iu(tmp0_desc);
-    return SeasonRecord.i1y(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
+    return SeasonRecord.h1z(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
   }
   oq() {
-    return this.g1y_1;
+    return this.f1z_1;
   }
   n11() {
-    var tmp0_cached = SeasonRecord$Companion$getInstance().f1y_1;
+    var tmp0_cached = SeasonRecord$Companion$getInstance().e1z_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -1909,22 +2252,22 @@ class SeasonRecord {
   constructor(asOf, rosters, renames, fixtures) {
     SeasonRecord$Companion$getInstance();
     SeasonRecord$static_init();
-    this.o1w_1 = asOf;
-    this.p1w_1 = rosters;
-    this.q1w_1 = renames;
-    this.r1w_1 = fixtures;
+    this.k1w_1 = asOf;
+    this.l1w_1 = rosters;
+    this.m1w_1 = renames;
+    this.n1w_1 = fixtures;
   }
-  static i1y(seen0, asOf, rosters, renames, fixtures, serializationConstructorMarker) {
+  static h1z(seen0, asOf, rosters, renames, fixtures, serializationConstructorMarker) {
     SeasonRecord$Companion$getInstance();
     SeasonRecord$static_init();
     if (!(15 === (15 & seen0))) {
-      throwMissingFieldException(seen0, 15, SeasonRecord$$serializer$getInstance().g1y_1);
+      throwMissingFieldException(seen0, 15, SeasonRecord$$serializer$getInstance().f1z_1);
     }
     var $this = createThis(this);
-    $this.o1w_1 = asOf;
-    $this.p1w_1 = rosters;
-    $this.q1w_1 = renames;
-    $this.r1w_1 = fixtures;
+    $this.k1w_1 = asOf;
+    $this.l1w_1 = rosters;
+    $this.m1w_1 = renames;
+    $this.n1w_1 = fixtures;
     return $this;
   }
 }
@@ -1937,7 +2280,7 @@ class Region$Companion {
       var _iterator__ex2g4s = tmp0.p3();
       while (_iterator__ex2g4s.q3()) {
         var element = _iterator__ex2g4s.r3();
-        var tmp0_0 = element.l1y_1;
+        var tmp0_0 = element.k1z_1;
         var tmp$ret$2;
         $l$block: {
           // Inline function 'kotlin.collections.any' call
@@ -1966,15 +2309,15 @@ class Region$Companion {
 class Region extends Enum {
   constructor(name, ordinal, prefixes) {
     super(name, ordinal);
-    this.l1y_1 = prefixes;
+    this.k1z_1 = prefixes;
   }
 }
 class Fixture {
   constructor(day, event, bestOf, teams) {
-    this.m1y_1 = day;
-    this.n1y_1 = event;
-    this.o1y_1 = bestOf;
-    this.p1y_1 = teams;
+    this.l1z_1 = day;
+    this.m1z_1 = event;
+    this.n1z_1 = bestOf;
+    this.o1z_1 = teams;
   }
 }
 class PriorGames {
@@ -1987,55 +2330,57 @@ class PriorGames {
   }
 }
 class Season {
-  constructor(asOf, firstSeries, rosters, fixtures, priors) {
-    this.q1y_1 = asOf;
-    this.r1y_1 = firstSeries;
-    this.s1y_1 = rosters;
-    this.t1y_1 = fixtures;
-    this.u1y_1 = priors;
+  constructor(asOf, firstSeries, rosters, fixtures, priors, own) {
+    own = own === VOID ? emptyList() : own;
+    this.p1z_1 = asOf;
+    this.q1z_1 = firstSeries;
+    this.r1z_1 = rosters;
+    this.s1z_1 = fixtures;
+    this.t1z_1 = priors;
+    this.u1z_1 = own;
   }
 }
 class Target {
   constructor(champion, experience, chance, riskIfBanned) {
-    this.v1y_1 = champion;
-    this.w1y_1 = experience;
-    this.x1y_1 = chance;
-    this.y1y_1 = riskIfBanned;
+    this.v1z_1 = champion;
+    this.w1z_1 = experience;
+    this.x1z_1 = chance;
+    this.y1z_1 = riskIfBanned;
   }
 }
 class Standoff {
   constructor(risk, targets) {
-    this.z1y_1 = risk;
-    this.a1z_1 = targets;
+    this.z1z_1 = risk;
+    this.a20_1 = targets;
   }
 }
 class Round {
   constructor(risk, champion, experience, fell, picks) {
-    this.b1z_1 = risk;
-    this.c1z_1 = champion;
-    this.d1z_1 = experience;
-    this.e1z_1 = fell;
-    this.f1z_1 = picks;
+    this.b20_1 = risk;
+    this.c20_1 = champion;
+    this.d20_1 = experience;
+    this.e20_1 = fell;
+    this.f20_1 = picks;
   }
 }
 class Challenge$Companion {
   constructor() {
-    this.k1z_1 = 300;
-    this.l1z_1 = 200;
+    this.k20_1 = 300;
+    this.l20_1 = 200;
   }
 }
 class Challenge$sam$kotlin_Comparator$0 {
   constructor(function_0) {
-    this.m1z_1 = function_0;
+    this.m20_1 = function_0;
   }
   kh(a, b) {
-    return this.m1z_1(a, b);
+    return this.m20_1(a, b);
   }
   compare(a, b) {
     return this.kh(a, b);
   }
   q6() {
-    return this.m1z_1;
+    return this.m20_1;
   }
   equals(other) {
     var tmp;
@@ -2058,12 +2403,12 @@ class Challenge$sam$kotlin_Comparator$0 {
 }
 class Challenge {
   constructor(opening, index, seed) {
-    this.g1z_1 = opening;
-    this.h1z_1 = index;
-    this.i1z_1 = seed;
-    this.j1z_1 = this.g1z_1.q1u_1.j4(this.h1z_1);
+    this.g20_1 = opening;
+    this.h20_1 = index;
+    this.i20_1 = seed;
+    this.j20_1 = this.g20_1.q1u_1.j4(this.h20_1);
   }
-  n1z(bans) {
+  n20(bans) {
     // Inline function 'kotlin.collections.buildList' call
     // Inline function 'kotlin.collections.buildListInternal' call
     // Inline function 'kotlin.apply' call
@@ -2075,21 +2420,21 @@ class Challenge {
       index = index + 1 | 0;
       var banned = iterator.r3();
       var matchup = Challenge$before(this, game, Challenge$spentIn(this, this_0)).u1u(banned);
-      var picks = Challenge$draftOf(this, matchup, game, this.i1z_1);
-      var champion = picks.j4(this.h1z_1);
-      this_0.f4(new Round(Challenge$outlookOf(this, matchup).y1u_1[game], champion, this.j1z_1.y1t_1[champion], this.j1z_1.b1u_1[champion], picks));
-      if (this.j1z_1.b1u_1[champion])
+      var picks = Challenge$draftOf(this, matchup, game, this.i20_1);
+      var champion = picks.j4(this.h20_1);
+      this_0.f4(new Round(Challenge$outlookOf(this, matchup).y1u_1[game], champion, this.j20_1.y1t_1[champion], this.j20_1.b1u_1[champion], picks));
+      if (this.j20_1.b1u_1[champion])
         break $l$loop;
     }
     return this_0.l9();
   }
-  o1z(rounds, banned) {
+  o20(rounds, banned) {
     var game = rounds.i4();
     var matchup = Challenge$before(this, game, Challenge$spentIn(this, rounds)).u1u(banned);
-    var simulation = new Simulation(matchup, 300, this.i1z_1);
-    var active = matchup.q1u_1.j4(this.h1z_1);
-    var open = Challenge$before(this, game, Challenge$spentIn(this, rounds)).q1u_1.j4(this.h1z_1);
-    var outlook = simulation.o1v(this.h1z_1, active);
+    var simulation = new Simulation(matchup, 300, this.i20_1);
+    var active = matchup.q1u_1.j4(this.h20_1);
+    var open = Challenge$before(this, game, Challenge$spentIn(this, rounds)).q1u_1.j4(this.h20_1);
+    var outlook = simulation.o1v(this.h20_1, active);
     var chances = outlook.z1u_1.j4(game);
     // Inline function 'kotlin.collections.filter' call
     var tmp0 = open.c1u_1;
@@ -2110,7 +2455,7 @@ class Challenge {
     var _iterator__ex2g4s = destination.p3();
     while (_iterator__ex2g4s.q3()) {
       var item = _iterator__ex2g4s.r3();
-      var without = simulation.r1v(this.h1z_1, new Route(active.e1u(item)))[game];
+      var without = simulation.r1v(this.h20_1, new Route(active.e1u(item)))[game];
       var tmp$ret$5 = new Target(item, open.y1t_1[item], chances[item], without);
       destination_0.f4(tmp$ret$5);
     }
@@ -2123,7 +2468,7 @@ class Challenge {
     var tmp$ret$6 = sortedWith(targets, tmp$ret$7);
     return new Standoff(tmp, tmp$ret$6);
   }
-  p1z(bans) {
+  p20(bans) {
     var tmp0 = until(0, 200);
     var tmp$ret$0;
     $l$block: {
@@ -2159,21 +2504,21 @@ class Challenge {
 }
 class Exposure {
   constructor(matchup, simulation, bestOf) {
-    this.q1z_1 = matchup;
-    this.r1z_1 = simulation;
-    this.s1z_1 = this.q1z_1.s1u(bestOf);
-    var tmp0 = this.s1z_1;
+    this.q20_1 = matchup;
+    this.r20_1 = simulation;
+    this.s20_1 = this.q20_1.s1u(bestOf);
+    var tmp0 = this.s20_1;
     // Inline function 'kotlin.collections.getOrElse' call
-    var index = this.q1z_1.p1u_1.l1u();
+    var index = this.q20_1.p1u_1.l1u();
     var tmp;
     if (0 <= index ? index <= (tmp0.length - 1 | 0) : false) {
       tmp = tmp0[index];
     } else {
       tmp = 0.0;
     }
-    this.t1z_1 = tmp > 0;
-    var tmp0_0 = get_indices_0(this.q1z_1.q1u_1);
-    var tmp2_map_receiver = this.r1z_1;
+    this.t20_1 = tmp > 0;
+    var tmp0_0 = get_indices_0(this.q20_1.q1u_1);
+    var tmp2_map_receiver = this.r20_1;
     // Inline function 'kotlin.collections.map' call
     // Inline function 'kotlin.collections.mapTo' call
     var destination = ArrayList.e4(collectionSizeOrDefault(tmp0_0, 10));
@@ -2188,24 +2533,24 @@ class Exposure {
         destination.f4(tmp$ret$4);
       }
        while (!(item === last));
-    this.u1z_1 = destination;
+    this.u20_1 = destination;
   }
-  v1z(index) {
-    return this.q1z_1.q1u_1.j4(index);
+  v20(index) {
+    return this.q20_1.q1u_1.j4(index);
   }
-  w1z(index) {
-    return this.u1z_1.j4(index);
+  w20(index) {
+    return this.u20_1.j4(index);
   }
   o1v(index, seat) {
-    return this.r1z_1.o1v(index, seat);
+    return this.r20_1.o1v(index, seat);
   }
   r1v(index, route) {
-    return this.r1z_1.r1v(index, route);
+    return this.r20_1.r1v(index, route);
   }
-  x1z(outlook) {
-    return this.y1z(outlook.y1u_1);
+  x20(outlook) {
+    return this.y20(outlook.y1u_1);
   }
-  z1z(outlook, champion) {
+  z20(outlook, champion) {
     var tmp = 0;
     var tmp_0 = outlook.z1u_1.i4();
     var tmp_1 = new Float64Array(tmp_0);
@@ -2214,15 +2559,15 @@ class Exposure {
       tmp_1[tmp_2] = outlook.z1u_1.j4(tmp_2)[champion];
       tmp = tmp + 1 | 0;
     }
-    return this.y1z(tmp_1);
+    return this.y20(tmp_1);
   }
-  y1z(byGame) {
-    return this.a20(2, byGame);
+  y20(byGame) {
+    return this.a21(2, byGame);
   }
-  a20(game, byGame) {
+  a21(game, byGame) {
     // Inline function 'kotlin.collections.sumOf' call
     var sum = 0;
-    var progression = until(game, this.s1z_1.length);
+    var progression = until(game, this.s20_1.length);
     var inductionVariable = progression.x4_1;
     var last = progression.y4_1;
     if (inductionVariable <= last)
@@ -2230,7 +2575,7 @@ class Exposure {
         var element = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
         var it = element;
-        sum = sum + this.s1z_1[it] * byGame[it];
+        sum = sum + this.s20_1[it] * byGame[it];
       }
        while (!(element === last));
     return sum;
@@ -2238,51 +2583,51 @@ class Exposure {
 }
 class LateCheck {
   constructor(game, pick, forecast, thin) {
-    this.b20_1 = game;
-    this.c20_1 = pick;
-    this.d20_1 = forecast;
-    this.e20_1 = thin;
+    this.b21_1 = game;
+    this.c21_1 = pick;
+    this.d21_1 = forecast;
+    this.e21_1 = thin;
   }
-  f20() {
-    return squaredError(this.d20_1, this.e20_1);
+  f21() {
+    return squaredError(this.d21_1, this.e21_1);
   }
 }
 class SpendChoice {
   constructor(champion, chance, price) {
-    this.g20_1 = champion;
-    this.h20_1 = chance;
-    this.i20_1 = price;
+    this.g21_1 = champion;
+    this.h21_1 = chance;
+    this.i21_1 = price;
   }
 }
 class BanChoice {
   constructor(seat, champion, before, after) {
-    this.j20_1 = seat;
-    this.k20_1 = champion;
-    this.l20_1 = before;
-    this.m20_1 = after;
+    this.j21_1 = seat;
+    this.k21_1 = champion;
+    this.l21_1 = before;
+    this.m21_1 = after;
   }
-  n20() {
-    return this.m20_1 - this.l20_1;
+  n21() {
+    return this.m21_1 - this.l21_1;
   }
 }
 class NextGamePlanner$Companion {
   constructor() {
-    this.q20_1 = 5;
-    this.r20_1 = 3;
+    this.q21_1 = 5;
+    this.r21_1 = 3;
   }
 }
 class NextGamePlanner$sam$kotlin_Comparator$0 {
   constructor(function_0) {
-    this.s20_1 = function_0;
+    this.s21_1 = function_0;
   }
   kh(a, b) {
-    return this.s20_1(a, b);
+    return this.s21_1(a, b);
   }
   compare(a, b) {
     return this.kh(a, b);
   }
   q6() {
-    return this.s20_1;
+    return this.s21_1;
   }
   equals(other) {
     var tmp;
@@ -2305,16 +2650,16 @@ class NextGamePlanner$sam$kotlin_Comparator$0 {
 }
 class NextGamePlanner$sam$kotlin_Comparator$0_0 {
   constructor(function_0) {
-    this.t20_1 = function_0;
+    this.t21_1 = function_0;
   }
   kh(a, b) {
-    return this.t20_1(a, b);
+    return this.t21_1(a, b);
   }
   compare(a, b) {
     return this.kh(a, b);
   }
   q6() {
-    return this.t20_1;
+    return this.t21_1;
   }
   equals(other) {
     var tmp;
@@ -2337,11 +2682,11 @@ class NextGamePlanner$sam$kotlin_Comparator$0_0 {
 }
 class NextGamePlanner {
   constructor(exposure) {
-    this.o20_1 = exposure;
-    this.p20_1 = this.o20_1.q1z_1.p1u_1.l1u();
+    this.o21_1 = exposure;
+    this.p21_1 = this.o21_1.q20_1.p1u_1.l1u();
   }
-  u20(index) {
-    var seat = this.o20_1.v1z(index);
+  u21(index) {
+    var seat = this.o21_1.v20(index);
     var saved = NextGamePlanner$riskAfter(this, index, seat, -1);
     // Inline function 'kotlin.collections.map' call
     var this_0 = NextGamePlanner$likeliest(this, index);
@@ -2355,7 +2700,7 @@ class NextGamePlanner {
     }
     return destination;
   }
-  v20(seats, count) {
+  v21(seats, count) {
     // Inline function 'kotlin.collections.flatMap' call
     // Inline function 'kotlin.collections.flatMapTo' call
     var destination = ArrayList.k4();
@@ -2366,8 +2711,8 @@ class NextGamePlanner {
         var element = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
         var index = element;
-        var seat = this.o20_1.v1z(index);
-        var before = this.o20_1.w1z(index).y1u_1[this.p20_1];
+        var seat = this.o21_1.v20(index);
+        var before = this.o21_1.w20(index).y1u_1[this.p21_1];
         // Inline function 'kotlin.collections.filterNot' call
         var tmp0 = NextGamePlanner$likeliest(this, index);
         // Inline function 'kotlin.collections.filterNotTo' call
@@ -2385,7 +2730,7 @@ class NextGamePlanner {
         var _iterator__ex2g4s_0 = destination_0.p3();
         while (_iterator__ex2g4s_0.q3()) {
           var item = _iterator__ex2g4s_0.r3();
-          var tmp$ret$8 = new BanChoice(index, item, before, this.o20_1.r1v(index, new Route(seat, seat.e1u(item), this.p20_1))[this.p20_1]);
+          var tmp$ret$8 = new BanChoice(index, item, before, this.o21_1.r1v(index, new Route(seat, seat.e1u(item), this.p21_1))[this.p21_1]);
           destination_1.f4(tmp$ret$8);
         }
         var list = destination_1;
@@ -2402,38 +2747,38 @@ class NextGamePlanner {
 }
 class PracticeChoice {
   constructor(seat, champion, lateChance, before, after, thinBefore, thinAfter) {
-    this.w20_1 = seat;
-    this.x20_1 = champion;
-    this.y20_1 = lateChance;
-    this.z20_1 = before;
-    this.a21_1 = after;
-    this.b21_1 = thinBefore;
-    this.c21_1 = thinAfter;
+    this.w21_1 = seat;
+    this.x21_1 = champion;
+    this.y21_1 = lateChance;
+    this.z21_1 = before;
+    this.a22_1 = after;
+    this.b22_1 = thinBefore;
+    this.c22_1 = thinAfter;
   }
-  d21() {
-    return this.z20_1 - this.a21_1;
+  d22() {
+    return this.z21_1 - this.a22_1;
   }
 }
 class PracticePlanner$Companion {
   constructor() {
-    this.h21_1 = 10;
-    this.i21_1 = 0.001;
-    this.j21_1 = 15;
-    this.k21_1 = 0.02;
+    this.h22_1 = 10;
+    this.i22_1 = 0.001;
+    this.j22_1 = 15;
+    this.k22_1 = 0.02;
   }
 }
 class PracticePlanner$sam$kotlin_Comparator$0 {
   constructor(function_0) {
-    this.l21_1 = function_0;
+    this.l22_1 = function_0;
   }
   kh(a, b) {
-    return this.l21_1(a, b);
+    return this.l22_1(a, b);
   }
   compare(a, b) {
     return this.kh(a, b);
   }
   q6() {
-    return this.l21_1;
+    return this.l22_1;
   }
   equals(other) {
     var tmp;
@@ -2456,16 +2801,16 @@ class PracticePlanner$sam$kotlin_Comparator$0 {
 }
 class PracticePlanner$sam$kotlin_Comparator$0_0 {
   constructor(function_0) {
-    this.m21_1 = function_0;
+    this.m22_1 = function_0;
   }
   kh(a, b) {
-    return this.m21_1(a, b);
+    return this.m22_1(a, b);
   }
   compare(a, b) {
     return this.kh(a, b);
   }
   q6() {
-    return this.m21_1;
+    return this.m22_1;
   }
   equals(other) {
     var tmp;
@@ -2488,10 +2833,10 @@ class PracticePlanner$sam$kotlin_Comparator$0_0 {
 }
 class PracticePlanner {
   constructor(exposure, seats) {
-    this.e21_1 = exposure;
-    this.f21_1 = seats;
+    this.e22_1 = exposure;
+    this.f22_1 = seats;
     // Inline function 'kotlin.collections.associateWith' call
-    var this_0 = this.f21_1;
+    var this_0 = this.f22_1;
     var result = LinkedHashMap.uc(coerceAtLeast(mapCapacity(collectionSizeOrDefault(this_0, 10)), 16));
     // Inline function 'kotlin.collections.associateWithTo' call
     var inductionVariable = this_0.x4_1;
@@ -2501,15 +2846,15 @@ class PracticePlanner {
         var element = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
         var it = element;
-        var tmp$ret$2 = PracticePlanner$optionsFor(this, it, this.e21_1.v1z(it), this.e21_1.w1z(it));
+        var tmp$ret$2 = PracticePlanner$optionsFor(this, it, this.e22_1.v20(it), this.e22_1.w20(it));
         result.e6(element, tmp$ret$2);
       }
        while (!(element === last));
-    this.g21_1 = result;
+    this.g22_1 = result;
   }
-  s21(blocks) {
-    var tmp0 = this.f21_1;
-    var tmp2_associateWith_receiver = this.e21_1;
+  s22(blocks) {
+    var tmp0 = this.f22_1;
+    var tmp2_associateWith_receiver = this.e22_1;
     // Inline function 'kotlin.collections.associateWith' call
     var result = LinkedHashMap.uc(coerceAtLeast(mapCapacity(collectionSizeOrDefault(tmp0, 10)), 16));
     // Inline function 'kotlin.collections.associateWithTo' call
@@ -2520,12 +2865,12 @@ class PracticePlanner {
         var element = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
         var p0 = element;
-        var tmp$ret$2 = tmp2_associateWith_receiver.v1z(p0);
+        var tmp$ret$2 = tmp2_associateWith_receiver.v20(p0);
         result.e6(element, tmp$ret$2);
       }
        while (!(element === last));
     var current = toMutableMap(result);
-    var options = toMutableMap(this.g21_1);
+    var options = toMutableMap(this.g22_1);
     // Inline function 'kotlin.collections.buildList' call
     // Inline function 'kotlin.collections.buildListInternal' call
     // Inline function 'kotlin.apply' call
@@ -2551,10 +2896,10 @@ class PracticePlanner {
               tmp$ret$9 = maxElem;
               break $l$block_0;
             }
-            var maxValue = maxElem.d21();
+            var maxValue = maxElem.d22();
             do {
               var e = iterator.r3();
-              var v = e.d21();
+              var v = e.d22();
               if (compareTo(maxValue, v) < 0) {
                 maxElem = e;
                 maxValue = v;
@@ -2570,7 +2915,7 @@ class PracticePlanner {
           } else {
             // Inline function 'kotlin.takeIf' call
             var tmp_0;
-            if (tmp0_safe_receiver.d21() > 0.001) {
+            if (tmp0_safe_receiver.d22() > 0.001) {
               tmp_0 = tmp0_safe_receiver;
             } else {
               tmp_0 = null;
@@ -2586,22 +2931,22 @@ class PracticePlanner {
           }
           var best = tmp_1;
           this_0.f4(best);
-          var seat = getValue(current, best.w20_1).d1u(best.x20_1, 5);
+          var seat = getValue(current, best.w21_1).d1u(best.x21_1, 5);
           // Inline function 'kotlin.collections.set' call
-          var key = best.w20_1;
+          var key = best.w21_1;
           current.e6(key, seat);
-          var tmp2 = best.w20_1;
+          var tmp2 = best.w21_1;
           // Inline function 'kotlin.collections.set' call
-          var value = PracticePlanner$optionsFor(this, best.w20_1, seat, this.e21_1.o1v(best.w20_1, seat));
+          var value = PracticePlanner$optionsFor(this, best.w21_1, seat, this.e22_1.o1v(best.w21_1, seat));
           options.e6(tmp2, value);
         }
          while (inductionVariable_0 < blocks);
     }
     return this_0.l9();
   }
-  t21(index, recent) {
-    var seat = this.e21_1.v1z(index);
-    var outlook = this.e21_1.w1z(index);
+  t22(index, recent) {
+    var seat = this.e22_1.v20(index);
+    var outlook = this.e22_1.w20(index);
     // Inline function 'kotlin.collections.mapNotNull' call
     var tmp0 = recent.z5();
     // Inline function 'kotlin.collections.mapNotNullTo' call
@@ -2610,7 +2955,7 @@ class PracticePlanner {
     var _iterator__ex2g4s = tmp0.p3();
     while (_iterator__ex2g4s.q3()) {
       var element = _iterator__ex2g4s.r3();
-      var chance = this.e21_1.z1z(outlook, element);
+      var chance = this.e22_1.z20(outlook, element);
       var tmp0_safe_receiver = seat.y1t_1[element] >= 15 ? new PracticeSkip(index, element, SkipReason$SETTLED$getInstance(), seat.y1t_1[element], chance) : seat.y1t_1[element] < 5 && chance < 0.02 ? new PracticeSkip(index, element, SkipReason$RARELY_NEEDED$getInstance(), seat.y1t_1[element], chance) : null;
       if (tmp0_safe_receiver == null)
         null;
@@ -2629,41 +2974,41 @@ class PracticePlanner {
 class SkipReason extends Enum {}
 class PracticeSkip {
   constructor(seat, champion, reason, experience, lateChance) {
-    this.n21_1 = seat;
-    this.o21_1 = champion;
-    this.p21_1 = reason;
-    this.q21_1 = experience;
-    this.r21_1 = lateChance;
+    this.n22_1 = seat;
+    this.o22_1 = champion;
+    this.p22_1 = reason;
+    this.q22_1 = experience;
+    this.r22_1 = lateChance;
   }
 }
 class Squeeze {
   constructor(seat, champions, ladder, thinByStep) {
-    this.u21_1 = seat;
-    this.v21_1 = champions;
-    this.w21_1 = ladder;
-    this.x21_1 = thinByStep;
+    this.u22_1 = seat;
+    this.v22_1 = champions;
+    this.w22_1 = ladder;
+    this.x22_1 = thinByStep;
   }
-  n20() {
-    return last(this.w21_1) - first(this.w21_1);
+  n21() {
+    return last(this.w22_1) - first(this.w22_1);
   }
 }
 class PressurePlanner$Companion {
   constructor() {
-    this.a22_1 = 6;
+    this.a23_1 = 6;
   }
 }
 class PressurePlanner$sam$kotlin_Comparator$0 {
   constructor(function_0) {
-    this.b22_1 = function_0;
+    this.b23_1 = function_0;
   }
   kh(a, b) {
-    return this.b22_1(a, b);
+    return this.b23_1(a, b);
   }
   compare(a, b) {
     return this.kh(a, b);
   }
   q6() {
-    return this.b22_1;
+    return this.b23_1;
   }
   equals(other) {
     var tmp;
@@ -2686,16 +3031,16 @@ class PressurePlanner$sam$kotlin_Comparator$0 {
 }
 class PressurePlanner$sam$kotlin_Comparator$0_0 {
   constructor(function_0) {
-    this.c22_1 = function_0;
+    this.c23_1 = function_0;
   }
   kh(a, b) {
-    return this.c22_1(a, b);
+    return this.c23_1(a, b);
   }
   compare(a, b) {
     return this.kh(a, b);
   }
   q6() {
-    return this.c22_1;
+    return this.c23_1;
   }
   equals(other) {
     var tmp;
@@ -2718,12 +3063,12 @@ class PressurePlanner$sam$kotlin_Comparator$0_0 {
 }
 class PressurePlanner {
   constructor(exposure, seats) {
-    this.y21_1 = exposure;
-    this.z21_1 = seats;
+    this.y22_1 = exposure;
+    this.z22_1 = seats;
   }
-  d22(depth) {
+  d23(depth) {
     // Inline function 'kotlin.collections.map' call
-    var this_0 = this.z21_1;
+    var this_0 = this.z22_1;
     // Inline function 'kotlin.collections.mapTo' call
     var destination = ArrayList.e4(collectionSizeOrDefault(this_0, 10));
     var inductionVariable = this_0.x4_1;
@@ -2746,36 +3091,36 @@ class PressurePlanner {
 }
 class ScrimSlot {
   constructor(champion, practice) {
-    this.e22_1 = champion;
-    this.f22_1 = practice;
+    this.e23_1 = champion;
+    this.f23_1 = practice;
   }
 }
 class Scrim {
   constructor(slots, anchor) {
-    this.g22_1 = slots;
-    this.h22_1 = anchor;
+    this.g23_1 = slots;
+    this.h23_1 = anchor;
   }
 }
 class ScrimScheduler$Companion {
   constructor() {
-    this.k22_1 = 8;
-    this.l22_1 = 12;
-    this.m22_1 = 1.0E-9;
-    this.n22_1 = -100.0;
+    this.k23_1 = 8;
+    this.l23_1 = 12;
+    this.m23_1 = 1.0E-9;
+    this.n23_1 = -100.0;
   }
 }
 class ScrimScheduler$sam$kotlin_Comparator$0 {
   constructor(function_0) {
-    this.o22_1 = function_0;
+    this.o23_1 = function_0;
   }
   kh(a, b) {
-    return this.o22_1(a, b);
+    return this.o23_1(a, b);
   }
   compare(a, b) {
     return this.kh(a, b);
   }
   q6() {
-    return this.o22_1;
+    return this.o23_1;
   }
   equals(other) {
     var tmp;
@@ -2798,12 +3143,12 @@ class ScrimScheduler$sam$kotlin_Comparator$0 {
 }
 class ScrimScheduler {
   constructor(seats, pairings) {
-    this.i22_1 = seats;
-    this.j22_1 = pairings;
+    this.i23_1 = seats;
+    this.j23_1 = pairings;
   }
-  p22(plan) {
+  p23(plan) {
     // Inline function 'kotlin.collections.map' call
-    var this_0 = get_indices_0(this.i22_1);
+    var this_0 = get_indices_0(this.i23_1);
     // Inline function 'kotlin.collections.mapTo' call
     var destination = ArrayList.e4(collectionSizeOrDefault(this_0, 10));
     var inductionVariable = this_0.x4_1;
@@ -2819,7 +3164,7 @@ class ScrimScheduler {
         var _iterator__ex2g4s = plan.p3();
         while (_iterator__ex2g4s.q3()) {
           var element = _iterator__ex2g4s.r3();
-          if (element.w20_1 === seat) {
+          if (element.w21_1 === seat) {
             destination_0.f4(element);
           }
         }
@@ -2829,7 +3174,7 @@ class ScrimScheduler {
         var _iterator__ex2g4s_0 = destination_0.p3();
         while (_iterator__ex2g4s_0.q3()) {
           var item_0 = _iterator__ex2g4s_0.r3();
-          var tmp$ret$8 = item_0.x20_1;
+          var tmp$ret$8 = item_0.x21_1;
           destination_1.f4(tmp$ret$8);
         }
         destination.f4(destination_1);
@@ -2851,7 +3196,7 @@ class ScrimScheduler {
     if (sessions === 0)
       return emptyList();
     // Inline function 'kotlin.collections.map' call
-    var this_1 = get_indices_0(this.i22_1);
+    var this_1 = get_indices_0(this.i23_1);
     // Inline function 'kotlin.collections.mapTo' call
     var destination_2 = ArrayList.e4(collectionSizeOrDefault(this_1, 10));
     var inductionVariable_0 = this_1.x4_1;
@@ -2897,28 +3242,28 @@ class ScrimScheduler {
 }
 class Briefing$Companion {
   constructor() {
-    this.u22_1 = 400;
-    this.v22_1 = 200;
-    this.w22_1 = 20260113;
-    this.x22_1 = 90.0;
-    this.y22_1 = 6;
-    this.z22_1 = 0.01;
-    this.a23_1 = 3;
-    this.b23_1 = -1;
+    this.u23_1 = 400;
+    this.v23_1 = 200;
+    this.w23_1 = 20260113;
+    this.x23_1 = 90.0;
+    this.y23_1 = 6;
+    this.z23_1 = 0.01;
+    this.a24_1 = 3;
+    this.b24_1 = -1;
   }
 }
 class Briefing$sam$kotlin_Comparator$0 {
   constructor(function_0) {
-    this.c23_1 = function_0;
+    this.c24_1 = function_0;
   }
   kh(a, b) {
-    return this.c23_1(a, b);
+    return this.c24_1(a, b);
   }
   compare(a, b) {
     return this.kh(a, b);
   }
   q6() {
-    return this.c23_1;
+    return this.c24_1;
   }
   equals(other) {
     var tmp;
@@ -2941,16 +3286,16 @@ class Briefing$sam$kotlin_Comparator$0 {
 }
 class Briefing$sam$kotlin_Comparator$0_0 {
   constructor(function_0) {
-    this.d23_1 = function_0;
+    this.d24_1 = function_0;
   }
   kh(a, b) {
-    return this.d23_1(a, b);
+    return this.d24_1(a, b);
   }
   compare(a, b) {
     return this.kh(a, b);
   }
   q6() {
-    return this.d23_1;
+    return this.d24_1;
   }
   equals(other) {
     var tmp;
@@ -2973,49 +3318,49 @@ class Briefing$sam$kotlin_Comparator$0_0 {
 }
 class Briefing$seatView$$inlined$groupingBy$1 {
   constructor($this) {
-    this.e23_1 = $this;
+    this.e24_1 = $this;
   }
   t7() {
-    return this.e23_1.p3();
+    return this.e24_1.p3();
   }
-  f23(element) {
+  f24(element) {
     return element.k1r_1;
   }
   u7(element) {
-    return this.f23(element);
+    return this.f24(element);
   }
 }
 class Briefing$recentPicks$$inlined$groupingBy$1 {
   constructor($this) {
-    this.g23_1 = $this;
+    this.g24_1 = $this;
   }
   t7() {
-    return this.g23_1.p3();
+    return this.g24_1.p3();
   }
-  f23(element) {
+  f24(element) {
     return element.k1r_1;
   }
   u7(element) {
-    return this.f23(element);
+    return this.f24(element);
   }
 }
 class Briefing {
   constructor(archive, season) {
     season = season === VOID ? null : season;
-    this.q22_1 = archive;
-    this.r22_1 = season;
-    this.s22_1 = Ledger.j1s(this.q22_1.w1v_1);
-    this.t22_1 = 0;
+    this.q23_1 = archive;
+    this.r23_1 = season;
+    this.s23_1 = Ledger.j1s(this.q23_1.w1v_1);
+    this.t23_1 = 0;
   }
-  h23(request) {
-    var replayed = getOrNull(this.q22_1.x1v_1, request.beforeSeries);
+  h24(request) {
+    var replayed = getOrNull(this.q23_1.x1v_1, request.beforeSeries);
     var day = Briefing$dayOf(this, request, replayed);
     var opening = Briefing$adjusted(this, Briefing$openingOf(this, request, replayed), request.checkIns);
     var matchup = Briefing$resumed(this, opening, request.entered);
     var exposure = new Exposure(matchup, new Simulation(matchup, 400, 20260113), request.bestOf);
     var planner = new PracticePlanner(exposure, get_ROSTER_A());
-    var plan = planner.s21(request.blocks);
-    var tmp = toTypedArray(exposure.s1z_1);
+    var plan = planner.s22(request.blocks);
+    var tmp = toTypedArray(exposure.s20_1);
     // Inline function 'kotlin.collections.mapIndexed' call
     var this_0 = matchup.n1u_1;
     // Inline function 'kotlin.collections.mapIndexedTo' call
@@ -3044,7 +3389,7 @@ class Briefing {
     // Inline function 'kotlin.collections.toTypedArray' call
     var tmp_1 = copyToArray(destination_0);
     // Inline function 'kotlin.collections.map' call
-    var this_1 = (new ScrimScheduler(first(matchup.n1u_1).h1u_1, this.s22_1.v1r_1)).p22(plan);
+    var this_1 = (new ScrimScheduler(first(matchup.n1u_1).h1u_1, this.s23_1.v1r_1)).p23(plan);
     // Inline function 'kotlin.collections.mapTo' call
     var destination_1 = ArrayList.e4(collectionSizeOrDefault(this_1, 10));
     var _iterator__ex2g4s_1 = this_1.p3();
@@ -3056,7 +3401,7 @@ class Briefing {
     // Inline function 'kotlin.collections.toTypedArray' call
     var tmp_2 = copyToArray(destination_1);
     // Inline function 'kotlin.collections.map' call
-    var this_2 = flatten(planner.g21_1.a6());
+    var this_2 = flatten(planner.g22_1.a6());
     // Inline function 'kotlin.collections.mapTo' call
     var destination_2 = ArrayList.e4(collectionSizeOrDefault(this_2, 10));
     var _iterator__ex2g4s_2 = this_2.p3();
@@ -3078,7 +3423,7 @@ class Briefing {
         var element = inductionVariable;
         inductionVariable = inductionVariable + 1 | 0;
         var it = element;
-        var list = planner.t21(it, Briefing$recentPicks(this, exposure.v1z(it), day));
+        var list = planner.t22(it, Briefing$recentPicks(this, exposure.v20(it), day));
         addAll(destination_3, list);
       }
        while (!(element === last));
@@ -3088,28 +3433,28 @@ class Briefing {
     var _iterator__ex2g4s_3 = destination_3.p3();
     while (_iterator__ex2g4s_3.q3()) {
       var item_3 = _iterator__ex2g4s_3.r3();
-      var tmp$ret$21 = new SkipView(exposure.v1z(item_3.n21_1).v1t_1, item_3.n21_1, item_3.o21_1, item_3.p21_1.equals(SkipReason$SETTLED$getInstance()), item_3.q21_1, item_3.r21_1);
+      var tmp$ret$21 = new SkipView(exposure.v20(item_3.n22_1).v1t_1, item_3.n22_1, item_3.o22_1, item_3.p22_1.equals(SkipReason$SETTLED$getInstance()), item_3.q22_1, item_3.r22_1);
       destination_4.f4(tmp$ret$21);
     }
     // Inline function 'kotlin.collections.toTypedArray' call
     var tmp_4 = copyToArray(destination_4);
     // Inline function 'kotlin.collections.map' call
-    var this_3 = (new PressurePlanner(exposure, get_ROSTER_B())).d22(3);
+    var this_3 = (new PressurePlanner(exposure, get_ROSTER_B())).d23(3);
     // Inline function 'kotlin.collections.mapTo' call
     var destination_5 = ArrayList.e4(collectionSizeOrDefault(this_3, 10));
     var _iterator__ex2g4s_4 = this_3.p3();
     while (_iterator__ex2g4s_4.q3()) {
       var item_4 = _iterator__ex2g4s_4.r3();
-      var tmp_5 = exposure.v1z(item_4.u21_1).v1t_1;
-      var tmp_6 = item_4.u21_1 - 5 | 0;
+      var tmp_5 = exposure.v20(item_4.u22_1).v1t_1;
+      var tmp_6 = item_4.u22_1 - 5 | 0;
       // Inline function 'kotlin.collections.toTypedArray' call
-      var this_4 = item_4.v21_1;
+      var this_4 = item_4.v22_1;
       var tmp_7 = copyToArray(this_4);
       // Inline function 'kotlin.collections.toTypedArray' call
-      var this_5 = item_4.w21_1;
+      var this_5 = item_4.w22_1;
       var tmp_8 = copyToArray(this_5);
       // Inline function 'kotlin.collections.map' call
-      var this_6 = item_4.x21_1;
+      var this_6 = item_4.x22_1;
       // Inline function 'kotlin.collections.mapTo' call
       var destination_6 = ArrayList.e4(collectionSizeOrDefault(this_6, 10));
       var _iterator__ex2g4s_5 = this_6.p3();
@@ -3151,10 +3496,10 @@ class Briefing {
     // Inline function 'kotlin.collections.toTypedArray' call
     var this_7 = tmp0_elvis_lhs == null ? emptyList() : tmp0_elvis_lhs;
     var tmp$ret$38 = copyToArray(this_7);
-    return new BriefView(day, request.bestOf, tmp, tmp_0, tmp_1, tmp_2, tmp_3, tmp_4, tmp_9, tmp$ret$38, request.live && exposure.t1z_1 ? Briefing$nextGame(this, exposure) : null);
+    return new BriefView(day, request.bestOf, tmp, tmp_0, tmp_1, tmp_2, tmp_3, tmp_4, tmp_9, tmp$ret$38, request.live && exposure.t20_1 ? Briefing$nextGame(this, exposure) : null);
   }
-  i23(request) {
-    var replayed = getOrNull(this.q22_1.x1v_1, request.beforeSeries);
+  i24(request) {
+    var replayed = getOrNull(this.q23_1.x1v_1, request.beforeSeries);
     var matchup = Briefing$openingOf(this, request, replayed);
     var simulation = new Simulation(matchup, 200, 20260113);
     // Inline function 'kotlin.collections.map' call
@@ -3205,7 +3550,7 @@ class Briefing {
     var _iterator__ex2g4s_0 = checks.p3();
     while (_iterator__ex2g4s_0.q3()) {
       var element_0 = _iterator__ex2g4s_0.r3();
-      var key = element_0.b20_1;
+      var key = element_0.b21_1;
       // Inline function 'kotlin.collections.getOrPut' call
       var value = destination_1.y5(key);
       var tmp_1;
@@ -3248,7 +3593,7 @@ class Briefing {
         var _iterator__ex2g4s_2 = picks.p3();
         while (_iterator__ex2g4s_2.q3()) {
           var element_1 = _iterator__ex2g4s_2.r3();
-          if (element_1.e20_1) {
+          if (element_1.e21_1) {
             count = count + 1 | 0;
             checkCountOverflow(count);
           }
@@ -3261,7 +3606,7 @@ class Briefing {
       var _iterator__ex2g4s_3 = picks.p3();
       while (_iterator__ex2g4s_3.q3()) {
         var element_2 = _iterator__ex2g4s_3.r3();
-        sum = sum + element_2.d20_1;
+        sum = sum + element_2.d21_1;
       }
       var tmp$ret$23 = sum;
       var tmp$ret$18 = new GameCheck(game, tmp_2, tmp_4, tmp$ret$23);
@@ -3274,12 +3619,12 @@ class Briefing {
     var _iterator__ex2g4s_4 = checks.p3();
     while (_iterator__ex2g4s_4.q3()) {
       var element_3 = _iterator__ex2g4s_4.r3();
-      sum_0 = sum_0 + element_3.f20();
+      sum_0 = sum_0 + element_3.f21();
     }
     var tmp$ret$26 = sum_0;
     return new ForecastView(tmp_0, tmp_5, tmp$ret$26);
   }
-  j23(request) {
+  j24(request) {
     var challenge = new Challenge(Briefing$adjusted(this, Briefing$openingOf(this, request.brief, null), request.brief.checkIns), request.seat, request.seed);
     // Inline function 'kotlin.collections.map' call
     var this_0 = request.bans;
@@ -3294,7 +3639,7 @@ class Briefing {
       destination.f4(tmp$ret$2);
     }
     var bans = destination;
-    var rounds = challenge.n1z(bans);
+    var rounds = challenge.n20(bans);
     var tmp;
     var tmp_0;
     if (rounds.i4() < 5) {
@@ -3314,7 +3659,7 @@ class Briefing {
         var _iterator__ex2g4s = rounds.p3();
         while (_iterator__ex2g4s.q3()) {
           var element = _iterator__ex2g4s.r3();
-          if (element.e1z_1) {
+          if (element.e20_1) {
             tmp$ret$3 = false;
             break $l$block_0;
           }
@@ -3326,7 +3671,7 @@ class Briefing {
       tmp_0 = false;
     }
     if (tmp_0) {
-      tmp = challenge.o1z(rounds, toSet_0(request.held));
+      tmp = challenge.o20(rounds, toSet_0(request.held));
     } else {
       tmp = null;
     }
@@ -3338,17 +3683,17 @@ class Briefing {
     while (_iterator__ex2g4s_0.q3()) {
       var item_0 = _iterator__ex2g4s_0.r3();
       // Inline function 'kotlin.collections.toTypedArray' call
-      var this_1 = item_0.f1z_1;
+      var this_1 = item_0.f20_1;
       var tmp$ret$8 = copyToArray(this_1);
-      var tmp$ret$7 = new RoundView(item_0.b1z_1, item_0.c1z_1, item_0.d1z_1, item_0.e1z_1, tmp$ret$8);
+      var tmp$ret$7 = new RoundView(item_0.b20_1, item_0.c20_1, item_0.d20_1, item_0.e20_1, tmp$ret$8);
       destination_0.f4(tmp$ret$7);
     }
     // Inline function 'kotlin.collections.toTypedArray' call
     var tmp_2 = copyToArray(destination_0);
-    var tmp1_elvis_lhs = standoff == null ? null : standoff.z1y_1;
-    var tmp_3 = tmp1_elvis_lhs == null ? last(rounds).b1z_1 : tmp1_elvis_lhs;
+    var tmp1_elvis_lhs = standoff == null ? null : standoff.z1z_1;
+    var tmp_3 = tmp1_elvis_lhs == null ? last(rounds).b20_1 : tmp1_elvis_lhs;
     // Inline function 'kotlin.collections.orEmpty' call
-    var tmp0_elvis_lhs = standoff == null ? null : standoff.a1z_1;
+    var tmp0_elvis_lhs = standoff == null ? null : standoff.a20_1;
     // Inline function 'kotlin.collections.map' call
     var this_2 = tmp0_elvis_lhs == null ? emptyList() : tmp0_elvis_lhs;
     // Inline function 'kotlin.collections.mapTo' call
@@ -3356,26 +3701,26 @@ class Briefing {
     var _iterator__ex2g4s_1 = this_2.p3();
     while (_iterator__ex2g4s_1.q3()) {
       var item_1 = _iterator__ex2g4s_1.r3();
-      var tmp$ret$13 = new TargetView(item_1.v1y_1, item_1.w1y_1, item_1.x1y_1, item_1.y1y_1);
+      var tmp$ret$13 = new TargetView(item_1.v1z_1, item_1.w1z_1, item_1.x1z_1, item_1.y1z_1);
       destination_1.f4(tmp$ret$13);
     }
     // Inline function 'kotlin.collections.toTypedArray' call
     var tmp$ret$14 = copyToArray(destination_1);
-    return new ChallengeView(tmp_2, tmp_3, tmp$ret$14, request.odds ? challenge.p1z(bans) : 0.0);
+    return new ChallengeView(tmp_2, tmp_3, tmp$ret$14, request.odds ? challenge.p20(bans) : 0.0);
   }
 }
 class sam$kotlin_Comparator$0 {
   constructor(function_0) {
-    this.k23_1 = function_0;
+    this.k24_1 = function_0;
   }
   kh(a, b) {
-    return this.k23_1(a, b);
+    return this.k24_1(a, b);
   }
   compare(a, b) {
     return this.kh(a, b);
   }
   q6() {
-    return this.k23_1;
+    return this.k24_1;
   }
   equals(other) {
     var tmp;
@@ -3398,16 +3743,16 @@ class sam$kotlin_Comparator$0 {
 }
 class directoryOf$$inlined$groupingBy$1 {
   constructor($this) {
-    this.l23_1 = $this;
+    this.l24_1 = $this;
   }
   t7() {
-    return this.l23_1.p3();
+    return this.l24_1.p3();
   }
-  f23(element) {
+  f24(element) {
     return element.w1s_1;
   }
   u7(element) {
-    return this.f23(element);
+    return this.f24(element);
   }
 }
 class CheckIn$Companion {}
@@ -3419,10 +3764,10 @@ class CheckIn$$serializer {
     tmp0_serialDesc.l11('champion', false);
     tmp0_serialDesc.l11('games', false);
     tmp0_serialDesc.l11('avoid', false);
-    this.m23_1 = tmp0_serialDesc;
+    this.m24_1 = tmp0_serialDesc;
   }
-  n23(encoder, value) {
-    var tmp0_desc = this.m23_1;
+  n24(encoder, value) {
+    var tmp0_desc = this.m24_1;
     var tmp1_output = encoder.hu(tmp0_desc);
     tmp1_output.rv(tmp0_desc, 0, value.player);
     tmp1_output.rv(tmp0_desc, 1, value.champion);
@@ -3432,10 +3777,10 @@ class CheckIn$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.n23(encoder, tmp instanceof CheckIn ? tmp : THROW_CCE());
+    return this.n24(encoder, tmp instanceof CheckIn ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.m23_1;
+    var tmp0_desc = this.m24_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -3481,10 +3826,10 @@ class CheckIn$$serializer {
         }
       }
     tmp8_input.iu(tmp0_desc);
-    return CheckIn.o23(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
+    return CheckIn.o24(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
   }
   oq() {
-    return this.m23_1;
+    return this.m24_1;
   }
   n11() {
     // Inline function 'kotlin.arrayOf' call
@@ -3500,21 +3845,21 @@ class CheckIn {
     this.games = games;
     this.avoid = avoid;
   }
-  p23() {
+  p24() {
     return this.player;
   }
-  q23() {
+  q24() {
     return this.champion;
   }
-  r23() {
+  r24() {
     return this.games;
   }
-  s23() {
+  s24() {
     return this.avoid;
   }
-  static o23(seen0, player, champion, games, avoid, serializationConstructorMarker) {
+  static o24(seen0, player, champion, games, avoid, serializationConstructorMarker) {
     if (!(15 === (15 & seen0))) {
-      throwMissingFieldException(seen0, 15, CheckIn$$serializer$getInstance().m23_1);
+      throwMissingFieldException(seen0, 15, CheckIn$$serializer$getInstance().m24_1);
     }
     var $this = createThis(this);
     $this.player = player;
@@ -3531,7 +3876,7 @@ class EnteredGame$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.t23_1 = [null, lazy(tmp, EnteredGame$Companion$EnteredGame$Companion$$childSerializers$_anonymous__gc0ej8)];
+    this.t24_1 = [null, lazy(tmp, EnteredGame$Companion$EnteredGame$Companion$$childSerializers$_anonymous__gc0ej8)];
   }
 }
 class EnteredGame$$serializer {
@@ -3540,29 +3885,29 @@ class EnteredGame$$serializer {
     var tmp0_serialDesc = new PluginGeneratedSerialDescriptor('gg.thinice.view.EnteredGame', this, 2);
     tmp0_serialDesc.l11('won', false);
     tmp0_serialDesc.l11('picks', false);
-    this.u23_1 = tmp0_serialDesc;
+    this.u24_1 = tmp0_serialDesc;
   }
-  v23(encoder, value) {
-    var tmp0_desc = this.u23_1;
+  v24(encoder, value) {
+    var tmp0_desc = this.u24_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = EnteredGame$Companion$getInstance().t23_1;
+    var tmp2_cached = EnteredGame$Companion$getInstance().t24_1;
     tmp1_output.ov(tmp0_desc, 0, value.won);
     tmp1_output.yv(tmp0_desc, 1, tmp2_cached[1].v5(), value.picks);
     tmp1_output.iu(tmp0_desc);
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.v23(encoder, tmp instanceof EnteredGame ? tmp : THROW_CCE());
+    return this.v24(encoder, tmp instanceof EnteredGame ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.u23_1;
+    var tmp0_desc = this.u24_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
     var tmp4_local0 = false;
     var tmp5_local1 = null;
     var tmp6_input = decoder.hu(tmp0_desc);
-    var tmp7_cached = EnteredGame$Companion$getInstance().t23_1;
+    var tmp7_cached = EnteredGame$Companion$getInstance().t24_1;
     if (tmp6_input.xu()) {
       tmp4_local0 = tmp6_input.ju(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -3588,13 +3933,13 @@ class EnteredGame$$serializer {
         }
       }
     tmp6_input.iu(tmp0_desc);
-    return EnteredGame.w23(tmp3_bitMask0, tmp4_local0, tmp5_local1, null);
+    return EnteredGame.w24(tmp3_bitMask0, tmp4_local0, tmp5_local1, null);
   }
   oq() {
-    return this.u23_1;
+    return this.u24_1;
   }
   n11() {
-    var tmp0_cached = EnteredGame$Companion$getInstance().t23_1;
+    var tmp0_cached = EnteredGame$Companion$getInstance().t24_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -3608,17 +3953,17 @@ class EnteredGame {
     this.won = won;
     this.picks = picks;
   }
-  x23() {
+  x24() {
     return this.won;
   }
-  y23() {
+  y24() {
     return this.picks;
   }
-  static w23(seen0, won, picks, serializationConstructorMarker) {
+  static w24(seen0, won, picks, serializationConstructorMarker) {
     EnteredGame$Companion$getInstance();
     EnteredGame$static_init();
     if (!(3 === (3 & seen0))) {
-      throwMissingFieldException(seen0, 3, EnteredGame$$serializer$getInstance().u23_1);
+      throwMissingFieldException(seen0, 3, EnteredGame$$serializer$getInstance().u24_1);
     }
     var $this = createThis(this);
     $this.won = won;
@@ -3639,7 +3984,7 @@ class BriefRequest$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.z23_1 = [tmp_0, tmp_2, null, null, null, null, tmp_4, null, lazy(tmp_5, BriefRequest$Companion$BriefRequest$Companion$$childSerializers$_anonymous__resnbi_2)];
+    this.z24_1 = [tmp_0, tmp_2, null, null, null, null, tmp_4, null, lazy(tmp_5, BriefRequest$Companion$BriefRequest$Companion$$childSerializers$_anonymous__resnbi_2)];
   }
 }
 class BriefRequest$$serializer {
@@ -3655,12 +4000,12 @@ class BriefRequest$$serializer {
     tmp0_serialDesc.l11('checkIns', false);
     tmp0_serialDesc.l11('live', true);
     tmp0_serialDesc.l11('entered', true);
-    this.a24_1 = tmp0_serialDesc;
+    this.a25_1 = tmp0_serialDesc;
   }
-  b24(encoder, value) {
-    var tmp0_desc = this.a24_1;
+  b25(encoder, value) {
+    var tmp0_desc = this.a25_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = BriefRequest$Companion$getInstance().z23_1;
+    var tmp2_cached = BriefRequest$Companion$getInstance().z24_1;
     tmp1_output.yv(tmp0_desc, 0, tmp2_cached[0].v5(), value.teams);
     tmp1_output.yv(tmp0_desc, 1, tmp2_cached[1].v5(), value.players);
     tmp1_output.rv(tmp0_desc, 2, value.bestOf);
@@ -3686,10 +4031,10 @@ class BriefRequest$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.b24(encoder, tmp instanceof BriefRequest ? tmp : THROW_CCE());
+    return this.b25(encoder, tmp instanceof BriefRequest ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.a24_1;
+    var tmp0_desc = this.a25_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -3703,7 +4048,7 @@ class BriefRequest$$serializer {
     var tmp11_local7 = false;
     var tmp12_local8 = null;
     var tmp13_input = decoder.hu(tmp0_desc);
-    var tmp14_cached = BriefRequest$Companion$getInstance().z23_1;
+    var tmp14_cached = BriefRequest$Companion$getInstance().z24_1;
     if (tmp13_input.xu()) {
       tmp4_local0 = tmp13_input.tu(tmp0_desc, 0, tmp14_cached[0].v5(), tmp4_local0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -3771,13 +4116,13 @@ class BriefRequest$$serializer {
         }
       }
     tmp13_input.iu(tmp0_desc);
-    return BriefRequest.c24(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, tmp11_local7, tmp12_local8, null);
+    return BriefRequest.c25(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, tmp11_local7, tmp12_local8, null);
   }
   oq() {
-    return this.a24_1;
+    return this.a25_1;
   }
   n11() {
-    var tmp0_cached = BriefRequest$Companion$getInstance().z23_1;
+    var tmp0_cached = BriefRequest$Companion$getInstance().z24_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -3810,35 +4155,35 @@ class BriefRequest {
   u1v() {
     return this.teams;
   }
-  d24() {
+  d25() {
     return this.players;
   }
-  e24() {
+  e25() {
     return this.bestOf;
   }
-  f24() {
+  f25() {
     return this.beforeSeries;
   }
-  g24() {
+  g25() {
     return this.day;
   }
-  h24() {
+  h25() {
     return this.blocks;
   }
-  i24() {
+  i25() {
     return this.checkIns;
   }
-  j24() {
+  j25() {
     return this.live;
   }
-  k24() {
+  k25() {
     return this.entered;
   }
-  static c24(seen0, teams, players, bestOf, beforeSeries, day, blocks, checkIns, live, entered, serializationConstructorMarker) {
+  static c25(seen0, teams, players, bestOf, beforeSeries, day, blocks, checkIns, live, entered, serializationConstructorMarker) {
     BriefRequest$Companion$getInstance();
     BriefRequest$static_init();
     if (!(127 === (127 & seen0))) {
-      throwMissingFieldException(seen0, 127, BriefRequest$$serializer$getInstance().a24_1);
+      throwMissingFieldException(seen0, 127, BriefRequest$$serializer$getInstance().a25_1);
     }
     var $this = createThis(this);
     $this.teams = teams;
@@ -3869,7 +4214,7 @@ class ChampionOutlook$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.l24_1 = [null, null, null, null, tmp_0, lazy(tmp_1, ChampionOutlook$Companion$ChampionOutlook$Companion$$childSerializers$_anonymous__m6bfi_0), null];
+    this.l25_1 = [null, null, null, null, tmp_0, lazy(tmp_1, ChampionOutlook$Companion$ChampionOutlook$Companion$$childSerializers$_anonymous__m6bfi_0), null];
   }
 }
 class ChampionOutlook$$serializer {
@@ -3883,12 +4228,12 @@ class ChampionOutlook$$serializer {
     tmp0_serialDesc.l11('byGame', false);
     tmp0_serialDesc.l11('open', false);
     tmp0_serialDesc.l11('lateChance', false);
-    this.m24_1 = tmp0_serialDesc;
+    this.m25_1 = tmp0_serialDesc;
   }
-  n24(encoder, value) {
-    var tmp0_desc = this.m24_1;
+  n25(encoder, value) {
+    var tmp0_desc = this.m25_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = ChampionOutlook$Companion$getInstance().l24_1;
+    var tmp2_cached = ChampionOutlook$Companion$getInstance().l25_1;
     tmp1_output.rv(tmp0_desc, 0, value.champion);
     tmp1_output.rv(tmp0_desc, 1, value.experience);
     tmp1_output.rv(tmp0_desc, 2, value.scrims);
@@ -3900,10 +4245,10 @@ class ChampionOutlook$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.n24(encoder, tmp instanceof ChampionOutlook ? tmp : THROW_CCE());
+    return this.n25(encoder, tmp instanceof ChampionOutlook ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.m24_1;
+    var tmp0_desc = this.m25_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -3915,7 +4260,7 @@ class ChampionOutlook$$serializer {
     var tmp9_local5 = null;
     var tmp10_local6 = 0.0;
     var tmp11_input = decoder.hu(tmp0_desc);
-    var tmp12_cached = ChampionOutlook$Companion$getInstance().l24_1;
+    var tmp12_cached = ChampionOutlook$Companion$getInstance().l25_1;
     if (tmp11_input.xu()) {
       tmp4_local0 = tmp11_input.mu(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -3971,13 +4316,13 @@ class ChampionOutlook$$serializer {
         }
       }
     tmp11_input.iu(tmp0_desc);
-    return ChampionOutlook.o24(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, null);
+    return ChampionOutlook.o25(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, null);
   }
   oq() {
-    return this.m24_1;
+    return this.m25_1;
   }
   n11() {
-    var tmp0_cached = ChampionOutlook$Companion$getInstance().l24_1;
+    var tmp0_cached = ChampionOutlook$Companion$getInstance().l25_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -3996,32 +4341,32 @@ class ChampionOutlook {
     this.open = open;
     this.lateChance = lateChance;
   }
-  q23() {
+  q24() {
     return this.champion;
   }
-  p24() {
+  p25() {
     return this.experience;
   }
-  q24() {
+  q25() {
     return this.scrims;
   }
-  r24() {
+  r25() {
     return this.lastPlayedDaysAgo;
   }
-  s24() {
+  s25() {
     return this.byGame;
   }
-  t24() {
+  t25() {
     return this.open;
   }
-  u24() {
+  u25() {
     return this.lateChance;
   }
-  static o24(seen0, champion, experience, scrims, lastPlayedDaysAgo, byGame, open, lateChance, serializationConstructorMarker) {
+  static o25(seen0, champion, experience, scrims, lastPlayedDaysAgo, byGame, open, lateChance, serializationConstructorMarker) {
     ChampionOutlook$Companion$getInstance();
     ChampionOutlook$static_init();
     if (!(127 === (127 & seen0))) {
-      throwMissingFieldException(seen0, 127, ChampionOutlook$$serializer$getInstance().m24_1);
+      throwMissingFieldException(seen0, 127, ChampionOutlook$$serializer$getInstance().m25_1);
     }
     var $this = createThis(this);
     $this.champion = champion;
@@ -4043,7 +4388,7 @@ class SeatView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.v24_1 = [null, null, null, tmp_0, null, lazy(tmp_1, SeatView$Companion$SeatView$Companion$$childSerializers$_anonymous__lhb4uq_0)];
+    this.v25_1 = [null, null, null, tmp_0, null, lazy(tmp_1, SeatView$Companion$SeatView$Companion$$childSerializers$_anonymous__lhb4uq_0)];
   }
 }
 class SeatView$$serializer {
@@ -4056,12 +4401,12 @@ class SeatView$$serializer {
     tmp0_serialDesc.l11('thin', false);
     tmp0_serialDesc.l11('lateThin', false);
     tmp0_serialDesc.l11('champions', false);
-    this.w24_1 = tmp0_serialDesc;
+    this.w25_1 = tmp0_serialDesc;
   }
-  x24(encoder, value) {
-    var tmp0_desc = this.w24_1;
+  x25(encoder, value) {
+    var tmp0_desc = this.w25_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = SeatView$Companion$getInstance().v24_1;
+    var tmp2_cached = SeatView$Companion$getInstance().v25_1;
     tmp1_output.rv(tmp0_desc, 0, value.player);
     tmp1_output.rv(tmp0_desc, 1, value.role);
     tmp1_output.rv(tmp0_desc, 2, value.games);
@@ -4072,10 +4417,10 @@ class SeatView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.x24(encoder, tmp instanceof SeatView ? tmp : THROW_CCE());
+    return this.x25(encoder, tmp instanceof SeatView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.w24_1;
+    var tmp0_desc = this.w25_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -4086,7 +4431,7 @@ class SeatView$$serializer {
     var tmp8_local4 = 0.0;
     var tmp9_local5 = null;
     var tmp10_input = decoder.hu(tmp0_desc);
-    var tmp11_cached = SeatView$Companion$getInstance().v24_1;
+    var tmp11_cached = SeatView$Companion$getInstance().v25_1;
     if (tmp10_input.xu()) {
       tmp4_local0 = tmp10_input.mu(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -4136,13 +4481,13 @@ class SeatView$$serializer {
         }
       }
     tmp10_input.iu(tmp0_desc);
-    return SeatView.y24(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, null);
+    return SeatView.y25(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, null);
   }
   oq() {
-    return this.w24_1;
+    return this.w25_1;
   }
   n11() {
-    var tmp0_cached = SeatView$Companion$getInstance().v24_1;
+    var tmp0_cached = SeatView$Companion$getInstance().v25_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -4160,29 +4505,29 @@ class SeatView {
     this.lateThin = lateThin;
     this.champions = champions;
   }
-  p23() {
+  p24() {
     return this.player;
   }
-  z24() {
+  z25() {
     return this.role;
   }
-  r23() {
+  r24() {
     return this.games;
   }
-  a25() {
+  a26() {
     return this.thin;
   }
-  b25() {
+  b26() {
     return this.lateThin;
   }
-  c25() {
+  c26() {
     return this.champions;
   }
-  static y24(seen0, player, role, games, thin, lateThin, champions, serializationConstructorMarker) {
+  static y25(seen0, player, role, games, thin, lateThin, champions, serializationConstructorMarker) {
     SeatView$Companion$getInstance();
     SeatView$static_init();
     if (!(63 === (63 & seen0))) {
-      throwMissingFieldException(seen0, 63, SeatView$$serializer$getInstance().w24_1);
+      throwMissingFieldException(seen0, 63, SeatView$$serializer$getInstance().w25_1);
     }
     var $this = createThis(this);
     $this.player = player;
@@ -4203,7 +4548,7 @@ class SideView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.d25_1 = [null, tmp_0, lazy(tmp_1, SideView$Companion$SideView$Companion$$childSerializers$_anonymous__tkwf82_0)];
+    this.d26_1 = [null, tmp_0, lazy(tmp_1, SideView$Companion$SideView$Companion$$childSerializers$_anonymous__tkwf82_0)];
   }
 }
 class SideView$$serializer {
@@ -4213,12 +4558,12 @@ class SideView$$serializer {
     tmp0_serialDesc.l11('team', false);
     tmp0_serialDesc.l11('seats', false);
     tmp0_serialDesc.l11('bans', false);
-    this.e25_1 = tmp0_serialDesc;
+    this.e26_1 = tmp0_serialDesc;
   }
-  f25(encoder, value) {
-    var tmp0_desc = this.e25_1;
+  f26(encoder, value) {
+    var tmp0_desc = this.e26_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = SideView$Companion$getInstance().d25_1;
+    var tmp2_cached = SideView$Companion$getInstance().d26_1;
     tmp1_output.rv(tmp0_desc, 0, value.team);
     tmp1_output.yv(tmp0_desc, 1, tmp2_cached[1].v5(), value.seats);
     tmp1_output.yv(tmp0_desc, 2, tmp2_cached[2].v5(), value.bans);
@@ -4226,10 +4571,10 @@ class SideView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.f25(encoder, tmp instanceof SideView ? tmp : THROW_CCE());
+    return this.f26(encoder, tmp instanceof SideView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.e25_1;
+    var tmp0_desc = this.e26_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -4237,7 +4582,7 @@ class SideView$$serializer {
     var tmp5_local1 = null;
     var tmp6_local2 = null;
     var tmp7_input = decoder.hu(tmp0_desc);
-    var tmp8_cached = SideView$Companion$getInstance().d25_1;
+    var tmp8_cached = SideView$Companion$getInstance().d26_1;
     if (tmp7_input.xu()) {
       tmp4_local0 = tmp7_input.mu(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -4269,13 +4614,13 @@ class SideView$$serializer {
         }
       }
     tmp7_input.iu(tmp0_desc);
-    return SideView.g25(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, null);
+    return SideView.g26(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, null);
   }
   oq() {
-    return this.e25_1;
+    return this.e26_1;
   }
   n11() {
-    var tmp0_cached = SideView$Companion$getInstance().d25_1;
+    var tmp0_cached = SideView$Companion$getInstance().d26_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -4290,20 +4635,20 @@ class SideView {
     this.seats = seats;
     this.bans = bans;
   }
-  h25() {
+  h26() {
     return this.team;
   }
-  i25() {
+  i26() {
     return this.seats;
   }
-  j25() {
+  j26() {
     return this.bans;
   }
-  static g25(seen0, team, seats, bans, serializationConstructorMarker) {
+  static g26(seen0, team, seats, bans, serializationConstructorMarker) {
     SideView$Companion$getInstance();
     SideView$static_init();
     if (!(7 === (7 & seen0))) {
-      throwMissingFieldException(seen0, 7, SideView$$serializer$getInstance().e25_1);
+      throwMissingFieldException(seen0, 7, SideView$$serializer$getInstance().e26_1);
     }
     var $this = createThis(this);
     $this.team = team;
@@ -4321,7 +4666,7 @@ class PracticeStep$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.k25_1 = [null, null, null, null, null, null, null, tmp_0, lazy(tmp_1, PracticeStep$Companion$PracticeStep$Companion$$childSerializers$_anonymous__hi6aia_0), null];
+    this.k26_1 = [null, null, null, null, null, null, null, tmp_0, lazy(tmp_1, PracticeStep$Companion$PracticeStep$Companion$$childSerializers$_anonymous__hi6aia_0), null];
   }
 }
 class PracticeStep$$serializer {
@@ -4338,12 +4683,12 @@ class PracticeStep$$serializer {
     tmp0_serialDesc.l11('thinBefore', false);
     tmp0_serialDesc.l11('thinAfter', false);
     tmp0_serialDesc.l11('sources', false);
-    this.l25_1 = tmp0_serialDesc;
+    this.l26_1 = tmp0_serialDesc;
   }
-  m25(encoder, value) {
-    var tmp0_desc = this.l25_1;
+  m26(encoder, value) {
+    var tmp0_desc = this.l26_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = PracticeStep$Companion$getInstance().k25_1;
+    var tmp2_cached = PracticeStep$Companion$getInstance().k26_1;
     tmp1_output.rv(tmp0_desc, 0, value.player);
     tmp1_output.rv(tmp0_desc, 1, value.role);
     tmp1_output.rv(tmp0_desc, 2, value.champion);
@@ -4358,10 +4703,10 @@ class PracticeStep$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.m25(encoder, tmp instanceof PracticeStep ? tmp : THROW_CCE());
+    return this.m26(encoder, tmp instanceof PracticeStep ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.l25_1;
+    var tmp0_desc = this.l26_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -4376,7 +4721,7 @@ class PracticeStep$$serializer {
     var tmp12_local8 = null;
     var tmp13_local9 = null;
     var tmp14_input = decoder.hu(tmp0_desc);
-    var tmp15_cached = PracticeStep$Companion$getInstance().k25_1;
+    var tmp15_cached = PracticeStep$Companion$getInstance().k26_1;
     if (tmp14_input.xu()) {
       tmp4_local0 = tmp14_input.mu(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -4450,13 +4795,13 @@ class PracticeStep$$serializer {
         }
       }
     tmp14_input.iu(tmp0_desc);
-    return PracticeStep.n25(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, tmp11_local7, tmp12_local8, tmp13_local9, null);
+    return PracticeStep.n26(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, tmp11_local7, tmp12_local8, tmp13_local9, null);
   }
   oq() {
-    return this.l25_1;
+    return this.l26_1;
   }
   n11() {
-    var tmp0_cached = PracticeStep$Companion$getInstance().k25_1;
+    var tmp0_cached = PracticeStep$Companion$getInstance().k26_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -4478,41 +4823,41 @@ class PracticeStep {
     this.thinAfter = thinAfter;
     this.sources = sources;
   }
-  p23() {
+  p24() {
     return this.player;
   }
-  z24() {
+  z25() {
     return this.role;
   }
-  q23() {
+  q24() {
     return this.champion;
   }
-  p24() {
+  p25() {
     return this.experience;
   }
-  u24() {
+  u25() {
     return this.lateChance;
   }
-  o25() {
+  o26() {
     return this.before;
   }
-  p25() {
+  p26() {
     return this.after;
   }
-  q25() {
+  q26() {
     return this.thinBefore;
   }
-  r25() {
+  r26() {
     return this.thinAfter;
   }
-  s25() {
+  s26() {
     return this.sources;
   }
-  static n25(seen0, player, role, champion, experience, lateChance, before, after, thinBefore, thinAfter, sources, serializationConstructorMarker) {
+  static n26(seen0, player, role, champion, experience, lateChance, before, after, thinBefore, thinAfter, sources, serializationConstructorMarker) {
     PracticeStep$Companion$getInstance();
     PracticeStep$static_init();
     if (!(1023 === (1023 & seen0))) {
-      throwMissingFieldException(seen0, 1023, PracticeStep$$serializer$getInstance().l25_1);
+      throwMissingFieldException(seen0, 1023, PracticeStep$$serializer$getInstance().l26_1);
     }
     var $this = createThis(this);
     $this.player = player;
@@ -4537,10 +4882,10 @@ class SourcesView$$serializer {
     tmp0_serialDesc.l11('region', false);
     tmp0_serialDesc.l11('recent', false);
     tmp0_serialDesc.l11('habit', false);
-    this.t25_1 = tmp0_serialDesc;
+    this.t26_1 = tmp0_serialDesc;
   }
-  u25(encoder, value) {
-    var tmp0_desc = this.t25_1;
+  u26(encoder, value) {
+    var tmp0_desc = this.t26_1;
     var tmp1_output = encoder.hu(tmp0_desc);
     tmp1_output.uv(tmp0_desc, 0, value.worldwide);
     tmp1_output.uv(tmp0_desc, 1, value.region);
@@ -4550,10 +4895,10 @@ class SourcesView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.u25(encoder, tmp instanceof SourcesView ? tmp : THROW_CCE());
+    return this.u26(encoder, tmp instanceof SourcesView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.t25_1;
+    var tmp0_desc = this.t26_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -4599,10 +4944,10 @@ class SourcesView$$serializer {
         }
       }
     tmp8_input.iu(tmp0_desc);
-    return SourcesView.v25(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
+    return SourcesView.v26(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
   }
   oq() {
-    return this.t25_1;
+    return this.t26_1;
   }
   n11() {
     // Inline function 'kotlin.arrayOf' call
@@ -4618,21 +4963,21 @@ class SourcesView {
     this.recent = recent;
     this.habit = habit;
   }
-  w25() {
+  w26() {
     return this.worldwide;
   }
-  x25() {
+  x26() {
     return this.region;
   }
-  y25() {
+  y26() {
     return this.recent;
   }
-  z25() {
+  z26() {
     return this.habit;
   }
-  static v25(seen0, worldwide, region, recent, habit, serializationConstructorMarker) {
+  static v26(seen0, worldwide, region, recent, habit, serializationConstructorMarker) {
     if (!(15 === (15 & seen0))) {
-      throwMissingFieldException(seen0, 15, SourcesView$$serializer$getInstance().t25_1);
+      throwMissingFieldException(seen0, 15, SourcesView$$serializer$getInstance().t26_1);
     }
     var $this = createThis(this);
     $this.worldwide = worldwide;
@@ -4653,7 +4998,7 @@ class ScrimView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.a26_1 = [tmp_0, tmp_2, lazy(tmp_3, ScrimView$Companion$ScrimView$Companion$$childSerializers$_anonymous__dfj8og_1), null];
+    this.a27_1 = [tmp_0, tmp_2, lazy(tmp_3, ScrimView$Companion$ScrimView$Companion$$childSerializers$_anonymous__dfj8og_1), null];
   }
 }
 class ScrimView$$serializer {
@@ -4664,12 +5009,12 @@ class ScrimView$$serializer {
     tmp0_serialDesc.l11('practice', false);
     tmp0_serialDesc.l11('anchor', false);
     tmp0_serialDesc.l11('anchorGames', false);
-    this.b26_1 = tmp0_serialDesc;
+    this.b27_1 = tmp0_serialDesc;
   }
-  c26(encoder, value) {
-    var tmp0_desc = this.b26_1;
+  c27(encoder, value) {
+    var tmp0_desc = this.b27_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = ScrimView$Companion$getInstance().a26_1;
+    var tmp2_cached = ScrimView$Companion$getInstance().a27_1;
     tmp1_output.yv(tmp0_desc, 0, tmp2_cached[0].v5(), value.champions);
     tmp1_output.yv(tmp0_desc, 1, tmp2_cached[1].v5(), value.practice);
     tmp1_output.yv(tmp0_desc, 2, tmp2_cached[2].v5(), value.anchor);
@@ -4678,10 +5023,10 @@ class ScrimView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.c26(encoder, tmp instanceof ScrimView ? tmp : THROW_CCE());
+    return this.c27(encoder, tmp instanceof ScrimView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.b26_1;
+    var tmp0_desc = this.b27_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -4690,7 +5035,7 @@ class ScrimView$$serializer {
     var tmp6_local2 = null;
     var tmp7_local3 = 0;
     var tmp8_input = decoder.hu(tmp0_desc);
-    var tmp9_cached = ScrimView$Companion$getInstance().a26_1;
+    var tmp9_cached = ScrimView$Companion$getInstance().a27_1;
     if (tmp8_input.xu()) {
       tmp4_local0 = tmp8_input.tu(tmp0_desc, 0, tmp9_cached[0].v5(), tmp4_local0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -4728,13 +5073,13 @@ class ScrimView$$serializer {
         }
       }
     tmp8_input.iu(tmp0_desc);
-    return ScrimView.d26(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
+    return ScrimView.d27(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
   }
   oq() {
-    return this.b26_1;
+    return this.b27_1;
   }
   n11() {
-    var tmp0_cached = ScrimView$Companion$getInstance().a26_1;
+    var tmp0_cached = ScrimView$Companion$getInstance().a27_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -4750,23 +5095,23 @@ class ScrimView {
     this.anchor = anchor;
     this.anchorGames = anchorGames;
   }
-  c25() {
+  c26() {
     return this.champions;
   }
-  e26() {
+  e27() {
     return this.practice;
   }
-  f26() {
+  f27() {
     return this.anchor;
   }
-  g26() {
+  g27() {
     return this.anchorGames;
   }
-  static d26(seen0, champions, practice, anchor, anchorGames, serializationConstructorMarker) {
+  static d27(seen0, champions, practice, anchor, anchorGames, serializationConstructorMarker) {
     ScrimView$Companion$getInstance();
     ScrimView$static_init();
     if (!(15 === (15 & seen0))) {
-      throwMissingFieldException(seen0, 15, ScrimView$$serializer$getInstance().b26_1);
+      throwMissingFieldException(seen0, 15, ScrimView$$serializer$getInstance().b27_1);
     }
     var $this = createThis(this);
     $this.champions = champions;
@@ -4787,10 +5132,10 @@ class SkipView$$serializer {
     tmp0_serialDesc.l11('settled', false);
     tmp0_serialDesc.l11('experience', false);
     tmp0_serialDesc.l11('lateChance', false);
-    this.h26_1 = tmp0_serialDesc;
+    this.h27_1 = tmp0_serialDesc;
   }
-  i26(encoder, value) {
-    var tmp0_desc = this.h26_1;
+  i27(encoder, value) {
+    var tmp0_desc = this.h27_1;
     var tmp1_output = encoder.hu(tmp0_desc);
     tmp1_output.rv(tmp0_desc, 0, value.player);
     tmp1_output.rv(tmp0_desc, 1, value.role);
@@ -4802,10 +5147,10 @@ class SkipView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.i26(encoder, tmp instanceof SkipView ? tmp : THROW_CCE());
+    return this.i27(encoder, tmp instanceof SkipView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.h26_1;
+    var tmp0_desc = this.h27_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -4865,10 +5210,10 @@ class SkipView$$serializer {
         }
       }
     tmp10_input.iu(tmp0_desc);
-    return SkipView.j26(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, null);
+    return SkipView.j27(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, null);
   }
   oq() {
-    return this.h26_1;
+    return this.h27_1;
   }
   n11() {
     // Inline function 'kotlin.arrayOf' call
@@ -4886,27 +5231,27 @@ class SkipView {
     this.experience = experience;
     this.lateChance = lateChance;
   }
-  p23() {
+  p24() {
     return this.player;
   }
-  z24() {
+  z25() {
     return this.role;
   }
-  q23() {
+  q24() {
     return this.champion;
   }
-  k26() {
+  k27() {
     return this.settled;
   }
-  p24() {
+  p25() {
     return this.experience;
   }
-  u24() {
+  u25() {
     return this.lateChance;
   }
-  static j26(seen0, player, role, champion, settled, experience, lateChance, serializationConstructorMarker) {
+  static j27(seen0, player, role, champion, settled, experience, lateChance, serializationConstructorMarker) {
     if (!(63 === (63 & seen0))) {
-      throwMissingFieldException(seen0, 63, SkipView$$serializer$getInstance().h26_1);
+      throwMissingFieldException(seen0, 63, SkipView$$serializer$getInstance().h27_1);
     }
     var $this = createThis(this);
     $this.player = player;
@@ -4929,7 +5274,7 @@ class SqueezeView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.l26_1 = [null, null, tmp_0, tmp_2, lazy(tmp_3, SqueezeView$Companion$SqueezeView$Companion$$childSerializers$_anonymous__3fb1p4_1)];
+    this.l27_1 = [null, null, tmp_0, tmp_2, lazy(tmp_3, SqueezeView$Companion$SqueezeView$Companion$$childSerializers$_anonymous__3fb1p4_1)];
   }
 }
 class SqueezeView$$serializer {
@@ -4941,12 +5286,12 @@ class SqueezeView$$serializer {
     tmp0_serialDesc.l11('champions', false);
     tmp0_serialDesc.l11('ladder', false);
     tmp0_serialDesc.l11('thinByStep', false);
-    this.m26_1 = tmp0_serialDesc;
+    this.m27_1 = tmp0_serialDesc;
   }
-  n26(encoder, value) {
-    var tmp0_desc = this.m26_1;
+  n27(encoder, value) {
+    var tmp0_desc = this.m27_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = SqueezeView$Companion$getInstance().l26_1;
+    var tmp2_cached = SqueezeView$Companion$getInstance().l27_1;
     tmp1_output.rv(tmp0_desc, 0, value.player);
     tmp1_output.rv(tmp0_desc, 1, value.role);
     tmp1_output.yv(tmp0_desc, 2, tmp2_cached[2].v5(), value.champions);
@@ -4956,10 +5301,10 @@ class SqueezeView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.n26(encoder, tmp instanceof SqueezeView ? tmp : THROW_CCE());
+    return this.n27(encoder, tmp instanceof SqueezeView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.m26_1;
+    var tmp0_desc = this.m27_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -4969,7 +5314,7 @@ class SqueezeView$$serializer {
     var tmp7_local3 = null;
     var tmp8_local4 = null;
     var tmp9_input = decoder.hu(tmp0_desc);
-    var tmp10_cached = SqueezeView$Companion$getInstance().l26_1;
+    var tmp10_cached = SqueezeView$Companion$getInstance().l27_1;
     if (tmp9_input.xu()) {
       tmp4_local0 = tmp9_input.mu(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -5013,13 +5358,13 @@ class SqueezeView$$serializer {
         }
       }
     tmp9_input.iu(tmp0_desc);
-    return SqueezeView.o26(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, null);
+    return SqueezeView.o27(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, null);
   }
   oq() {
-    return this.m26_1;
+    return this.m27_1;
   }
   n11() {
-    var tmp0_cached = SqueezeView$Companion$getInstance().l26_1;
+    var tmp0_cached = SqueezeView$Companion$getInstance().l27_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -5036,26 +5381,26 @@ class SqueezeView {
     this.ladder = ladder;
     this.thinByStep = thinByStep;
   }
-  p23() {
+  p24() {
     return this.player;
   }
-  z24() {
+  z25() {
     return this.role;
   }
-  c25() {
+  c26() {
     return this.champions;
   }
-  p26() {
+  p27() {
     return this.ladder;
   }
-  q26() {
+  q27() {
     return this.thinByStep;
   }
-  static o26(seen0, player, role, champions, ladder, thinByStep, serializationConstructorMarker) {
+  static o27(seen0, player, role, champions, ladder, thinByStep, serializationConstructorMarker) {
     SqueezeView$Companion$getInstance();
     SqueezeView$static_init();
     if (!(31 === (31 & seen0))) {
-      throwMissingFieldException(seen0, 31, SqueezeView$$serializer$getInstance().m26_1);
+      throwMissingFieldException(seen0, 31, SqueezeView$$serializer$getInstance().m27_1);
     }
     var $this = createThis(this);
     $this.player = player;
@@ -5076,10 +5421,10 @@ class DraftedPick$$serializer {
     tmp0_serialDesc.l11('champion', false);
     tmp0_serialDesc.l11('experience', false);
     tmp0_serialDesc.l11('forecastRank', false);
-    this.r26_1 = tmp0_serialDesc;
+    this.r27_1 = tmp0_serialDesc;
   }
-  s26(encoder, value) {
-    var tmp0_desc = this.r26_1;
+  s27(encoder, value) {
+    var tmp0_desc = this.r27_1;
     var tmp1_output = encoder.hu(tmp0_desc);
     tmp1_output.rv(tmp0_desc, 0, value.player);
     tmp1_output.rv(tmp0_desc, 1, value.role);
@@ -5090,10 +5435,10 @@ class DraftedPick$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.s26(encoder, tmp instanceof DraftedPick ? tmp : THROW_CCE());
+    return this.s27(encoder, tmp instanceof DraftedPick ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.r26_1;
+    var tmp0_desc = this.r27_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -5146,10 +5491,10 @@ class DraftedPick$$serializer {
         }
       }
     tmp9_input.iu(tmp0_desc);
-    return DraftedPick.t26(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, null);
+    return DraftedPick.t27(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, null);
   }
   oq() {
-    return this.r26_1;
+    return this.r27_1;
   }
   n11() {
     // Inline function 'kotlin.arrayOf' call
@@ -5166,24 +5511,24 @@ class DraftedPick {
     this.experience = experience;
     this.forecastRank = forecastRank;
   }
-  p23() {
+  p24() {
     return this.player;
   }
-  z24() {
+  z25() {
     return this.role;
   }
-  q23() {
+  q24() {
     return this.champion;
   }
-  p24() {
+  p25() {
     return this.experience;
   }
-  u26() {
+  u27() {
     return this.forecastRank;
   }
-  static t26(seen0, player, role, champion, experience, forecastRank, serializationConstructorMarker) {
+  static t27(seen0, player, role, champion, experience, forecastRank, serializationConstructorMarker) {
     if (!(31 === (31 & seen0))) {
-      throwMissingFieldException(seen0, 31, DraftedPick$$serializer$getInstance().r26_1);
+      throwMissingFieldException(seen0, 31, DraftedPick$$serializer$getInstance().r27_1);
     }
     var $this = createThis(this);
     $this.player = player;
@@ -5201,7 +5546,7 @@ class PlayedGame$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.v26_1 = [null, lazy(tmp, PlayedGame$Companion$PlayedGame$Companion$$childSerializers$_anonymous__v2c572)];
+    this.v27_1 = [null, lazy(tmp, PlayedGame$Companion$PlayedGame$Companion$$childSerializers$_anonymous__v2c572)];
   }
 }
 class PlayedGame$$serializer {
@@ -5210,29 +5555,29 @@ class PlayedGame$$serializer {
     var tmp0_serialDesc = new PluginGeneratedSerialDescriptor('gg.thinice.view.PlayedGame', this, 2);
     tmp0_serialDesc.l11('winner', false);
     tmp0_serialDesc.l11('picks', false);
-    this.w26_1 = tmp0_serialDesc;
+    this.w27_1 = tmp0_serialDesc;
   }
-  x26(encoder, value) {
-    var tmp0_desc = this.w26_1;
+  x27(encoder, value) {
+    var tmp0_desc = this.w27_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = PlayedGame$Companion$getInstance().v26_1;
+    var tmp2_cached = PlayedGame$Companion$getInstance().v27_1;
     tmp1_output.rv(tmp0_desc, 0, value.winner);
     tmp1_output.yv(tmp0_desc, 1, tmp2_cached[1].v5(), value.picks);
     tmp1_output.iu(tmp0_desc);
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.x26(encoder, tmp instanceof PlayedGame ? tmp : THROW_CCE());
+    return this.x27(encoder, tmp instanceof PlayedGame ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.w26_1;
+    var tmp0_desc = this.w27_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
     var tmp4_local0 = 0;
     var tmp5_local1 = null;
     var tmp6_input = decoder.hu(tmp0_desc);
-    var tmp7_cached = PlayedGame$Companion$getInstance().v26_1;
+    var tmp7_cached = PlayedGame$Companion$getInstance().v27_1;
     if (tmp6_input.xu()) {
       tmp4_local0 = tmp6_input.mu(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -5258,13 +5603,13 @@ class PlayedGame$$serializer {
         }
       }
     tmp6_input.iu(tmp0_desc);
-    return PlayedGame.y26(tmp3_bitMask0, tmp4_local0, tmp5_local1, null);
+    return PlayedGame.y27(tmp3_bitMask0, tmp4_local0, tmp5_local1, null);
   }
   oq() {
-    return this.w26_1;
+    return this.w27_1;
   }
   n11() {
-    var tmp0_cached = PlayedGame$Companion$getInstance().v26_1;
+    var tmp0_cached = PlayedGame$Companion$getInstance().v27_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -5278,17 +5623,17 @@ class PlayedGame {
     this.winner = winner;
     this.picks = picks;
   }
-  z26() {
+  z27() {
     return this.winner;
   }
-  y23() {
+  y24() {
     return this.picks;
   }
-  static y26(seen0, winner, picks, serializationConstructorMarker) {
+  static y27(seen0, winner, picks, serializationConstructorMarker) {
     PlayedGame$Companion$getInstance();
     PlayedGame$static_init();
     if (!(3 === (3 & seen0))) {
-      throwMissingFieldException(seen0, 3, PlayedGame$$serializer$getInstance().w26_1);
+      throwMissingFieldException(seen0, 3, PlayedGame$$serializer$getInstance().w27_1);
     }
     var $this = createThis(this);
     $this.winner = winner;
@@ -5305,10 +5650,10 @@ class SpendView$$serializer {
     tmp0_serialDesc.l11('experience', false);
     tmp0_serialDesc.l11('chance', false);
     tmp0_serialDesc.l11('price', false);
-    this.a27_1 = tmp0_serialDesc;
+    this.a28_1 = tmp0_serialDesc;
   }
-  b27(encoder, value) {
-    var tmp0_desc = this.a27_1;
+  b28(encoder, value) {
+    var tmp0_desc = this.a28_1;
     var tmp1_output = encoder.hu(tmp0_desc);
     tmp1_output.rv(tmp0_desc, 0, value.champion);
     tmp1_output.rv(tmp0_desc, 1, value.experience);
@@ -5318,10 +5663,10 @@ class SpendView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.b27(encoder, tmp instanceof SpendView ? tmp : THROW_CCE());
+    return this.b28(encoder, tmp instanceof SpendView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.a27_1;
+    var tmp0_desc = this.a28_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -5367,10 +5712,10 @@ class SpendView$$serializer {
         }
       }
     tmp8_input.iu(tmp0_desc);
-    return SpendView.c27(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
+    return SpendView.c28(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
   }
   oq() {
-    return this.a27_1;
+    return this.a28_1;
   }
   n11() {
     // Inline function 'kotlin.arrayOf' call
@@ -5386,21 +5731,21 @@ class SpendView {
     this.chance = chance;
     this.price = price;
   }
-  q23() {
+  q24() {
     return this.champion;
   }
-  p24() {
+  p25() {
     return this.experience;
   }
-  d27() {
+  d28() {
     return this.chance;
   }
-  e27() {
+  e28() {
     return this.price;
   }
-  static c27(seen0, champion, experience, chance, price, serializationConstructorMarker) {
+  static c28(seen0, champion, experience, chance, price, serializationConstructorMarker) {
     if (!(15 === (15 & seen0))) {
-      throwMissingFieldException(seen0, 15, SpendView$$serializer$getInstance().a27_1);
+      throwMissingFieldException(seen0, 15, SpendView$$serializer$getInstance().a28_1);
     }
     var $this = createThis(this);
     $this.champion = champion;
@@ -5420,10 +5765,10 @@ class BanView$$serializer {
     tmp0_serialDesc.l11('champion', false);
     tmp0_serialDesc.l11('before', false);
     tmp0_serialDesc.l11('after', false);
-    this.f27_1 = tmp0_serialDesc;
+    this.f28_1 = tmp0_serialDesc;
   }
-  g27(encoder, value) {
-    var tmp0_desc = this.f27_1;
+  g28(encoder, value) {
+    var tmp0_desc = this.f28_1;
     var tmp1_output = encoder.hu(tmp0_desc);
     tmp1_output.rv(tmp0_desc, 0, value.player);
     tmp1_output.rv(tmp0_desc, 1, value.role);
@@ -5434,10 +5779,10 @@ class BanView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.g27(encoder, tmp instanceof BanView ? tmp : THROW_CCE());
+    return this.g28(encoder, tmp instanceof BanView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.f27_1;
+    var tmp0_desc = this.f28_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -5490,10 +5835,10 @@ class BanView$$serializer {
         }
       }
     tmp9_input.iu(tmp0_desc);
-    return BanView.h27(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, null);
+    return BanView.h28(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, null);
   }
   oq() {
-    return this.f27_1;
+    return this.f28_1;
   }
   n11() {
     // Inline function 'kotlin.arrayOf' call
@@ -5510,24 +5855,24 @@ class BanView {
     this.before = before;
     this.after = after;
   }
-  p23() {
+  p24() {
     return this.player;
   }
-  z24() {
+  z25() {
     return this.role;
   }
-  q23() {
+  q24() {
     return this.champion;
   }
-  o25() {
+  o26() {
     return this.before;
   }
-  p25() {
+  p26() {
     return this.after;
   }
-  static h27(seen0, player, role, champion, before, after, serializationConstructorMarker) {
+  static h28(seen0, player, role, champion, before, after, serializationConstructorMarker) {
     if (!(31 === (31 & seen0))) {
-      throwMissingFieldException(seen0, 31, BanView$$serializer$getInstance().f27_1);
+      throwMissingFieldException(seen0, 31, BanView$$serializer$getInstance().f28_1);
     }
     var $this = createThis(this);
     $this.player = player;
@@ -5549,7 +5894,7 @@ class NextGameView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.i27_1 = [null, tmp_0, tmp_2, lazy(tmp_3, NextGameView$Companion$NextGameView$Companion$$childSerializers$_anonymous__dpkomm_1)];
+    this.i28_1 = [null, tmp_0, tmp_2, lazy(tmp_3, NextGameView$Companion$NextGameView$Companion$$childSerializers$_anonymous__dpkomm_1)];
   }
 }
 class NextGameView$$serializer {
@@ -5560,12 +5905,12 @@ class NextGameView$$serializer {
     tmp0_serialDesc.l11('spending', false);
     tmp0_serialDesc.l11('bans', false);
     tmp0_serialDesc.l11('threats', false);
-    this.j27_1 = tmp0_serialDesc;
+    this.j28_1 = tmp0_serialDesc;
   }
-  k27(encoder, value) {
-    var tmp0_desc = this.j27_1;
+  k28(encoder, value) {
+    var tmp0_desc = this.j28_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = NextGameView$Companion$getInstance().i27_1;
+    var tmp2_cached = NextGameView$Companion$getInstance().i28_1;
     tmp1_output.rv(tmp0_desc, 0, value.game);
     tmp1_output.yv(tmp0_desc, 1, tmp2_cached[1].v5(), value.spending);
     tmp1_output.yv(tmp0_desc, 2, tmp2_cached[2].v5(), value.bans);
@@ -5574,10 +5919,10 @@ class NextGameView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.k27(encoder, tmp instanceof NextGameView ? tmp : THROW_CCE());
+    return this.k28(encoder, tmp instanceof NextGameView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.j27_1;
+    var tmp0_desc = this.j28_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -5586,7 +5931,7 @@ class NextGameView$$serializer {
     var tmp6_local2 = null;
     var tmp7_local3 = null;
     var tmp8_input = decoder.hu(tmp0_desc);
-    var tmp9_cached = NextGameView$Companion$getInstance().i27_1;
+    var tmp9_cached = NextGameView$Companion$getInstance().i28_1;
     if (tmp8_input.xu()) {
       tmp4_local0 = tmp8_input.mu(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -5624,13 +5969,13 @@ class NextGameView$$serializer {
         }
       }
     tmp8_input.iu(tmp0_desc);
-    return NextGameView.l27(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
+    return NextGameView.l28(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
   }
   oq() {
-    return this.j27_1;
+    return this.j28_1;
   }
   n11() {
-    var tmp0_cached = NextGameView$Companion$getInstance().i27_1;
+    var tmp0_cached = NextGameView$Companion$getInstance().i28_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -5646,23 +5991,23 @@ class NextGameView {
     this.bans = bans;
     this.threats = threats;
   }
-  m27() {
+  m28() {
     return this.game;
   }
-  n27() {
+  n28() {
     return this.spending;
   }
-  j25() {
+  j26() {
     return this.bans;
   }
-  o27() {
+  o28() {
     return this.threats;
   }
-  static l27(seen0, game, spending, bans, threats, serializationConstructorMarker) {
+  static l28(seen0, game, spending, bans, threats, serializationConstructorMarker) {
     NextGameView$Companion$getInstance();
     NextGameView$static_init();
     if (!(15 === (15 & seen0))) {
-      throwMissingFieldException(seen0, 15, NextGameView$$serializer$getInstance().j27_1);
+      throwMissingFieldException(seen0, 15, NextGameView$$serializer$getInstance().j28_1);
     }
     var $this = createThis(this);
     $this.game = game;
@@ -5693,7 +6038,7 @@ class BriefView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.p27_1 = [null, null, tmp_0, tmp_2, tmp_4, tmp_6, tmp_8, tmp_10, tmp_12, lazy(tmp_13, BriefView$Companion$BriefView$Companion$$childSerializers$_anonymous__1flw4o_6), null];
+    this.p28_1 = [null, null, tmp_0, tmp_2, tmp_4, tmp_6, tmp_8, tmp_10, tmp_12, lazy(tmp_13, BriefView$Companion$BriefView$Companion$$childSerializers$_anonymous__1flw4o_6), null];
   }
 }
 class BriefView$$serializer {
@@ -5711,12 +6056,12 @@ class BriefView$$serializer {
     tmp0_serialDesc.l11('squeezes', false);
     tmp0_serialDesc.l11('played', false);
     tmp0_serialDesc.l11('next', false);
-    this.q27_1 = tmp0_serialDesc;
+    this.q28_1 = tmp0_serialDesc;
   }
-  r27(encoder, value) {
-    var tmp0_desc = this.q27_1;
+  r28(encoder, value) {
+    var tmp0_desc = this.q28_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = BriefView$Companion$getInstance().p27_1;
+    var tmp2_cached = BriefView$Companion$getInstance().p28_1;
     tmp1_output.uv(tmp0_desc, 0, value.day);
     tmp1_output.rv(tmp0_desc, 1, value.bestOf);
     tmp1_output.yv(tmp0_desc, 2, tmp2_cached[2].v5(), value.reach);
@@ -5732,10 +6077,10 @@ class BriefView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.r27(encoder, tmp instanceof BriefView ? tmp : THROW_CCE());
+    return this.r28(encoder, tmp instanceof BriefView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.q27_1;
+    var tmp0_desc = this.q28_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -5751,7 +6096,7 @@ class BriefView$$serializer {
     var tmp13_local9 = null;
     var tmp14_local10 = null;
     var tmp15_input = decoder.hu(tmp0_desc);
-    var tmp16_cached = BriefView$Companion$getInstance().p27_1;
+    var tmp16_cached = BriefView$Companion$getInstance().p28_1;
     if (tmp15_input.xu()) {
       tmp4_local0 = tmp15_input.pu(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -5831,13 +6176,13 @@ class BriefView$$serializer {
         }
       }
     tmp15_input.iu(tmp0_desc);
-    return BriefView.s27(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, tmp11_local7, tmp12_local8, tmp13_local9, tmp14_local10, null);
+    return BriefView.s28(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, tmp11_local7, tmp12_local8, tmp13_local9, tmp14_local10, null);
   }
   oq() {
-    return this.q27_1;
+    return this.q28_1;
   }
   n11() {
-    var tmp0_cached = BriefView$Companion$getInstance().p27_1;
+    var tmp0_cached = BriefView$Companion$getInstance().p28_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -5860,44 +6205,44 @@ class BriefView {
     this.played = played;
     this.next = next;
   }
-  g24() {
+  g25() {
     return this.day;
   }
-  e24() {
+  e25() {
     return this.bestOf;
   }
-  t27() {
+  t28() {
     return this.reach;
   }
-  u27() {
+  u28() {
     return this.sides;
   }
-  v27() {
+  v28() {
     return this.plan;
   }
-  q24() {
+  q25() {
     return this.scrims;
   }
-  w27() {
+  w28() {
     return this.options;
   }
-  x27() {
+  x28() {
     return this.skips;
   }
-  y27() {
+  y28() {
     return this.squeezes;
   }
   l1u() {
     return this.played;
   }
-  z27() {
+  z28() {
     return this.next;
   }
-  static s27(seen0, day, bestOf, reach, sides, plan, scrims, options, skips, squeezes, played, next, serializationConstructorMarker) {
+  static s28(seen0, day, bestOf, reach, sides, plan, scrims, options, skips, squeezes, played, next, serializationConstructorMarker) {
     BriefView$Companion$getInstance();
     BriefView$static_init();
     if (!(2047 === (2047 & seen0))) {
-      throwMissingFieldException(seen0, 2047, BriefView$$serializer$getInstance().q27_1);
+      throwMissingFieldException(seen0, 2047, BriefView$$serializer$getInstance().q28_1);
     }
     var $this = createThis(this);
     $this.day = day;
@@ -5921,39 +6266,41 @@ class TeamView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.a28_1 = [null, null, null, lazy(tmp, TeamView$Companion$TeamView$Companion$$childSerializers$_anonymous__l3yyzy), null, null];
+    this.a29_1 = [null, null, null, lazy(tmp, TeamView$Companion$TeamView$Companion$$childSerializers$_anonymous__l3yyzy), null, null, null];
   }
 }
 class TeamView$$serializer {
   constructor() {
     TeamView$$serializer$instance = this;
-    var tmp0_serialDesc = new PluginGeneratedSerialDescriptor('gg.thinice.view.TeamView', this, 6);
+    var tmp0_serialDesc = new PluginGeneratedSerialDescriptor('gg.thinice.view.TeamView', this, 7);
     tmp0_serialDesc.l11('id', false);
     tmp0_serialDesc.l11('name', false);
     tmp0_serialDesc.l11('lastDay', false);
     tmp0_serialDesc.l11('players', false);
     tmp0_serialDesc.l11('games', false);
     tmp0_serialDesc.l11('current', false);
-    this.b28_1 = tmp0_serialDesc;
+    tmp0_serialDesc.l11('own', false);
+    this.b29_1 = tmp0_serialDesc;
   }
-  c28(encoder, value) {
-    var tmp0_desc = this.b28_1;
+  c29(encoder, value) {
+    var tmp0_desc = this.b29_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = TeamView$Companion$getInstance().a28_1;
+    var tmp2_cached = TeamView$Companion$getInstance().a29_1;
     tmp1_output.rv(tmp0_desc, 0, value.id);
     tmp1_output.wv(tmp0_desc, 1, value.name);
     tmp1_output.uv(tmp0_desc, 2, value.lastDay);
     tmp1_output.yv(tmp0_desc, 3, tmp2_cached[3].v5(), value.players);
     tmp1_output.rv(tmp0_desc, 4, value.games);
     tmp1_output.ov(tmp0_desc, 5, value.current);
+    tmp1_output.ov(tmp0_desc, 6, value.own);
     tmp1_output.iu(tmp0_desc);
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.c28(encoder, tmp instanceof TeamView ? tmp : THROW_CCE());
+    return this.c29(encoder, tmp instanceof TeamView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.b28_1;
+    var tmp0_desc = this.b29_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -5963,72 +6310,79 @@ class TeamView$$serializer {
     var tmp7_local3 = null;
     var tmp8_local4 = 0;
     var tmp9_local5 = false;
-    var tmp10_input = decoder.hu(tmp0_desc);
-    var tmp11_cached = TeamView$Companion$getInstance().a28_1;
-    if (tmp10_input.xu()) {
-      tmp4_local0 = tmp10_input.mu(tmp0_desc, 0);
+    var tmp10_local6 = false;
+    var tmp11_input = decoder.hu(tmp0_desc);
+    var tmp12_cached = TeamView$Companion$getInstance().a29_1;
+    if (tmp11_input.xu()) {
+      tmp4_local0 = tmp11_input.mu(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
-      tmp5_local1 = tmp10_input.ru(tmp0_desc, 1);
+      tmp5_local1 = tmp11_input.ru(tmp0_desc, 1);
       tmp3_bitMask0 = tmp3_bitMask0 | 2;
-      tmp6_local2 = tmp10_input.pu(tmp0_desc, 2);
+      tmp6_local2 = tmp11_input.pu(tmp0_desc, 2);
       tmp3_bitMask0 = tmp3_bitMask0 | 4;
-      tmp7_local3 = tmp10_input.tu(tmp0_desc, 3, tmp11_cached[3].v5(), tmp7_local3);
+      tmp7_local3 = tmp11_input.tu(tmp0_desc, 3, tmp12_cached[3].v5(), tmp7_local3);
       tmp3_bitMask0 = tmp3_bitMask0 | 8;
-      tmp8_local4 = tmp10_input.mu(tmp0_desc, 4);
+      tmp8_local4 = tmp11_input.mu(tmp0_desc, 4);
       tmp3_bitMask0 = tmp3_bitMask0 | 16;
-      tmp9_local5 = tmp10_input.ju(tmp0_desc, 5);
+      tmp9_local5 = tmp11_input.ju(tmp0_desc, 5);
       tmp3_bitMask0 = tmp3_bitMask0 | 32;
+      tmp10_local6 = tmp11_input.ju(tmp0_desc, 6);
+      tmp3_bitMask0 = tmp3_bitMask0 | 64;
     } else
       while (tmp1_flag) {
-        tmp2_index = tmp10_input.yu(tmp0_desc);
+        tmp2_index = tmp11_input.yu(tmp0_desc);
         switch (tmp2_index) {
           case -1:
             tmp1_flag = false;
             break;
           case 0:
-            tmp4_local0 = tmp10_input.mu(tmp0_desc, 0);
+            tmp4_local0 = tmp11_input.mu(tmp0_desc, 0);
             tmp3_bitMask0 = tmp3_bitMask0 | 1;
             break;
           case 1:
-            tmp5_local1 = tmp10_input.ru(tmp0_desc, 1);
+            tmp5_local1 = tmp11_input.ru(tmp0_desc, 1);
             tmp3_bitMask0 = tmp3_bitMask0 | 2;
             break;
           case 2:
-            tmp6_local2 = tmp10_input.pu(tmp0_desc, 2);
+            tmp6_local2 = tmp11_input.pu(tmp0_desc, 2);
             tmp3_bitMask0 = tmp3_bitMask0 | 4;
             break;
           case 3:
-            tmp7_local3 = tmp10_input.tu(tmp0_desc, 3, tmp11_cached[3].v5(), tmp7_local3);
+            tmp7_local3 = tmp11_input.tu(tmp0_desc, 3, tmp12_cached[3].v5(), tmp7_local3);
             tmp3_bitMask0 = tmp3_bitMask0 | 8;
             break;
           case 4:
-            tmp8_local4 = tmp10_input.mu(tmp0_desc, 4);
+            tmp8_local4 = tmp11_input.mu(tmp0_desc, 4);
             tmp3_bitMask0 = tmp3_bitMask0 | 16;
             break;
           case 5:
-            tmp9_local5 = tmp10_input.ju(tmp0_desc, 5);
+            tmp9_local5 = tmp11_input.ju(tmp0_desc, 5);
             tmp3_bitMask0 = tmp3_bitMask0 | 32;
+            break;
+          case 6:
+            tmp10_local6 = tmp11_input.ju(tmp0_desc, 6);
+            tmp3_bitMask0 = tmp3_bitMask0 | 64;
             break;
           default:
             throw UnknownFieldException.ur(tmp2_index);
         }
       }
-    tmp10_input.iu(tmp0_desc);
-    return TeamView.d28(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, null);
+    tmp11_input.iu(tmp0_desc);
+    return TeamView.d29(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, null);
   }
   oq() {
-    return this.b28_1;
+    return this.b29_1;
   }
   n11() {
-    var tmp0_cached = TeamView$Companion$getInstance().a28_1;
+    var tmp0_cached = TeamView$Companion$getInstance().a29_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    return [IntSerializer$getInstance(), StringSerializer$getInstance(), DoubleSerializer$getInstance(), tmp0_cached[3].v5(), IntSerializer$getInstance(), BooleanSerializer$getInstance()];
+    return [IntSerializer$getInstance(), StringSerializer$getInstance(), DoubleSerializer$getInstance(), tmp0_cached[3].v5(), IntSerializer$getInstance(), BooleanSerializer$getInstance(), BooleanSerializer$getInstance()];
   }
 }
 class TeamView {
-  constructor(id, name, lastDay, players, games, current) {
+  constructor(id, name, lastDay, players, games, current, own) {
     TeamView$Companion$getInstance();
     TeamView$static_init();
     this.id = id;
@@ -6037,30 +6391,34 @@ class TeamView {
     this.players = players;
     this.games = games;
     this.current = current;
+    this.own = own;
   }
-  e28() {
+  e29() {
     return this.id;
   }
   h3() {
     return this.name;
   }
-  f28() {
+  f29() {
     return this.lastDay;
   }
-  d24() {
+  d25() {
     return this.players;
   }
-  r23() {
+  r24() {
     return this.games;
   }
-  g28() {
+  g29() {
     return this.current;
   }
-  static d28(seen0, id, name, lastDay, players, games, current, serializationConstructorMarker) {
+  h29() {
+    return this.own;
+  }
+  static d29(seen0, id, name, lastDay, players, games, current, own, serializationConstructorMarker) {
     TeamView$Companion$getInstance();
     TeamView$static_init();
-    if (!(63 === (63 & seen0))) {
-      throwMissingFieldException(seen0, 63, TeamView$$serializer$getInstance().b28_1);
+    if (!(127 === (127 & seen0))) {
+      throwMissingFieldException(seen0, 127, TeamView$$serializer$getInstance().b29_1);
     }
     var $this = createThis(this);
     $this.id = id;
@@ -6069,6 +6427,7 @@ class TeamView {
     $this.players = players;
     $this.games = games;
     $this.current = current;
+    $this.own = own;
     return $this;
   }
 }
@@ -6083,10 +6442,10 @@ class PlayerView$$serializer {
     tmp0_serialDesc.l11('team', false);
     tmp0_serialDesc.l11('games', false);
     tmp0_serialDesc.l11('lastDay', false);
-    this.h28_1 = tmp0_serialDesc;
+    this.i29_1 = tmp0_serialDesc;
   }
-  i28(encoder, value) {
-    var tmp0_desc = this.h28_1;
+  j29(encoder, value) {
+    var tmp0_desc = this.i29_1;
     var tmp1_output = encoder.hu(tmp0_desc);
     tmp1_output.rv(tmp0_desc, 0, value.id);
     tmp1_output.wv(tmp0_desc, 1, value.name);
@@ -6098,10 +6457,10 @@ class PlayerView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.i28(encoder, tmp instanceof PlayerView ? tmp : THROW_CCE());
+    return this.j29(encoder, tmp instanceof PlayerView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.h28_1;
+    var tmp0_desc = this.i29_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -6161,10 +6520,10 @@ class PlayerView$$serializer {
         }
       }
     tmp10_input.iu(tmp0_desc);
-    return PlayerView.j28(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, null);
+    return PlayerView.k29(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, null);
   }
   oq() {
-    return this.h28_1;
+    return this.i29_1;
   }
   n11() {
     // Inline function 'kotlin.arrayOf' call
@@ -6182,27 +6541,27 @@ class PlayerView {
     this.games = games;
     this.lastDay = lastDay;
   }
-  e28() {
+  e29() {
     return this.id;
   }
   h3() {
     return this.name;
   }
-  z24() {
+  z25() {
     return this.role;
   }
-  h25() {
+  h26() {
     return this.team;
   }
-  r23() {
+  r24() {
     return this.games;
   }
-  f28() {
+  f29() {
     return this.lastDay;
   }
-  static j28(seen0, id, name, role, team, games, lastDay, serializationConstructorMarker) {
+  static k29(seen0, id, name, role, team, games, lastDay, serializationConstructorMarker) {
     if (!(63 === (63 & seen0))) {
-      throwMissingFieldException(seen0, 63, PlayerView$$serializer$getInstance().h28_1);
+      throwMissingFieldException(seen0, 63, PlayerView$$serializer$getInstance().i29_1);
     }
     var $this = createThis(this);
     $this.id = id;
@@ -6225,7 +6584,7 @@ class SeriesView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.k28_1 = [null, null, null, null, tmp_0, tmp_2, lazy(tmp_3, SeriesView$Companion$SeriesView$Companion$$childSerializers$_anonymous__71c6j6_1)];
+    this.l29_1 = [null, null, null, null, tmp_0, tmp_2, lazy(tmp_3, SeriesView$Companion$SeriesView$Companion$$childSerializers$_anonymous__71c6j6_1)];
   }
 }
 class SeriesView$$serializer {
@@ -6239,12 +6598,12 @@ class SeriesView$$serializer {
     tmp0_serialDesc.l11('teams', false);
     tmp0_serialDesc.l11('wins', false);
     tmp0_serialDesc.l11('players', false);
-    this.l28_1 = tmp0_serialDesc;
+    this.m29_1 = tmp0_serialDesc;
   }
-  m28(encoder, value) {
-    var tmp0_desc = this.l28_1;
+  n29(encoder, value) {
+    var tmp0_desc = this.m29_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = SeriesView$Companion$getInstance().k28_1;
+    var tmp2_cached = SeriesView$Companion$getInstance().l29_1;
     tmp1_output.rv(tmp0_desc, 0, value.index);
     tmp1_output.uv(tmp0_desc, 1, value.day);
     tmp1_output.rv(tmp0_desc, 2, value.event);
@@ -6256,10 +6615,10 @@ class SeriesView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.m28(encoder, tmp instanceof SeriesView ? tmp : THROW_CCE());
+    return this.n29(encoder, tmp instanceof SeriesView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.l28_1;
+    var tmp0_desc = this.m29_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -6271,7 +6630,7 @@ class SeriesView$$serializer {
     var tmp9_local5 = null;
     var tmp10_local6 = null;
     var tmp11_input = decoder.hu(tmp0_desc);
-    var tmp12_cached = SeriesView$Companion$getInstance().k28_1;
+    var tmp12_cached = SeriesView$Companion$getInstance().l29_1;
     if (tmp11_input.xu()) {
       tmp4_local0 = tmp11_input.mu(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -6327,13 +6686,13 @@ class SeriesView$$serializer {
         }
       }
     tmp11_input.iu(tmp0_desc);
-    return SeriesView.n28(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, null);
+    return SeriesView.o29(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, null);
   }
   oq() {
-    return this.l28_1;
+    return this.m29_1;
   }
   n11() {
-    var tmp0_cached = SeriesView$Companion$getInstance().k28_1;
+    var tmp0_cached = SeriesView$Companion$getInstance().l29_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -6352,32 +6711,32 @@ class SeriesView {
     this.wins = wins;
     this.players = players;
   }
-  o28() {
+  p29() {
     return this.index;
   }
-  g24() {
+  g25() {
     return this.day;
   }
-  p28() {
+  q29() {
     return this.event;
   }
-  e24() {
+  e25() {
     return this.bestOf;
   }
   u1v() {
     return this.teams;
   }
-  q28() {
+  r29() {
     return this.wins;
   }
-  d24() {
+  d25() {
     return this.players;
   }
-  static n28(seen0, index, day, event, bestOf, teams, wins, players, serializationConstructorMarker) {
+  static o29(seen0, index, day, event, bestOf, teams, wins, players, serializationConstructorMarker) {
     SeriesView$Companion$getInstance();
     SeriesView$static_init();
     if (!(127 === (127 & seen0))) {
-      throwMissingFieldException(seen0, 127, SeriesView$$serializer$getInstance().l28_1);
+      throwMissingFieldException(seen0, 127, SeriesView$$serializer$getInstance().m29_1);
     }
     var $this = createThis(this);
     $this.index = index;
@@ -6397,7 +6756,7 @@ class FixtureView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.r28_1 = [null, null, null, lazy(tmp, FixtureView$Companion$FixtureView$Companion$$childSerializers$_anonymous__6n6vnu)];
+    this.s29_1 = [null, null, null, lazy(tmp, FixtureView$Companion$FixtureView$Companion$$childSerializers$_anonymous__6n6vnu)];
   }
 }
 class FixtureView$$serializer {
@@ -6408,12 +6767,12 @@ class FixtureView$$serializer {
     tmp0_serialDesc.l11('event', false);
     tmp0_serialDesc.l11('bestOf', false);
     tmp0_serialDesc.l11('teams', false);
-    this.s28_1 = tmp0_serialDesc;
+    this.t29_1 = tmp0_serialDesc;
   }
-  t28(encoder, value) {
-    var tmp0_desc = this.s28_1;
+  u29(encoder, value) {
+    var tmp0_desc = this.t29_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = FixtureView$Companion$getInstance().r28_1;
+    var tmp2_cached = FixtureView$Companion$getInstance().s29_1;
     tmp1_output.uv(tmp0_desc, 0, value.day);
     tmp1_output.rv(tmp0_desc, 1, value.event);
     tmp1_output.rv(tmp0_desc, 2, value.bestOf);
@@ -6422,10 +6781,10 @@ class FixtureView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.t28(encoder, tmp instanceof FixtureView ? tmp : THROW_CCE());
+    return this.u29(encoder, tmp instanceof FixtureView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.s28_1;
+    var tmp0_desc = this.t29_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -6434,7 +6793,7 @@ class FixtureView$$serializer {
     var tmp6_local2 = 0;
     var tmp7_local3 = null;
     var tmp8_input = decoder.hu(tmp0_desc);
-    var tmp9_cached = FixtureView$Companion$getInstance().r28_1;
+    var tmp9_cached = FixtureView$Companion$getInstance().s29_1;
     if (tmp8_input.xu()) {
       tmp4_local0 = tmp8_input.pu(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -6472,13 +6831,13 @@ class FixtureView$$serializer {
         }
       }
     tmp8_input.iu(tmp0_desc);
-    return FixtureView.u28(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
+    return FixtureView.v29(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
   }
   oq() {
-    return this.s28_1;
+    return this.t29_1;
   }
   n11() {
-    var tmp0_cached = FixtureView$Companion$getInstance().r28_1;
+    var tmp0_cached = FixtureView$Companion$getInstance().s29_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -6494,23 +6853,23 @@ class FixtureView {
     this.bestOf = bestOf;
     this.teams = teams;
   }
-  g24() {
+  g25() {
     return this.day;
   }
-  p28() {
+  q29() {
     return this.event;
   }
-  e24() {
+  e25() {
     return this.bestOf;
   }
   u1v() {
     return this.teams;
   }
-  static u28(seen0, day, event, bestOf, teams, serializationConstructorMarker) {
+  static v29(seen0, day, event, bestOf, teams, serializationConstructorMarker) {
     FixtureView$Companion$getInstance();
     FixtureView$static_init();
     if (!(15 === (15 & seen0))) {
-      throwMissingFieldException(seen0, 15, FixtureView$$serializer$getInstance().s28_1);
+      throwMissingFieldException(seen0, 15, FixtureView$$serializer$getInstance().t29_1);
     }
     var $this = createThis(this);
     $this.day = day;
@@ -6529,7 +6888,7 @@ class ForecastView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.v28_1 = [tmp_0, lazy(tmp_1, ForecastView$Companion$ForecastView$Companion$$childSerializers$_anonymous__7r7him_0), null];
+    this.w29_1 = [tmp_0, lazy(tmp_1, ForecastView$Companion$ForecastView$Companion$$childSerializers$_anonymous__7r7him_0), null];
   }
 }
 class ForecastView$$serializer {
@@ -6539,12 +6898,12 @@ class ForecastView$$serializer {
     tmp0_serialDesc.l11('expected', false);
     tmp0_serialDesc.l11('checked', false);
     tmp0_serialDesc.l11('error', false);
-    this.w28_1 = tmp0_serialDesc;
+    this.x29_1 = tmp0_serialDesc;
   }
-  x28(encoder, value) {
-    var tmp0_desc = this.w28_1;
+  y29(encoder, value) {
+    var tmp0_desc = this.x29_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = ForecastView$Companion$getInstance().v28_1;
+    var tmp2_cached = ForecastView$Companion$getInstance().w29_1;
     tmp1_output.yv(tmp0_desc, 0, tmp2_cached[0].v5(), value.expected);
     tmp1_output.yv(tmp0_desc, 1, tmp2_cached[1].v5(), value.checked);
     tmp1_output.uv(tmp0_desc, 2, value.error);
@@ -6552,10 +6911,10 @@ class ForecastView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.x28(encoder, tmp instanceof ForecastView ? tmp : THROW_CCE());
+    return this.y29(encoder, tmp instanceof ForecastView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.w28_1;
+    var tmp0_desc = this.x29_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -6563,7 +6922,7 @@ class ForecastView$$serializer {
     var tmp5_local1 = null;
     var tmp6_local2 = 0.0;
     var tmp7_input = decoder.hu(tmp0_desc);
-    var tmp8_cached = ForecastView$Companion$getInstance().v28_1;
+    var tmp8_cached = ForecastView$Companion$getInstance().w29_1;
     if (tmp7_input.xu()) {
       tmp4_local0 = tmp7_input.tu(tmp0_desc, 0, tmp8_cached[0].v5(), tmp4_local0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -6595,13 +6954,13 @@ class ForecastView$$serializer {
         }
       }
     tmp7_input.iu(tmp0_desc);
-    return ForecastView.y28(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, null);
+    return ForecastView.z29(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, null);
   }
   oq() {
-    return this.w28_1;
+    return this.x29_1;
   }
   n11() {
-    var tmp0_cached = ForecastView$Companion$getInstance().v28_1;
+    var tmp0_cached = ForecastView$Companion$getInstance().w29_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -6616,20 +6975,20 @@ class ForecastView {
     this.checked = checked;
     this.error = error;
   }
-  z28() {
+  a2a() {
     return this.expected;
   }
-  a29() {
+  b2a() {
     return this.checked;
   }
-  f20() {
+  f21() {
     return this.error;
   }
-  static y28(seen0, expected, checked, error, serializationConstructorMarker) {
+  static z29(seen0, expected, checked, error, serializationConstructorMarker) {
     ForecastView$Companion$getInstance();
     ForecastView$static_init();
     if (!(7 === (7 & seen0))) {
-      throwMissingFieldException(seen0, 7, ForecastView$$serializer$getInstance().w28_1);
+      throwMissingFieldException(seen0, 7, ForecastView$$serializer$getInstance().x29_1);
     }
     var $this = createThis(this);
     $this.expected = expected;
@@ -6647,10 +7006,10 @@ class GameCheck$$serializer {
     tmp0_serialDesc.l11('picks', false);
     tmp0_serialDesc.l11('thin', false);
     tmp0_serialDesc.l11('forecast', false);
-    this.b29_1 = tmp0_serialDesc;
+    this.c2a_1 = tmp0_serialDesc;
   }
-  c29(encoder, value) {
-    var tmp0_desc = this.b29_1;
+  d2a(encoder, value) {
+    var tmp0_desc = this.c2a_1;
     var tmp1_output = encoder.hu(tmp0_desc);
     tmp1_output.rv(tmp0_desc, 0, value.game);
     tmp1_output.rv(tmp0_desc, 1, value.picks);
@@ -6660,10 +7019,10 @@ class GameCheck$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.c29(encoder, tmp instanceof GameCheck ? tmp : THROW_CCE());
+    return this.d2a(encoder, tmp instanceof GameCheck ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.b29_1;
+    var tmp0_desc = this.c2a_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -6709,10 +7068,10 @@ class GameCheck$$serializer {
         }
       }
     tmp8_input.iu(tmp0_desc);
-    return GameCheck.d29(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
+    return GameCheck.e2a(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
   }
   oq() {
-    return this.b29_1;
+    return this.c2a_1;
   }
   n11() {
     // Inline function 'kotlin.arrayOf' call
@@ -6728,21 +7087,21 @@ class GameCheck {
     this.thin = thin;
     this.forecast = forecast;
   }
-  m27() {
+  m28() {
     return this.game;
   }
-  y23() {
+  y24() {
     return this.picks;
   }
-  a25() {
+  a26() {
     return this.thin;
   }
-  e29() {
+  f2a() {
     return this.forecast;
   }
-  static d29(seen0, game, picks, thin, forecast, serializationConstructorMarker) {
+  static e2a(seen0, game, picks, thin, forecast, serializationConstructorMarker) {
     if (!(15 === (15 & seen0))) {
-      throwMissingFieldException(seen0, 15, GameCheck$$serializer$getInstance().b29_1);
+      throwMissingFieldException(seen0, 15, GameCheck$$serializer$getInstance().c2a_1);
     }
     var $this = createThis(this);
     $this.game = game;
@@ -6761,7 +7120,7 @@ class ChallengeRequest$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.f29_1 = [null, null, null, tmp_0, lazy(tmp_1, ChallengeRequest$Companion$ChallengeRequest$Companion$$childSerializers$_anonymous__lfwd0u_0), null];
+    this.g2a_1 = [null, null, null, tmp_0, lazy(tmp_1, ChallengeRequest$Companion$ChallengeRequest$Companion$$childSerializers$_anonymous__lfwd0u_0), null];
   }
 }
 class ChallengeRequest$$serializer {
@@ -6774,12 +7133,12 @@ class ChallengeRequest$$serializer {
     tmp0_serialDesc.l11('bans', false);
     tmp0_serialDesc.l11('held', false);
     tmp0_serialDesc.l11('odds', true);
-    this.g29_1 = tmp0_serialDesc;
+    this.h2a_1 = tmp0_serialDesc;
   }
-  h29(encoder, value) {
-    var tmp0_desc = this.g29_1;
+  i2a(encoder, value) {
+    var tmp0_desc = this.h2a_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = ChallengeRequest$Companion$getInstance().f29_1;
+    var tmp2_cached = ChallengeRequest$Companion$getInstance().g2a_1;
     tmp1_output.yv(tmp0_desc, 0, BriefRequest$$serializer$getInstance(), value.brief);
     tmp1_output.rv(tmp0_desc, 1, value.seat);
     tmp1_output.rv(tmp0_desc, 2, value.seed);
@@ -6792,10 +7151,10 @@ class ChallengeRequest$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.h29(encoder, tmp instanceof ChallengeRequest ? tmp : THROW_CCE());
+    return this.i2a(encoder, tmp instanceof ChallengeRequest ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.g29_1;
+    var tmp0_desc = this.h2a_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -6806,7 +7165,7 @@ class ChallengeRequest$$serializer {
     var tmp8_local4 = null;
     var tmp9_local5 = false;
     var tmp10_input = decoder.hu(tmp0_desc);
-    var tmp11_cached = ChallengeRequest$Companion$getInstance().f29_1;
+    var tmp11_cached = ChallengeRequest$Companion$getInstance().g2a_1;
     if (tmp10_input.xu()) {
       tmp4_local0 = tmp10_input.tu(tmp0_desc, 0, BriefRequest$$serializer$getInstance(), tmp4_local0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -6856,13 +7215,13 @@ class ChallengeRequest$$serializer {
         }
       }
     tmp10_input.iu(tmp0_desc);
-    return ChallengeRequest.i29(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, null);
+    return ChallengeRequest.j2a(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, null);
   }
   oq() {
-    return this.g29_1;
+    return this.h2a_1;
   }
   n11() {
-    var tmp0_cached = ChallengeRequest$Companion$getInstance().f29_1;
+    var tmp0_cached = ChallengeRequest$Companion$getInstance().g2a_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -6881,29 +7240,29 @@ class ChallengeRequest {
     this.held = held;
     this.odds = odds;
   }
-  j29() {
+  k2a() {
     return this.brief;
   }
-  k29() {
+  l2a() {
     return this.seat;
   }
-  l29() {
+  m2a() {
     return this.seed;
   }
-  j25() {
+  j26() {
     return this.bans;
   }
-  m29() {
+  n2a() {
     return this.held;
   }
-  n29() {
+  o2a() {
     return this.odds;
   }
-  static i29(seen0, brief, seat, seed, bans, held, odds, serializationConstructorMarker) {
+  static j2a(seen0, brief, seat, seed, bans, held, odds, serializationConstructorMarker) {
     ChallengeRequest$Companion$getInstance();
     ChallengeRequest$static_init();
     if (!(31 === (31 & seen0))) {
-      throwMissingFieldException(seen0, 31, ChallengeRequest$$serializer$getInstance().g29_1);
+      throwMissingFieldException(seen0, 31, ChallengeRequest$$serializer$getInstance().h2a_1);
     }
     var $this = createThis(this);
     $this.brief = brief;
@@ -6925,7 +7284,7 @@ class RoundView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.o29_1 = [null, null, null, null, lazy(tmp, RoundView$Companion$RoundView$Companion$$childSerializers$_anonymous__gfhbr4)];
+    this.p2a_1 = [null, null, null, null, lazy(tmp, RoundView$Companion$RoundView$Companion$$childSerializers$_anonymous__gfhbr4)];
   }
 }
 class RoundView$$serializer {
@@ -6937,12 +7296,12 @@ class RoundView$$serializer {
     tmp0_serialDesc.l11('experience', false);
     tmp0_serialDesc.l11('fell', false);
     tmp0_serialDesc.l11('picks', false);
-    this.p29_1 = tmp0_serialDesc;
+    this.q2a_1 = tmp0_serialDesc;
   }
-  q29(encoder, value) {
-    var tmp0_desc = this.p29_1;
+  r2a(encoder, value) {
+    var tmp0_desc = this.q2a_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = RoundView$Companion$getInstance().o29_1;
+    var tmp2_cached = RoundView$Companion$getInstance().p2a_1;
     tmp1_output.uv(tmp0_desc, 0, value.risk);
     tmp1_output.rv(tmp0_desc, 1, value.champion);
     tmp1_output.rv(tmp0_desc, 2, value.experience);
@@ -6952,10 +7311,10 @@ class RoundView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.q29(encoder, tmp instanceof RoundView ? tmp : THROW_CCE());
+    return this.r2a(encoder, tmp instanceof RoundView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.p29_1;
+    var tmp0_desc = this.q2a_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -6965,7 +7324,7 @@ class RoundView$$serializer {
     var tmp7_local3 = false;
     var tmp8_local4 = null;
     var tmp9_input = decoder.hu(tmp0_desc);
-    var tmp10_cached = RoundView$Companion$getInstance().o29_1;
+    var tmp10_cached = RoundView$Companion$getInstance().p2a_1;
     if (tmp9_input.xu()) {
       tmp4_local0 = tmp9_input.pu(tmp0_desc, 0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -7009,13 +7368,13 @@ class RoundView$$serializer {
         }
       }
     tmp9_input.iu(tmp0_desc);
-    return RoundView.r29(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, null);
+    return RoundView.s2a(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, null);
   }
   oq() {
-    return this.p29_1;
+    return this.q2a_1;
   }
   n11() {
-    var tmp0_cached = RoundView$Companion$getInstance().o29_1;
+    var tmp0_cached = RoundView$Companion$getInstance().p2a_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -7032,26 +7391,26 @@ class RoundView {
     this.fell = fell;
     this.picks = picks;
   }
-  s29() {
+  t2a() {
     return this.risk;
   }
-  q23() {
+  q24() {
     return this.champion;
   }
-  p24() {
+  p25() {
     return this.experience;
   }
-  t29() {
+  u2a() {
     return this.fell;
   }
-  y23() {
+  y24() {
     return this.picks;
   }
-  static r29(seen0, risk, champion, experience, fell, picks, serializationConstructorMarker) {
+  static s2a(seen0, risk, champion, experience, fell, picks, serializationConstructorMarker) {
     RoundView$Companion$getInstance();
     RoundView$static_init();
     if (!(31 === (31 & seen0))) {
-      throwMissingFieldException(seen0, 31, RoundView$$serializer$getInstance().p29_1);
+      throwMissingFieldException(seen0, 31, RoundView$$serializer$getInstance().q2a_1);
     }
     var $this = createThis(this);
     $this.risk = risk;
@@ -7071,10 +7430,10 @@ class TargetView$$serializer {
     tmp0_serialDesc.l11('experience', false);
     tmp0_serialDesc.l11('chance', false);
     tmp0_serialDesc.l11('riskIfBanned', false);
-    this.u29_1 = tmp0_serialDesc;
+    this.v2a_1 = tmp0_serialDesc;
   }
-  v29(encoder, value) {
-    var tmp0_desc = this.u29_1;
+  w2a(encoder, value) {
+    var tmp0_desc = this.v2a_1;
     var tmp1_output = encoder.hu(tmp0_desc);
     tmp1_output.rv(tmp0_desc, 0, value.champion);
     tmp1_output.rv(tmp0_desc, 1, value.experience);
@@ -7084,10 +7443,10 @@ class TargetView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.v29(encoder, tmp instanceof TargetView ? tmp : THROW_CCE());
+    return this.w2a(encoder, tmp instanceof TargetView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.u29_1;
+    var tmp0_desc = this.v2a_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -7133,10 +7492,10 @@ class TargetView$$serializer {
         }
       }
     tmp8_input.iu(tmp0_desc);
-    return TargetView.w29(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
+    return TargetView.x2a(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
   }
   oq() {
-    return this.u29_1;
+    return this.v2a_1;
   }
   n11() {
     // Inline function 'kotlin.arrayOf' call
@@ -7152,21 +7511,21 @@ class TargetView {
     this.chance = chance;
     this.riskIfBanned = riskIfBanned;
   }
-  q23() {
+  q24() {
     return this.champion;
   }
-  p24() {
+  p25() {
     return this.experience;
   }
-  d27() {
+  d28() {
     return this.chance;
   }
-  x29() {
+  y2a() {
     return this.riskIfBanned;
   }
-  static w29(seen0, champion, experience, chance, riskIfBanned, serializationConstructorMarker) {
+  static x2a(seen0, champion, experience, chance, riskIfBanned, serializationConstructorMarker) {
     if (!(15 === (15 & seen0))) {
-      throwMissingFieldException(seen0, 15, TargetView$$serializer$getInstance().u29_1);
+      throwMissingFieldException(seen0, 15, TargetView$$serializer$getInstance().v2a_1);
     }
     var $this = createThis(this);
     $this.champion = champion;
@@ -7185,7 +7544,7 @@ class ChallengeView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.y29_1 = [tmp_0, null, lazy(tmp_1, ChallengeView$Companion$ChallengeView$Companion$$childSerializers$_anonymous__25m0eu_0), null];
+    this.z2a_1 = [tmp_0, null, lazy(tmp_1, ChallengeView$Companion$ChallengeView$Companion$$childSerializers$_anonymous__25m0eu_0), null];
   }
 }
 class ChallengeView$$serializer {
@@ -7196,12 +7555,12 @@ class ChallengeView$$serializer {
     tmp0_serialDesc.l11('risk', false);
     tmp0_serialDesc.l11('targets', false);
     tmp0_serialDesc.l11('fallChance', false);
-    this.z29_1 = tmp0_serialDesc;
+    this.a2b_1 = tmp0_serialDesc;
   }
-  a2a(encoder, value) {
-    var tmp0_desc = this.z29_1;
+  b2b(encoder, value) {
+    var tmp0_desc = this.a2b_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = ChallengeView$Companion$getInstance().y29_1;
+    var tmp2_cached = ChallengeView$Companion$getInstance().z2a_1;
     tmp1_output.yv(tmp0_desc, 0, tmp2_cached[0].v5(), value.rounds);
     tmp1_output.uv(tmp0_desc, 1, value.risk);
     tmp1_output.yv(tmp0_desc, 2, tmp2_cached[2].v5(), value.targets);
@@ -7210,10 +7569,10 @@ class ChallengeView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.a2a(encoder, tmp instanceof ChallengeView ? tmp : THROW_CCE());
+    return this.b2b(encoder, tmp instanceof ChallengeView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.z29_1;
+    var tmp0_desc = this.a2b_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -7222,7 +7581,7 @@ class ChallengeView$$serializer {
     var tmp6_local2 = null;
     var tmp7_local3 = 0.0;
     var tmp8_input = decoder.hu(tmp0_desc);
-    var tmp9_cached = ChallengeView$Companion$getInstance().y29_1;
+    var tmp9_cached = ChallengeView$Companion$getInstance().z2a_1;
     if (tmp8_input.xu()) {
       tmp4_local0 = tmp8_input.tu(tmp0_desc, 0, tmp9_cached[0].v5(), tmp4_local0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -7260,13 +7619,13 @@ class ChallengeView$$serializer {
         }
       }
     tmp8_input.iu(tmp0_desc);
-    return ChallengeView.b2a(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
+    return ChallengeView.c2b(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, null);
   }
   oq() {
-    return this.z29_1;
+    return this.a2b_1;
   }
   n11() {
-    var tmp0_cached = ChallengeView$Companion$getInstance().y29_1;
+    var tmp0_cached = ChallengeView$Companion$getInstance().z2a_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -7282,23 +7641,23 @@ class ChallengeView {
     this.targets = targets;
     this.fallChance = fallChance;
   }
-  c2a() {
+  d2b() {
     return this.rounds;
   }
-  s29() {
+  t2a() {
     return this.risk;
   }
-  d2a() {
+  e2b() {
     return this.targets;
   }
-  e2a() {
+  f2b() {
     return this.fallChance;
   }
-  static b2a(seen0, rounds, risk, targets, fallChance, serializationConstructorMarker) {
+  static c2b(seen0, rounds, risk, targets, fallChance, serializationConstructorMarker) {
     ChallengeView$Companion$getInstance();
     ChallengeView$static_init();
     if (!(15 === (15 & seen0))) {
-      throwMissingFieldException(seen0, 15, ChallengeView$$serializer$getInstance().z29_1);
+      throwMissingFieldException(seen0, 15, ChallengeView$$serializer$getInstance().a2b_1);
     }
     var $this = createThis(this);
     $this.rounds = rounds;
@@ -7325,7 +7684,7 @@ class DirectoryView$Companion {
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
-    this.f2a_1 = [tmp_0, tmp_2, tmp_4, tmp_6, tmp_8, lazy(tmp_9, DirectoryView$Companion$DirectoryView$Companion$$childSerializers$_anonymous__jvhugu_4), null, null];
+    this.g2b_1 = [tmp_0, tmp_2, tmp_4, tmp_6, tmp_8, lazy(tmp_9, DirectoryView$Companion$DirectoryView$Companion$$childSerializers$_anonymous__jvhugu_4), null, null];
   }
 }
 class DirectoryView$$serializer {
@@ -7340,12 +7699,12 @@ class DirectoryView$$serializer {
     tmp0_serialDesc.l11('fixtures', false);
     tmp0_serialDesc.l11('games', false);
     tmp0_serialDesc.l11('seasonStart', false);
-    this.g2a_1 = tmp0_serialDesc;
+    this.h2b_1 = tmp0_serialDesc;
   }
-  h2a(encoder, value) {
-    var tmp0_desc = this.g2a_1;
+  i2b(encoder, value) {
+    var tmp0_desc = this.h2b_1;
     var tmp1_output = encoder.hu(tmp0_desc);
-    var tmp2_cached = DirectoryView$Companion$getInstance().f2a_1;
+    var tmp2_cached = DirectoryView$Companion$getInstance().g2b_1;
     tmp1_output.yv(tmp0_desc, 0, tmp2_cached[0].v5(), value.champions);
     tmp1_output.yv(tmp0_desc, 1, tmp2_cached[1].v5(), value.events);
     tmp1_output.yv(tmp0_desc, 2, tmp2_cached[2].v5(), value.teams);
@@ -7358,10 +7717,10 @@ class DirectoryView$$serializer {
   }
   pq(encoder, value) {
     var tmp = ensureNotNull(value);
-    return this.h2a(encoder, tmp instanceof DirectoryView ? tmp : THROW_CCE());
+    return this.i2b(encoder, tmp instanceof DirectoryView ? tmp : THROW_CCE());
   }
   qq(decoder) {
-    var tmp0_desc = this.g2a_1;
+    var tmp0_desc = this.h2b_1;
     var tmp1_flag = true;
     var tmp2_index = 0;
     var tmp3_bitMask0 = 0;
@@ -7374,7 +7733,7 @@ class DirectoryView$$serializer {
     var tmp10_local6 = 0;
     var tmp11_local7 = 0.0;
     var tmp12_input = decoder.hu(tmp0_desc);
-    var tmp13_cached = DirectoryView$Companion$getInstance().f2a_1;
+    var tmp13_cached = DirectoryView$Companion$getInstance().g2b_1;
     if (tmp12_input.xu()) {
       tmp4_local0 = tmp12_input.tu(tmp0_desc, 0, tmp13_cached[0].v5(), tmp4_local0);
       tmp3_bitMask0 = tmp3_bitMask0 | 1;
@@ -7436,13 +7795,13 @@ class DirectoryView$$serializer {
         }
       }
     tmp12_input.iu(tmp0_desc);
-    return DirectoryView.i2a(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, tmp11_local7, null);
+    return DirectoryView.j2b(tmp3_bitMask0, tmp4_local0, tmp5_local1, tmp6_local2, tmp7_local3, tmp8_local4, tmp9_local5, tmp10_local6, tmp11_local7, null);
   }
   oq() {
-    return this.g2a_1;
+    return this.h2b_1;
   }
   n11() {
-    var tmp0_cached = DirectoryView$Companion$getInstance().f2a_1;
+    var tmp0_cached = DirectoryView$Companion$getInstance().g2b_1;
     // Inline function 'kotlin.arrayOf' call
     // Inline function 'kotlin.js.unsafeCast' call
     // Inline function 'kotlin.js.asDynamic' call
@@ -7462,35 +7821,35 @@ class DirectoryView {
     this.games = games;
     this.seasonStart = seasonStart;
   }
-  c25() {
+  c26() {
     return this.champions;
   }
-  j2a() {
+  k2b() {
     return this.events;
   }
   u1v() {
     return this.teams;
   }
-  d24() {
+  d25() {
     return this.players;
   }
-  k2a() {
+  l2b() {
     return this.series;
   }
-  l2a() {
+  m2b() {
     return this.fixtures;
   }
-  r23() {
+  r24() {
     return this.games;
   }
-  m2a() {
+  n2b() {
     return this.seasonStart;
   }
-  static i2a(seen0, champions, events, teams, players, series, fixtures, games, seasonStart, serializationConstructorMarker) {
+  static j2b(seen0, champions, events, teams, players, series, fixtures, games, seasonStart, serializationConstructorMarker) {
     DirectoryView$Companion$getInstance();
     DirectoryView$static_init();
     if (!(255 === (255 & seen0))) {
-      throwMissingFieldException(seen0, 255, DirectoryView$$serializer$getInstance().g2a_1);
+      throwMissingFieldException(seen0, 255, DirectoryView$$serializer$getInstance().h2b_1);
     }
     var $this = createThis(this);
     $this.champions = champions;
@@ -7517,13 +7876,13 @@ class ThinIce {
     var this_1 = serializer_0(this_0, createKType(getKClass(SeasonRecord), arrayOf([]), false));
     var tmp$ret$2 = isInterface(this_1, KSerializer) ? this_1 : THROW_CCE();
     var tmp$ret$0 = tmp0.w1c(tmp$ret$2, string);
-    this.n2a_1 = new Library(tmp, tmp$ret$0, secondDivision);
-    this.o2a_1 = new Briefing(this.n2a_1.u1w(), this.n2a_1.t1w());
+    this.o2b_1 = new Library(tmp, tmp$ret$0, secondDivision);
+    this.p2b_1 = new Briefing(this.o2b_1.l1x(), this.o2b_1.t1x());
   }
   directoryJson() {
     var tmp0 = Json$Default$getInstance();
     // Inline function 'kotlinx.serialization.json.Json.encodeToString' call
-    var value = directoryOf(this.n2a_1.u1w(), this.n2a_1.t1w());
+    var value = directoryOf(this.o2b_1.l1x(), this.o2b_1.t1x());
     // Inline function 'kotlinx.serialization.serializer' call
     var this_0 = tmp0.wu();
     // Inline function 'kotlinx.serialization.internal.cast' call
@@ -7534,7 +7893,7 @@ class ThinIce {
   briefJson(requestJson) {
     var tmp0 = Json$Default$getInstance();
     // Inline function 'kotlinx.serialization.json.Json.encodeToString' call
-    var value = this.o2a_1.h23(ThinIce$requestOf(this, requestJson));
+    var value = this.p2b_1.h24(ThinIce$requestOf(this, requestJson));
     // Inline function 'kotlinx.serialization.serializer' call
     var this_0 = tmp0.wu();
     // Inline function 'kotlinx.serialization.internal.cast' call
@@ -7545,7 +7904,7 @@ class ThinIce {
   forecastJson(requestJson) {
     var tmp0 = Json$Default$getInstance();
     // Inline function 'kotlinx.serialization.json.Json.encodeToString' call
-    var value = this.o2a_1.i23(ThinIce$requestOf(this, requestJson));
+    var value = this.p2b_1.i24(ThinIce$requestOf(this, requestJson));
     // Inline function 'kotlinx.serialization.serializer' call
     var this_0 = tmp0.wu();
     // Inline function 'kotlinx.serialization.internal.cast' call
@@ -7555,7 +7914,7 @@ class ThinIce {
   }
   challengeJson(requestJson) {
     var tmp0 = Json$Default$getInstance();
-    var tmp = this.o2a_1;
+    var tmp = this.p2b_1;
     // Inline function 'kotlinx.serialization.json.Json.decodeFromString' call
     var this_0 = Json$Default$getInstance();
     // Inline function 'kotlinx.serialization.serializer' call
@@ -7565,7 +7924,7 @@ class ThinIce {
     var tmp$ret$1 = isInterface(this_2, KSerializer) ? this_2 : THROW_CCE();
     var tmp$ret$0 = this_0.w1c(tmp$ret$1, requestJson);
     // Inline function 'kotlinx.serialization.json.Json.encodeToString' call
-    var value = tmp.j23(tmp$ret$0);
+    var value = tmp.j24(tmp$ret$0);
     // Inline function 'kotlinx.serialization.serializer' call
     var this_3 = tmp0.wu();
     // Inline function 'kotlinx.serialization.internal.cast' call
@@ -7594,8 +7953,20 @@ class ThinIce {
     var this_3 = serializer_0(this_2, createKType(getKClass(KtList), arrayOf([createInvariantKTypeProjection(createKType(getKClass(FixtureRecord), arrayOf([]), false))]), false));
     var tmp$ret$6 = isInterface(this_3, KSerializer) ? this_3 : THROW_CCE();
     var tmp$ret$4 = tmp0_0.w1c(tmp$ret$6, string_0);
-    this.n2a_1.s1w(tmp, tmp$ret$4);
-    this.o2a_1 = new Briefing(this.n2a_1.u1w(), this.n2a_1.t1w());
+    this.o2b_1.u1x(tmp, tmp$ret$4);
+    this.p2b_1 = new Briefing(this.o2b_1.l1x(), this.o2b_1.t1x());
+  }
+  field(teamsJson) {
+    // Inline function 'kotlinx.serialization.json.Json.decodeFromString' call
+    var this_0 = Json$Default$getInstance();
+    // Inline function 'kotlinx.serialization.serializer' call
+    var this_1 = this_0.wu();
+    // Inline function 'kotlinx.serialization.internal.cast' call
+    var this_2 = serializer_0(this_1, createKType(getKClass(KtList), arrayOf([createInvariantKTypeProjection(createKType(getKClass(OwnTeam), arrayOf([]), false))]), false));
+    var tmp$ret$1 = isInterface(this_2, KSerializer) ? this_2 : THROW_CCE();
+    var tmp$ret$0 = this_0.w1c(tmp$ret$1, teamsJson);
+    this.o2b_1.v1x(tmp$ret$0);
+    this.p2b_1 = new Briefing(this.o2b_1.l1x(), this.o2b_1.t1x());
   }
 }
 //endregion
@@ -8070,6 +8441,81 @@ function Library$static_init() {
     staticInitializationFailure(reason);
   }
 }
+function Library$rebuild($this) {
+  var packer = new Packer($this.c1w_1.w1v_1, $this.d1w_1.m1w_1);
+  // Inline function 'kotlin.collections.associate' call
+  var this_0 = $this.d1w_1.l1w_1.b6();
+  var capacity = coerceAtLeast(mapCapacity(collectionSizeOrDefault(this_0, 10)), 16);
+  // Inline function 'kotlin.collections.associateTo' call
+  var destination = LinkedHashMap.uc(capacity);
+  var _iterator__ex2g4s = this_0.p3();
+  while (_iterator__ex2g4s.q3()) {
+    var element = _iterator__ex2g4s.r3();
+    // Inline function 'kotlin.collections.component1' call
+    var team = element.u5();
+    // Inline function 'kotlin.collections.component2' call
+    var five = element.v5();
+    var tmp = packer.s1w(team);
+    // Inline function 'kotlin.collections.map' call
+    // Inline function 'kotlin.collections.mapTo' call
+    var destination_0 = ArrayList.e4(collectionSizeOrDefault(five, 10));
+    var _iterator__ex2g4s_0 = five.p3();
+    while (_iterator__ex2g4s_0.q3()) {
+      var item = _iterator__ex2g4s_0.r3();
+      var tmp$ret$7 = packer.t1w(item);
+      destination_0.f4(tmp$ret$7);
+    }
+    // Inline function 'kotlin.collections.plusAssign' call
+    var pair = to(tmp, destination_0);
+    destination.e6(pair.dj_1, pair.ej_1);
+  }
+  var rosters = destination;
+  var announced = dayOf($this.d1w_1.k1w_1);
+  var packedFixtures = packer.u1w($this.i1w_1);
+  var priors = Library$priorsOf($this, packer, rosters);
+  var recordedUntil = last($this.c1w_1.x1v_1).d1t_1 + 0.5;
+  // Inline function 'kotlin.collections.filter' call
+  var tmp0 = $this.h1w_1;
+  // Inline function 'kotlin.collections.filterTo' call
+  var destination_1 = ArrayList.k4();
+  var _iterator__ex2g4s_1 = tmp0.p3();
+  while (_iterator__ex2g4s_1.q3()) {
+    var element_0 = _iterator__ex2g4s_1.r3();
+    if (dayOf(element_0.x1w_1) > recordedUntil) {
+      destination_1.f4(element_0);
+    }
+  }
+  var added = packer.j1x(destination_1, $this.c1w_1.x1v_1.i4());
+  $this.g1w_1 = new Archive(packer.k1x(), plus($this.c1w_1.x1v_1, added));
+  // Inline function 'kotlin.comparisons.maxOf' call
+  var b = last($this.l1x().x1v_1).d1t_1;
+  var latest = Math.max(announced, b);
+  var tmp_0 = $this.c1w_1.x1v_1.i4();
+  // Inline function 'kotlin.collections.associate' call
+  var this_1 = $this.j1w_1;
+  var capacity_0 = coerceAtLeast(mapCapacity(collectionSizeOrDefault(this_1, 10)), 16);
+  // Inline function 'kotlin.collections.associateTo' call
+  var destination_2 = LinkedHashMap.uc(capacity_0);
+  var _iterator__ex2g4s_2 = this_1.p3();
+  while (_iterator__ex2g4s_2.q3()) {
+    var element_1 = _iterator__ex2g4s_2.r3();
+    // Inline function 'kotlin.collections.plusAssign' call
+    var pair_0 = to(element_1.m1x_1, element_1.p1x());
+    destination_2.e6(pair_0.dj_1, pair_0.ej_1);
+  }
+  var tmp_1 = plus_0(rosters, destination_2);
+  // Inline function 'kotlin.collections.flatMap' call
+  var tmp0_0 = $this.j1w_1;
+  // Inline function 'kotlin.collections.flatMapTo' call
+  var destination_3 = ArrayList.k4();
+  var _iterator__ex2g4s_3 = tmp0_0.p3();
+  while (_iterator__ex2g4s_3.q3()) {
+    var element_2 = _iterator__ex2g4s_3.r3();
+    var list = element_2.q1x(latest, $this.l1x().w1v_1.k1s_1.i4());
+    addAll(destination_3, list);
+  }
+  $this.f1w_1 = new Season(announced, tmp_0, tmp_1, packedFixtures, plus(priors, destination_3), $this.j1w_1);
+}
 function Library$priorsOf($this, packer, rosters) {
   // Inline function 'kotlin.collections.flatMap' call
   var tmp0 = rosters.a6();
@@ -8126,7 +8572,7 @@ function Library$Library$priorsOf$lambda($packer, $roles, $champions) {
     var name = _destruct__k2r9zo.j4(0);
     // Inline function 'kotlin.collections.component2' call
     var record = _destruct__k2r9zo.j4(1);
-    var player = $packer.n1w(name);
+    var player = $packer.t1w(name);
     // Inline function 'kotlin.collections.mapNotNull' call
     var tmp0 = split(record, charArrayOf([Char$__init__impl__fq95zl(44)]));
     // Inline function 'kotlin.collections.mapNotNullTo' call
@@ -8135,7 +8581,7 @@ function Library$Library$priorsOf$lambda($packer, $roles, $champions) {
     var _iterator__ex2g4s = tmp0.p3();
     while (_iterator__ex2g4s.q3()) {
       var element = _iterator__ex2g4s.r3();
-      var _destruct__k2r9zo_0 = ensureNotNull(Library$Companion$getInstance().i1w_1.kg(element)).ih().tm();
+      var _destruct__k2r9zo_0 = ensureNotNull(Library$Companion$getInstance().s1x_1.kg(element)).ih().tm();
       // Inline function 'kotlin.collections.component1' call
       var champion = _destruct__k2r9zo_0.j4(0);
       // Inline function 'kotlin.collections.component2' call
@@ -8155,11 +8601,85 @@ function Library$Library$priorsOf$lambda($packer, $roles, $champions) {
     return destination;
   };
 }
+var ChampionCount$Companion$instance;
+var ChampionCount$$serializer$instance;
+function ChampionCount$$serializer$getInstance() {
+  if (ChampionCount$$serializer$instance === VOID)
+    new ChampionCount$$serializer();
+  return ChampionCount$$serializer$instance;
+}
+var OwnPlayer$Companion$instance;
+function OwnPlayer$Companion$getInstance() {
+  OwnPlayer$static_init();
+  return OwnPlayer$Companion$instance;
+}
+function OwnPlayer$Companion$OwnPlayer$Companion$$childSerializers$_anonymous__xi2fu0() {
+  return new ArrayListSerializer(ChampionCount$$serializer$getInstance());
+}
+var OwnPlayer$$serializer$instance;
+function OwnPlayer$$serializer$getInstance() {
+  if (OwnPlayer$$serializer$instance === VOID)
+    new OwnPlayer$$serializer();
+  return OwnPlayer$$serializer$instance;
+}
+var OwnPlayer$static_init_state;
+function OwnPlayer$static_init() {
+  var state = OwnPlayer$static_init_state;
+  if (!state)
+    return Unit$instance;
+  if (state === 2) {
+    staticInitializationFailureWithClassName(OwnPlayer);
+  }
+  OwnPlayer$static_init_state = 0;
+  try {
+    if (OwnPlayer$Companion$instance === VOID)
+      new OwnPlayer$Companion();
+  } catch ($p) {
+    var reason = $p;
+    OwnPlayer$static_init_state = 2;
+    staticInitializationFailure(reason);
+  }
+}
+var OwnTeam$Companion$instance;
+function OwnTeam$Companion$getInstance() {
+  OwnTeam$static_init();
+  return OwnTeam$Companion$instance;
+}
+function OwnTeam$Companion$OwnTeam$Companion$$childSerializers$_anonymous__xjeycg() {
+  return new ArrayListSerializer(OwnPlayer$$serializer$getInstance());
+}
+var OwnTeam$$serializer$instance;
+function OwnTeam$$serializer$getInstance() {
+  if (OwnTeam$$serializer$instance === VOID)
+    new OwnTeam$$serializer();
+  return OwnTeam$$serializer$instance;
+}
+var OwnTeam$static_init_state;
+function OwnTeam$static_init() {
+  var state = OwnTeam$static_init_state;
+  if (!state)
+    return Unit$instance;
+  if (state === 2) {
+    staticInitializationFailureWithClassName(OwnTeam);
+  }
+  OwnTeam$static_init_state = 0;
+  try {
+    if (OwnTeam$Companion$instance === VOID)
+      new OwnTeam$Companion();
+  } catch ($p) {
+    var reason = $p;
+    OwnTeam$static_init_state = 2;
+    staticInitializationFailure(reason);
+  }
+}
+function OwnTeam$playerId($this, role) {
+  return imul($this.m1x_1, 5) + role | 0;
+}
 function Packer$packSeries($this, index, games) {
   // Inline function 'kotlin.with' call
   var $this$with = first(games);
-  var tmp = dayOf($this$with.z1w_1);
-  var tmp_0 = $this.m1w_1.q1x($this$with.y1w_1);
+  var tmp = dayOf($this$with.x1w_1);
+  var tmp_0 = $this.r1w_1.p1y($this$with.w1w_1);
   // Inline function 'kotlin.collections.map' call
   // Inline function 'kotlin.collections.mapTo' call
   var destination = ArrayList.e4(collectionSizeOrDefault(games, 10));
@@ -8169,32 +8689,32 @@ function Packer$packSeries($this, index, games) {
     var tmp$ret$4 = Packer$packGame($this, item);
     destination.f4(tmp$ret$4);
   }
-  return new Series(index, tmp, tmp_0, $this$with.k1x_1, destination);
+  return new Series(index, tmp, tmp_0, $this$with.i1x_1, destination);
 }
 function Packer$packGame($this, record) {
   // Inline function 'kotlin.with' call
-  return new Game(listOf([Packer$lineup($this, record.a1x_1, record.h1x_1, record.d1x_1, record.f1x_1), Packer$lineup($this, record.b1x_1, record.i1x_1, record.e1x_1, record.g1x_1)]), $this.l1w_1.q1x(ensureNotNull(record.c1x_1)));
+  return new Game(listOf([Packer$lineup($this, record.y1w_1, record.f1x_1, record.b1x_1, record.d1x_1), Packer$lineup($this, record.z1w_1, record.g1x_1, record.c1x_1, record.e1x_1)]), $this.q1w_1.p1y(ensureNotNull(record.a1x_1)));
 }
 function Packer$lineup($this, team, five, picks, bans) {
-  var tmp = $this.l1w_1.q1x(team);
-  var tmp2_map_receiver = $this.k1w_1;
+  var tmp = $this.q1w_1.p1y(team);
+  var tmp2_map_receiver = $this.p1w_1;
   // Inline function 'kotlin.collections.map' call
   // Inline function 'kotlin.collections.mapTo' call
   var destination = ArrayList.e4(collectionSizeOrDefault(five, 10));
   var _iterator__ex2g4s = five.p3();
   while (_iterator__ex2g4s.q3()) {
     var item = _iterator__ex2g4s.r3();
-    var tmp$ret$2 = tmp2_map_receiver.q1x(item);
+    var tmp$ret$2 = tmp2_map_receiver.p1y(item);
     destination.f4(tmp$ret$2);
   }
-  var tmp2_map_receiver_0 = $this.j1w_1;
+  var tmp2_map_receiver_0 = $this.o1w_1;
   // Inline function 'kotlin.collections.map' call
   // Inline function 'kotlin.collections.mapTo' call
   var destination_0 = ArrayList.e4(collectionSizeOrDefault(picks, 10));
   var _iterator__ex2g4s_0 = picks.p3();
   while (_iterator__ex2g4s_0.q3()) {
     var item_0 = _iterator__ex2g4s_0.r3();
-    var tmp$ret$5 = tmp2_map_receiver_0.q1x(item_0);
+    var tmp$ret$5 = tmp2_map_receiver_0.p1y(item_0);
     destination_0.f4(tmp$ret$5);
   }
   // Inline function 'kotlin.collections.List' call
@@ -8226,7 +8746,7 @@ function Packer$lineup($this, team, five, picks, bans) {
         tmp_2 = null;
       } else {
         // Inline function 'kotlin.let' call
-        tmp_2 = $this.j1w_1.q1x(tmp1_safe_receiver);
+        tmp_2 = $this.o1w_1.p1y(tmp1_safe_receiver);
       }
       var tmp2_elvis_lhs = tmp_2;
       var tmp$ret$10 = tmp2_elvis_lhs == null ? -1 : tmp2_elvis_lhs;
@@ -8253,14 +8773,14 @@ function Packer$isChampion($this, name) {
 }
 function Packer$Packer$packSeries$lambda(a, b) {
   // Inline function 'kotlin.comparisons.compareValuesBy' call
-  var tmp = a.j1x_1;
-  var tmp$ret$2 = b.j1x_1;
+  var tmp = a.h1x_1;
+  var tmp$ret$2 = b.h1x_1;
   return compareValues(tmp, tmp$ret$2);
 }
 function Packer$Packer$packSeries$lambda_0(a, b) {
   // Inline function 'kotlin.comparisons.compareValuesBy' call
-  var tmp = first(a).z1w_1;
-  var tmp$ret$2 = first(b).z1w_1;
+  var tmp = first(a).x1w_1;
+  var tmp$ret$2 = first(b).x1w_1;
   return compareValues(tmp, tmp$ret$2);
 }
 function get_APOSTROPHES() {
@@ -8477,7 +8997,7 @@ function Challenge$fallsIn($this, run, bans) {
         }
         // Inline function 'kotlin.collections.plusAssign' call
         addAll(spent, destination);
-        if ($this.j1z_1.b1u_1[picks.j4($this.h1z_1)]) {
+        if ($this.j20_1.b1u_1[picks.j4($this.h20_1)]) {
           tmp$ret$1 = true;
           break $l$block_0;
         }
@@ -8491,10 +9011,10 @@ function Challenge$draftOf($this, matchup, game, run) {
   return (new Simulation(matchup, 1, imul(run, 5) + game | 0)).q1v(game);
 }
 function Challenge$outlookOf($this, matchup) {
-  return (new Simulation(matchup, 300, $this.i1z_1)).p1v($this.h1z_1);
+  return (new Simulation(matchup, 300, $this.i20_1)).p1v($this.h20_1);
 }
 function Challenge$before($this, game, spent) {
-  return $this.g1z_1.t1u(new Score((game + 1 | 0) / 2 | 0, game / 2 | 0), spent);
+  return $this.g20_1.t1u(new Score((game + 1 | 0) / 2 | 0, game / 2 | 0), spent);
 }
 function Challenge$spentIn($this, rounds) {
   // Inline function 'kotlin.collections.flatMap' call
@@ -8503,7 +9023,7 @@ function Challenge$spentIn($this, rounds) {
   var _iterator__ex2g4s = rounds.p3();
   while (_iterator__ex2g4s.q3()) {
     var element = _iterator__ex2g4s.r3();
-    var list = element.f1z_1;
+    var list = element.f20_1;
     addAll(destination, list);
   }
   return toSet(destination);
@@ -8511,8 +9031,8 @@ function Challenge$spentIn($this, rounds) {
 function Challenge$Challenge$standoff$lambda($open) {
   return (a, b) => {
     // Inline function 'kotlin.comparisons.compareValuesBy' call
-    var tmp = $open.a1u_1[b.v1y_1];
-    var tmp$ret$2 = $open.a1u_1[a.v1y_1];
+    var tmp = $open.a1u_1[b.v1z_1];
+    var tmp$ret$2 = $open.a1u_1[a.v1z_1];
     return compareValues(tmp, tmp$ret$2);
   };
 }
@@ -8549,10 +9069,10 @@ function lateChecks(matchup, index, outlook, series) {
 var NextGamePlanner$Companion$instance;
 var NextGamePlanner$static_init_state;
 function NextGamePlanner$riskAfter($this, index, seat, opening) {
-  return $this.o20_1.a20($this.p20_1 + 1 | 0, $this.o20_1.r1v(index, new Route(seat, VOID, $this.p20_1 + 1 | 0, opening)));
+  return $this.o21_1.a21($this.p21_1 + 1 | 0, $this.o21_1.r1v(index, new Route(seat, VOID, $this.p21_1 + 1 | 0, opening)));
 }
 function NextGamePlanner$likeliest($this, index) {
-  var picks = $this.o20_1.w1z(index).z1u_1.j4($this.p20_1);
+  var picks = $this.o21_1.w20(index).z1u_1.j4($this.p21_1);
   // Inline function 'kotlin.collections.filter' call
   var tmp0 = get_indices(picks);
   // Inline function 'kotlin.collections.filterTo' call
@@ -8579,7 +9099,7 @@ function NextGamePlanner$likeliest($this, index) {
   var _iterator__ex2g4s = this_0.p3();
   while (_iterator__ex2g4s.q3()) {
     var element_0 = _iterator__ex2g4s.r3();
-    if ($this.o20_1.v1z(index).b1u_1[element_0]) {
+    if ($this.o21_1.v20(index).b1u_1[element_0]) {
       first.f4(element_0);
     } else {
       second.f4(element_0);
@@ -8591,12 +9111,12 @@ function NextGamePlanner$likeliest($this, index) {
   return plus(take(settled, 5), take(thin, 3));
 }
 function NextGamePlanner$chanceOf($this, index, champion) {
-  return $this.o20_1.w1z(index).z1u_1.j4($this.p20_1)[champion];
+  return $this.o21_1.w20(index).z1u_1.j4($this.p21_1)[champion];
 }
 function NextGamePlanner$NextGamePlanner$bans$lambda(a, b) {
   // Inline function 'kotlin.comparisons.compareValuesBy' call
-  var tmp = b.n20();
-  var tmp$ret$2 = a.n20();
+  var tmp = b.n21();
+  var tmp$ret$2 = a.n21();
   return compareValues(tmp, tmp$ret$2);
 }
 function NextGamePlanner$NextGamePlanner$likeliest$lambda($picks) {
@@ -8610,7 +9130,7 @@ function NextGamePlanner$NextGamePlanner$likeliest$lambda($picks) {
 var PracticePlanner$Companion$instance;
 var PracticePlanner$static_init_state;
 function PracticePlanner$optionsFor($this, index, seat, outlook) {
-  var before = $this.e21_1.x1z(outlook);
+  var before = $this.e22_1.x20(outlook);
   var tmp = asSequence(get_indices(seat.a1u_1));
   // Inline function 'kotlin.sequences.sortedByDescending' call
   var this_0 = filter(tmp, PracticePlanner$PracticePlanner$optionsFor$lambda(seat));
@@ -8633,28 +9153,28 @@ function PracticePlanner$PracticePlanner$optionsFor$lambda($seat) {
 function PracticePlanner$PracticePlanner$optionsFor$lambda_0(this$0, $outlook) {
   return (a, b) => {
     // Inline function 'kotlin.comparisons.compareValuesBy' call
-    var tmp = this$0.e21_1.z1z($outlook, b);
-    var tmp$ret$2 = this$0.e21_1.z1z($outlook, a);
+    var tmp = this$0.e22_1.z20($outlook, b);
+    var tmp$ret$2 = this$0.e22_1.z20($outlook, a);
     return compareValues(tmp, tmp$ret$2);
   };
 }
 function PracticePlanner$PracticePlanner$optionsFor$lambda_1(this$0, $index, $seat, $outlook, $before) {
   return (champion) => {
-    var practised = this$0.e21_1.r1v($index, new Route($seat.d1u(champion, 5)));
-    return new PracticeChoice($index, champion, this$0.e21_1.z1z($outlook, champion), $before, this$0.e21_1.y1z(practised), $outlook.y1u_1, practised);
+    var practised = this$0.e22_1.r1v($index, new Route($seat.d1u(champion, 5)));
+    return new PracticeChoice($index, champion, this$0.e22_1.z20($outlook, champion), $before, this$0.e22_1.y20(practised), $outlook.y1u_1, practised);
   };
 }
 function PracticePlanner$PracticePlanner$optionsFor$lambda_2(a, b) {
   // Inline function 'kotlin.comparisons.compareValuesBy' call
-  var tmp = b.d21();
-  var tmp$ret$2 = a.d21();
+  var tmp = b.d22();
+  var tmp$ret$2 = a.d22();
   return compareValues(tmp, tmp$ret$2);
 }
 function PracticePlanner$PracticePlanner$skips$lambda($recent) {
   return (a, b) => {
     // Inline function 'kotlin.comparisons.compareValuesBy' call
-    var tmp = getValue($recent, b.o21_1);
-    var tmp$ret$2 = getValue($recent, a.o21_1);
+    var tmp = getValue($recent, b.o22_1);
+    var tmp$ret$2 = getValue($recent, a.o22_1);
     return compareValues(tmp, tmp$ret$2);
   };
 }
@@ -8689,12 +9209,12 @@ function SkipReason$RARELY_NEEDED$getInstance() {
 var PressurePlanner$Companion$instance;
 var PressurePlanner$static_init_state;
 function PressurePlanner$squeeze($this, index, depth) {
-  var opening = $this.y21_1.v1z(index);
+  var opening = $this.y22_1.v20(index);
   var late = {_v: opening};
-  var thinByStep = mutableListOf([$this.y21_1.w1z(index).y1u_1]);
+  var thinByStep = mutableListOf([$this.y22_1.w20(index).y1u_1]);
   // Inline function 'kotlin.collections.mutableListOf' call
   var removed = ArrayList.k4();
-  var ladder = mutableListOf([$this.y21_1.y1z(first(thinByStep))]);
+  var ladder = mutableListOf([$this.y22_1.y20(first(thinByStep))]);
   // Inline function 'kotlin.repeat' call
   var inductionVariable = 0;
   if (inductionVariable < depth)
@@ -8725,11 +9245,11 @@ function PressurePlanner$squeeze($this, index, depth) {
             break $l$block_0;
           }
           var result = maxElem.vi();
-          var maxValue = $this.y21_1.y1z(result);
+          var maxValue = $this.y22_1.y20(result);
           do {
             var e = iterator.r3();
             var result_0 = e.vi();
-            var v = $this.y21_1.y1z(result_0);
+            var v = $this.y22_1.y20(result_0);
             if (compareTo(maxValue, v) < 0) {
               maxElem = e;
               maxValue = v;
@@ -8746,7 +9266,7 @@ function PressurePlanner$squeeze($this, index, depth) {
           // Inline function 'kotlin.takeIf' call
           var tmp_3;
           var result_1 = tmp0_safe_receiver.vi();
-          if ($this.y21_1.y1z(result_1) > last(ladder)) {
+          if ($this.y22_1.y20(result_1) > last(ladder)) {
             tmp_3 = tmp0_safe_receiver;
           } else {
             tmp_3 = null;
@@ -8769,7 +9289,7 @@ function PressurePlanner$squeeze($this, index, depth) {
         // Inline function 'kotlin.collections.plusAssign' call
         removed.f4(champion);
         // Inline function 'kotlin.collections.plusAssign' call
-        var element = $this.y21_1.y1z(thin);
+        var element = $this.y22_1.y20(thin);
         ladder.f4(element);
       }
     }
@@ -8778,8 +9298,8 @@ function PressurePlanner$squeeze($this, index, depth) {
 }
 function PressurePlanner$PressurePlanner$squeezes$lambda(a, b) {
   // Inline function 'kotlin.comparisons.compareValuesBy' call
-  var tmp = b.n20();
-  var tmp$ret$2 = a.n20();
+  var tmp = b.n21();
+  var tmp$ret$2 = a.n21();
   return compareValues(tmp, tmp$ret$2);
 }
 function PressurePlanner$PressurePlanner$squeeze$lambda($late) {
@@ -8788,13 +9308,13 @@ function PressurePlanner$PressurePlanner$squeeze$lambda($late) {
 function PressurePlanner$PressurePlanner$squeeze$lambda_0(this$0, $index) {
   return (a, b) => {
     // Inline function 'kotlin.comparisons.compareValuesBy' call
-    var tmp = this$0.y21_1.z1z(this$0.y21_1.w1z($index), b);
-    var tmp$ret$2 = this$0.y21_1.z1z(this$0.y21_1.w1z($index), a);
+    var tmp = this$0.y22_1.z20(this$0.y22_1.w20($index), b);
+    var tmp$ret$2 = this$0.y22_1.z20(this$0.y22_1.w20($index), a);
     return compareValues(tmp, tmp$ret$2);
   };
 }
 function PressurePlanner$PressurePlanner$squeeze$lambda_1(this$0, $index, $opening, $late) {
-  return (it) => to(it, this$0.y21_1.r1v($index, new Route($opening, $late._v.e1u(it))));
+  return (it) => to(it, this$0.y22_1.r1v($index, new Route($opening, $late._v.e1u(it))));
 }
 var ScrimScheduler$Companion$instance;
 var ScrimScheduler$static_init_state;
@@ -8803,7 +9323,7 @@ function ScrimScheduler$comfortFill($this, seat, practice, sessions) {
   var this_0 = ScrimScheduler$comfortOf($this, seat);
   var tmp;
   if (this_0.n3()) {
-    tmp = ScrimScheduler$likeliest($this, seat, toList_1($this.i22_1.j4(seat).c1u_1));
+    tmp = ScrimScheduler$likeliest($this, seat, toList_1($this.i23_1.j4(seat).c1u_1));
   } else {
     tmp = this_0;
   }
@@ -8836,7 +9356,7 @@ function ScrimScheduler$comfortFill($this, seat, practice, sessions) {
 }
 function ScrimScheduler$comfortOf($this, seat) {
   // Inline function 'kotlin.collections.filterNot' call
-  var tmp0 = $this.i22_1.j4(seat).c1u_1;
+  var tmp0 = $this.i23_1.j4(seat).c1u_1;
   // Inline function 'kotlin.collections.filterNotTo' call
   var destination = ArrayList.k4();
   var inductionVariable = 0;
@@ -8844,7 +9364,7 @@ function ScrimScheduler$comfortOf($this, seat) {
   while (inductionVariable < last) {
     var element = tmp0[inductionVariable];
     inductionVariable = inductionVariable + 1 | 0;
-    if (!$this.i22_1.j4(seat).b1u_1[element]) {
+    if (!$this.i23_1.j4(seat).b1u_1[element]) {
       destination.f4(element);
     }
   }
@@ -8940,7 +9460,7 @@ function ScrimScheduler$improve($this, board) {
           var element_2 = inductionVariable_2;
           inductionVariable_2 = inductionVariable_2 + 1 | 0;
           var it_0 = element_2;
-          if (!row.j4(it_0).f22_1) {
+          if (!row.j4(it_0).f23_1) {
             destination_1.f4(element_2);
           }
         }
@@ -8985,7 +9505,7 @@ function ScrimScheduler$improve($this, board) {
               var _iterator__ex2g4s_2 = row.p3();
               while (_iterator__ex2g4s_2.q3()) {
                 var element_5 = _iterator__ex2g4s_2.r3();
-                if (element_5.e22_1 === element_4) {
+                if (element_5.e23_1 === element_4) {
                   tmp$ret$18 = false;
                   break $l$block_2;
                 }
@@ -9090,7 +9610,7 @@ function ScrimScheduler$fitOf($this, board, session) {
   var _iterator__ex2g4s = board.p3();
   while (_iterator__ex2g4s.q3()) {
     var item = _iterator__ex2g4s.r3();
-    var tmp$ret$2 = item.j4(session).e22_1;
+    var tmp$ret$2 = item.j4(session).e23_1;
     destination.f4(tmp$ret$2);
   }
   // Inline function 'kotlin.collections.sumOf' call
@@ -9101,7 +9621,7 @@ function ScrimScheduler$fitOf($this, board, session) {
     var tmp = sum;
     var first = element.ui();
     var second = element.vi();
-    sum = tmp + (first === second ? -100.0 : $this.j22_1.x1u(first, second));
+    sum = tmp + (first === second ? -100.0 : $this.j23_1.x1u(first, second));
   }
   return sum;
 }
@@ -9112,7 +9632,7 @@ function ScrimScheduler$scrimOf($this, slots) {
   var _iterator__ex2g4s = slots.p3();
   while (_iterator__ex2g4s.q3()) {
     var element = _iterator__ex2g4s.r3();
-    if (element.f22_1) {
+    if (element.f23_1) {
       destination.f4(element);
     }
   }
@@ -9122,7 +9642,7 @@ function ScrimScheduler$scrimOf($this, slots) {
   var _iterator__ex2g4s_0 = destination.p3();
   while (_iterator__ex2g4s_0.q3()) {
     var item = _iterator__ex2g4s_0.r3();
-    var tmp$ret$5 = item.e22_1;
+    var tmp$ret$5 = item.e23_1;
     destination_0.f4(tmp$ret$5);
   }
   var practised = toSet(destination_0);
@@ -9132,7 +9652,7 @@ function ScrimScheduler$scrimOf($this, slots) {
   var _iterator__ex2g4s_1 = slots.p3();
   while (_iterator__ex2g4s_1.q3()) {
     var item_0 = _iterator__ex2g4s_1.r3();
-    var tmp$ret$8 = item_0.e22_1;
+    var tmp$ret$8 = item_0.e23_1;
     destination_1.f4(tmp$ret$8);
   }
   // Inline function 'kotlin.collections.filter' call
@@ -9162,12 +9682,12 @@ function ScrimScheduler$scrimOf($this, slots) {
     var destruct = maxElem;
     var first_0 = destruct.ui();
     var second_0 = destruct.vi();
-    var maxValue = $this.j22_1.w1u(first_0, second_0);
+    var maxValue = $this.j23_1.w1u(first_0, second_0);
     do {
       var e = iterator.r3();
       var first_1 = e.ui();
       var second_1 = e.vi();
-      var v = $this.j22_1.w1u(first_1, second_1);
+      var v = $this.j23_1.w1u(first_1, second_1);
       if (compareTo(maxValue, v) < 0) {
         maxElem = e;
         maxValue = v;
@@ -9208,8 +9728,8 @@ function ScrimScheduler$pairsOf($this, champions) {
 function ScrimScheduler$ScrimScheduler$likeliest$lambda(this$0, $seat) {
   return (a, b) => {
     // Inline function 'kotlin.comparisons.compareValuesBy' call
-    var tmp = this$0.i22_1.j4($seat).a1u_1[b];
-    var tmp$ret$2 = this$0.i22_1.j4($seat).a1u_1[a];
+    var tmp = this$0.i23_1.j4($seat).a1u_1[b];
+    var tmp$ret$2 = this$0.i23_1.j4($seat).a1u_1[a];
     return compareValues(tmp, tmp$ret$2);
   };
 }
@@ -9231,7 +9751,7 @@ function ScrimScheduler$ScrimScheduler$improve$lambda_0($row, $session, $choice)
 var Briefing$Companion$instance;
 var Briefing$static_init_state;
 function Briefing$isEstablished($this, seat) {
-  return $this.s22_1.q1s(seat.v1t_1).i4() >= 40;
+  return $this.s23_1.q1s(seat.v1t_1).i4() >= 40;
 }
 function Briefing$dayOf($this, request, replayed) {
   var tmp1_elvis_lhs = replayed == null ? null : replayed.d1t_1;
@@ -9239,7 +9759,7 @@ function Briefing$dayOf($this, request, replayed) {
   if (tmp1_elvis_lhs == null) {
     var tmp0 = request.day;
     // Inline function 'kotlin.comparisons.maxOf' call
-    var b = last($this.q22_1.x1v_1).d1t_1;
+    var b = last($this.q23_1.x1v_1).d1t_1;
     tmp = Math.max(tmp0, b);
   } else {
     tmp = tmp1_elvis_lhs;
@@ -9248,8 +9768,8 @@ function Briefing$dayOf($this, request, replayed) {
 }
 function Briefing$openingOf($this, request, replayed) {
   var tmp1_elvis_lhs = replayed == null ? null : replayed.c1t_1;
-  Briefing$advanceTo($this, tmp1_elvis_lhs == null ? $this.q22_1.x1v_1.i4() : tmp1_elvis_lhs);
-  var tmp = $this.s22_1;
+  Briefing$advanceTo($this, tmp1_elvis_lhs == null ? $this.q23_1.x1v_1.i4() : tmp1_elvis_lhs);
+  var tmp = $this.s23_1;
   var tmp_0 = Briefing$dayOf($this, request, replayed);
   var tmp_1 = toList_2(request.teams);
   // Inline function 'kotlin.collections.map' call
@@ -9308,9 +9828,9 @@ function Briefing$resumed($this, matchup, entered) {
 }
 function Briefing$nextGame($this, exposure) {
   var planner = new NextGamePlanner(exposure);
-  var tmp = exposure.q1z_1.p1u_1.l1u();
+  var tmp = exposure.q20_1.p1u_1.l1u();
   // Inline function 'kotlin.collections.mapIndexed' call
-  var this_0 = exposure.q1z_1.q1u_1;
+  var this_0 = exposure.q20_1.q1u_1;
   // Inline function 'kotlin.collections.mapIndexedTo' call
   var destination = ArrayList.e4(collectionSizeOrDefault(this_0, 10));
   var index = 0;
@@ -9321,13 +9841,13 @@ function Briefing$nextGame($this, exposure) {
     index = _unary__edvuaz + 1 | 0;
     var index_0 = checkIndexOverflow(_unary__edvuaz);
     // Inline function 'kotlin.collections.map' call
-    var this_1 = planner.u20(index_0);
+    var this_1 = planner.u21(index_0);
     // Inline function 'kotlin.collections.mapTo' call
     var destination_0 = ArrayList.e4(collectionSizeOrDefault(this_1, 10));
     var _iterator__ex2g4s_0 = this_1.p3();
     while (_iterator__ex2g4s_0.q3()) {
       var item_0 = _iterator__ex2g4s_0.r3();
-      var tmp$ret$5 = new SpendView(item_0.g20_1, item.y1t_1[item_0.g20_1], item_0.h20_1, item_0.i20_1);
+      var tmp$ret$5 = new SpendView(item_0.g21_1, item.y1t_1[item_0.g21_1], item_0.h21_1, item_0.i21_1);
       destination_0.f4(tmp$ret$5);
     }
     // Inline function 'kotlin.collections.toTypedArray' call
@@ -9340,34 +9860,34 @@ function Briefing$nextGame($this, exposure) {
 }
 function Briefing$banViews($this, roster, planner, exposure) {
   // Inline function 'kotlin.collections.map' call
-  var this_0 = planner.v20(roster, 6);
+  var this_0 = planner.v21(roster, 6);
   // Inline function 'kotlin.collections.mapTo' call
   var destination = ArrayList.e4(collectionSizeOrDefault(this_0, 10));
   var _iterator__ex2g4s = this_0.p3();
   while (_iterator__ex2g4s.q3()) {
     var item = _iterator__ex2g4s.r3();
-    var seat = exposure.v1z(item.j20_1);
-    var tmp$ret$2 = new BanView(seat.v1t_1, seat.w1t_1, item.k20_1, item.l20_1, item.m20_1);
+    var seat = exposure.v20(item.j21_1);
+    var tmp$ret$2 = new BanView(seat.v1t_1, seat.w1t_1, item.k21_1, item.l21_1, item.m21_1);
     destination.f4(tmp$ret$2);
   }
   // Inline function 'kotlin.collections.toTypedArray' call
   return copyToArray(destination);
 }
 function Briefing$advanceTo($this, index) {
-  if (index < $this.t22_1) {
-    $this.s22_1 = Ledger.j1s($this.q22_1.w1v_1);
-    $this.t22_1 = 0;
+  if (index < $this.t23_1) {
+    $this.s23_1 = Ledger.j1s($this.q23_1.w1v_1);
+    $this.t23_1 = 0;
   }
-  while ($this.t22_1 < index) {
-    var tmp = $this.s22_1;
-    var _unary__edvuaz = $this.t22_1;
-    $this.t22_1 = _unary__edvuaz + 1 | 0;
-    tmp.b1t($this.q22_1.x1v_1.j4(_unary__edvuaz));
-    var tmp_0 = $this.t22_1;
-    var tmp0_safe_receiver = $this.r22_1;
-    if (tmp_0 === (tmp0_safe_receiver == null ? null : tmp0_safe_receiver.r1y_1)) {
-      var tmp0 = $this.r22_1.u1y_1;
-      var tmp2_forEach_receiver = $this.s22_1;
+  while ($this.t23_1 < index) {
+    var tmp = $this.s23_1;
+    var _unary__edvuaz = $this.t23_1;
+    $this.t23_1 = _unary__edvuaz + 1 | 0;
+    tmp.b1t($this.q23_1.x1v_1.j4(_unary__edvuaz));
+    var tmp_0 = $this.t23_1;
+    var tmp0_safe_receiver = $this.r23_1;
+    if (tmp_0 === (tmp0_safe_receiver == null ? null : tmp0_safe_receiver.q1z_1)) {
+      var tmp0 = $this.r23_1.t1z_1;
+      var tmp2_forEach_receiver = $this.s23_1;
       // Inline function 'kotlin.collections.forEach' call
       var _iterator__ex2g4s = tmp0.p3();
       while (_iterator__ex2g4s.q3()) {
@@ -9452,7 +9972,7 @@ function Briefing$sideView($this, side, offset, exposure, day, checkIns) {
     var _unary__edvuaz = index;
     index = _unary__edvuaz + 1 | 0;
     var role = checkIndexOverflow(_unary__edvuaz);
-    var tmp$ret$2 = Briefing$seatView($this, item, exposure.w1z(offset + role | 0), exposure, day, checkIns);
+    var tmp$ret$2 = Briefing$seatView($this, item, exposure.w20(offset + role | 0), exposure, day, checkIns);
     destination.f4(tmp$ret$2);
   }
   // Inline function 'kotlin.collections.toTypedArray' call
@@ -9469,7 +9989,7 @@ function Briefing$sideView($this, side, offset, exposure, day, checkIns) {
   return new SideView(side.g1u_1, tmp, tmp$ret$6);
 }
 function Briefing$seatView($this, seat, outlook, exposure, day, checkIns) {
-  var history = $this.s22_1.q1s(seat.v1t_1);
+  var history = $this.s23_1.q1s(seat.v1t_1);
   // Inline function 'kotlin.collections.groupingBy' call
   // Inline function 'kotlin.collections.fold' call
   // Inline function 'kotlin.collections.aggregate' call
@@ -9491,7 +10011,7 @@ function Briefing$seatView($this, seat, outlook, exposure, day, checkIns) {
     destination.e6(key, value);
   }
   var lastPlayed = destination;
-  var stage = $this.s22_1.p1s(seat.v1t_1);
+  var stage = $this.s23_1.p1s(seat.v1t_1);
   // Inline function 'kotlin.collections.filter' call
   var tmp0_1 = get_indices(seat.a1u_1);
   // Inline function 'kotlin.collections.filterTo' call
@@ -9541,7 +10061,7 @@ function Briefing$seatView($this, seat, outlook, exposure, day, checkIns) {
   var listed = destination_0;
   var tmp_1 = history.i4();
   var tmp_2 = toTypedArray(outlook.y1u_1);
-  var tmp_3 = exposure.x1z(outlook);
+  var tmp_3 = exposure.x20(outlook);
   // Inline function 'kotlin.collections.map' call
   // Inline function 'kotlin.collections.mapTo' call
   var destination_1 = ArrayList.e4(collectionSizeOrDefault(listed, 10));
@@ -9595,7 +10115,7 @@ function Briefing$seatView($this, seat, outlook, exposure, day, checkIns) {
       tmp_12[tmp_13] = outlook.a1v_1.j4(tmp_13)[item];
       tmp_11 = tmp_11 + 1 | 0;
     }
-    var tmp$ret$17 = new ChampionOutlook(item, tmp_4, tmp_5, tmp_7, tmp_9, tmp_12, exposure.z1z(outlook, item));
+    var tmp$ret$17 = new ChampionOutlook(item, tmp_4, tmp_5, tmp_7, tmp_9, tmp_12, exposure.z20(outlook, item));
     destination_1.f4(tmp$ret$17);
   }
   // Inline function 'kotlin.collections.sortedByDescending' call
@@ -9608,8 +10128,8 @@ function Briefing$seatView($this, seat, outlook, exposure, day, checkIns) {
   return new SeatView(seat.v1t_1, seat.w1t_1, tmp_1, tmp_2, tmp_3, tmp$ret$31);
 }
 function Briefing$stepView($this, choice, exposure, day) {
-  var seat = exposure.v1z(choice.w20_1);
-  var _destruct__k2r9zo = $this.s22_1.s1s(seat.v1t_1, seat.w1t_1, day).d1r(choice.x20_1);
+  var seat = exposure.v20(choice.w21_1);
+  var _destruct__k2r9zo = $this.s23_1.s1s(seat.v1t_1, seat.w1t_1, day).d1r(choice.x21_1);
   // Inline function 'kotlin.collections.component1' call
   var worldwide = _destruct__k2r9zo.j4(0);
   // Inline function 'kotlin.collections.component2' call
@@ -9618,41 +10138,41 @@ function Briefing$stepView($this, choice, exposure, day) {
   var recent = _destruct__k2r9zo.j4(2);
   // Inline function 'kotlin.collections.component4' call
   var habit = _destruct__k2r9zo.j4(3);
-  return new PracticeStep(seat.v1t_1, seat.w1t_1, choice.x20_1, seat.y1t_1[choice.x20_1], choice.y20_1, choice.z20_1, choice.a21_1, toTypedArray(choice.b21_1), toTypedArray(choice.c21_1), new SourcesView(worldwide, region, recent, habit));
+  return new PracticeStep(seat.v1t_1, seat.w1t_1, choice.x21_1, seat.y1t_1[choice.x21_1], choice.y21_1, choice.z21_1, choice.a22_1, toTypedArray(choice.b22_1), toTypedArray(choice.c22_1), new SourcesView(worldwide, region, recent, habit));
 }
 function Briefing$scrimView($this, scrim) {
   // Inline function 'kotlin.collections.map' call
-  var this_0 = scrim.g22_1;
+  var this_0 = scrim.g23_1;
   // Inline function 'kotlin.collections.mapTo' call
   var destination = ArrayList.e4(collectionSizeOrDefault(this_0, 10));
   var _iterator__ex2g4s = this_0.p3();
   while (_iterator__ex2g4s.q3()) {
     var item = _iterator__ex2g4s.r3();
-    var tmp$ret$2 = item.e22_1;
+    var tmp$ret$2 = item.e23_1;
     destination.f4(tmp$ret$2);
   }
   // Inline function 'kotlin.collections.toTypedArray' call
   var tmp = copyToArray(destination);
   // Inline function 'kotlin.collections.map' call
-  var this_1 = scrim.g22_1;
+  var this_1 = scrim.g23_1;
   // Inline function 'kotlin.collections.mapTo' call
   var destination_0 = ArrayList.e4(collectionSizeOrDefault(this_1, 10));
   var _iterator__ex2g4s_0 = this_1.p3();
   while (_iterator__ex2g4s_0.q3()) {
     var item_0 = _iterator__ex2g4s_0.r3();
-    var tmp$ret$6 = item_0.f22_1;
+    var tmp$ret$6 = item_0.f23_1;
     destination_0.f4(tmp$ret$6);
   }
   // Inline function 'kotlin.collections.toTypedArray' call
   var tmp_0 = copyToArray(destination_0);
   // Inline function 'kotlin.collections.toTypedArray' call
-  var this_2 = toList_3(scrim.h22_1);
+  var this_2 = toList_3(scrim.h23_1);
   var tmp$ret$8 = copyToArray(this_2);
-  return new ScrimView(tmp, tmp_0, tmp$ret$8, $this.s22_1.v1r_1.w1u(scrim.h22_1.dj_1, scrim.h22_1.ej_1));
+  return new ScrimView(tmp, tmp_0, tmp$ret$8, $this.s23_1.v1r_1.w1u(scrim.h23_1.dj_1, scrim.h23_1.ej_1));
 }
 function Briefing$recentPicks($this, seat, day) {
   // Inline function 'kotlin.collections.filter' call
-  var tmp0 = $this.s22_1.q1s(seat.v1t_1);
+  var tmp0 = $this.s23_1.q1s(seat.v1t_1);
   // Inline function 'kotlin.collections.filterTo' call
   var destination = ArrayList.k4();
   var _iterator__ex2g4s = tmp0.p3();
@@ -9716,7 +10236,7 @@ function Briefing$playedGames($this, series, matchup, exposure) {
           tmp = null;
         } else {
           // Inline function 'kotlin.let' call
-          tmp = exposure.w1z(seat.si_1).z1u_1.j4(number);
+          tmp = exposure.w20(seat.si_1).z1u_1.j4(number);
         }
         var chances = tmp;
         var tmp_0;
@@ -9739,7 +10259,7 @@ function Briefing$playedGames($this, series, matchup, exposure) {
         var tmp2_safe_receiver = tmp_0;
         var tmp3_elvis_lhs = tmp2_safe_receiver == null ? null : tmp2_safe_receiver + 1 | 0;
         var rank = tmp3_elvis_lhs == null ? -1 : tmp3_elvis_lhs;
-        var tmp$ret$11 = new DraftedPick(item_0, role, champion, $this.s22_1.p1s(item_0)[champion], rank);
+        var tmp$ret$11 = new DraftedPick(item_0, role, champion, $this.s23_1.p1s(item_0)[champion], rank);
         destination_2.f4(tmp$ret$11);
       }
       var list = destination_2;
@@ -9842,54 +10362,89 @@ function directoryOf(archive, season) {
       }
     }
   }
+  // Inline function 'kotlin.collections.associateBy' call
+  var this_0 = season.u1z_1;
+  var capacity = coerceAtLeast(mapCapacity(collectionSizeOrDefault(this_0, 10)), 16);
+  // Inline function 'kotlin.collections.associateByTo' call
+  var destination_0 = LinkedHashMap.uc(capacity);
+  var _iterator__ex2g4s_4 = this_0.p3();
+  while (_iterator__ex2g4s_4.q3()) {
+    var element_3 = _iterator__ex2g4s_4.r3();
+    var tmp$ret$19 = element_3.m1x_1;
+    destination_0.e6(tmp$ret$19, element_3);
+  }
+  var ownTeams = destination_0;
+  // Inline function 'kotlin.collections.flatMap' call
+  var tmp0_0 = season.u1z_1;
+  // Inline function 'kotlin.collections.flatMapTo' call
+  var destination_1 = ArrayList.k4();
+  var _iterator__ex2g4s_5 = tmp0_0.p3();
+  while (_iterator__ex2g4s_5.q3()) {
+    var element_4 = _iterator__ex2g4s_5.r3();
+    var list_0 = element_4.l1y().b6();
+    addAll(destination_1, list_0);
+  }
+  // Inline function 'kotlin.collections.associate' call
+  var capacity_0 = coerceAtLeast(mapCapacity(collectionSizeOrDefault(destination_1, 10)), 16);
+  // Inline function 'kotlin.collections.associateTo' call
+  var destination_2 = LinkedHashMap.uc(capacity_0);
+  var _iterator__ex2g4s_6 = destination_1.p3();
+  while (_iterator__ex2g4s_6.q3()) {
+    var element_5 = _iterator__ex2g4s_6.r3();
+    // Inline function 'kotlin.collections.plusAssign' call
+    var pair = to(element_5.u5(), element_5.v5());
+    destination_2.e6(pair.dj_1, pair.ej_1);
+  }
+  var ownPlayers = destination_2;
+  var playerName = directoryOf$lambda(ownPlayers, archive);
   // Inline function 'kotlin.collections.filterKeys' call
-  var this_0 = season.s1y_1;
+  var this_1 = season.r1z_1;
   var result = LinkedHashMap.s7();
   // Inline function 'kotlin.collections.iterator' call
-  var _iterator__ex2g4s_4 = this_0.b6().p3();
-  while (_iterator__ex2g4s_4.q3()) {
-    var entry = _iterator__ex2g4s_4.r3();
+  var _iterator__ex2g4s_7 = this_1.b6().p3();
+  while (_iterator__ex2g4s_7.q3()) {
+    var entry = _iterator__ex2g4s_7.r3();
     var it = entry.u5();
     var tmp0_safe_receiver_0 = lastByTeam.y5(it);
     var tmp1_elvis_lhs_0 = tmp0_safe_receiver_0 == null ? null : tmp0_safe_receiver_0.d1t_1;
-    if ((tmp1_elvis_lhs_0 == null ? 0.0 : tmp1_elvis_lhs_0) < season.q1y_1) {
+    if ((tmp1_elvis_lhs_0 == null ? 0.0 : tmp1_elvis_lhs_0) < season.p1z_1) {
       result.e6(entry.u5(), entry.v5());
     }
   }
   var signed = result;
   // Inline function 'kotlin.collections.groupingBy' call
-  var this_1 = season.u1y_1;
+  var this_2 = season.t1z_1;
   // Inline function 'kotlin.collections.fold' call
   // Inline function 'kotlin.collections.aggregate' call
-  var tmp0_0 = new directoryOf$$inlined$groupingBy$1(this_1);
+  var tmp0_1 = new directoryOf$$inlined$groupingBy$1(this_2);
   // Inline function 'kotlin.collections.mutableMapOf' call
   // Inline function 'kotlin.collections.aggregateTo' call
-  var destination_0 = LinkedHashMap.s7();
+  var destination_3 = LinkedHashMap.s7();
   // Inline function 'kotlin.collections.iterator' call
-  var _iterator__ex2g4s_5 = tmp0_0.t7();
-  while (_iterator__ex2g4s_5.q3()) {
-    var e = _iterator__ex2g4s_5.r3();
-    var key = tmp0_0.u7(e);
-    var accumulator = destination_0.y5(key);
+  var _iterator__ex2g4s_8 = tmp0_1.t7();
+  while (_iterator__ex2g4s_8.q3()) {
+    var e = _iterator__ex2g4s_8.r3();
+    var key = tmp0_1.u7(e);
+    var accumulator = destination_3.y5(key);
     // Inline function 'kotlin.collections.set' call
-    var value_1 = (accumulator == null && !destination_0.w5(key) ? 0 : accumulator) + e.z1s_1 | 0;
-    destination_0.e6(key, value_1);
+    var value_1 = (accumulator == null && !destination_3.w5(key) ? 0 : accumulator) + e.z1s_1 | 0;
+    destination_3.e6(key, value_1);
   }
-  var priorGames = destination_0;
+  var priorGames = destination_3;
   // Inline function 'kotlin.collections.forEach' call
   // Inline function 'kotlin.collections.iterator' call
-  var _iterator__ex2g4s_6 = signed.b6().p3();
-  while (_iterator__ex2g4s_6.q3()) {
-    var element_3 = _iterator__ex2g4s_6.r3();
+  var _iterator__ex2g4s_9 = signed.b6().p3();
+  while (_iterator__ex2g4s_9.q3()) {
+    var element_6 = _iterator__ex2g4s_9.r3();
     // Inline function 'kotlin.collections.component1' call
-    var team = element_3.u5();
+    var team = element_6.u5();
     // Inline function 'kotlin.collections.component2' call
-    var five = element_3.v5();
+    var five = element_6.v5();
     // Inline function 'kotlin.collections.forEachIndexed' call
     var index_0 = 0;
-    var _iterator__ex2g4s_7 = five.p3();
-    while (_iterator__ex2g4s_7.q3()) {
-      var item_0 = _iterator__ex2g4s_7.r3();
+    var _iterator__ex2g4s_10 = five.p3();
+    while (_iterator__ex2g4s_10.q3()) {
+      var item_0 = _iterator__ex2g4s_10.r3();
       var _unary__edvuaz_0 = index_0;
       index_0 = _unary__edvuaz_0 + 1 | 0;
       var role_0 = checkIndexOverflow(_unary__edvuaz_0);
@@ -9898,7 +10453,7 @@ function directoryOf(archive, season) {
       var tmp = tmp1_elvis_lhs_1 == null ? 0 : tmp1_elvis_lhs_1;
       var tmp2_elvis_lhs = priorGames.y5(item_0);
       var games_0 = tmp + (tmp2_elvis_lhs == null ? 0 : tmp2_elvis_lhs) | 0;
-      var tmp_0 = displayName(archive.w1v_1.l1s_1.j4(item_0));
+      var tmp_0 = playerName(item_0);
       var tmp4_elvis_lhs = before == null ? null : before.lastDay;
       // Inline function 'kotlin.collections.set' call
       var value_2 = new PlayerView(item_0, tmp_0, role_0, team, games_0, tmp4_elvis_lhs == null ? 0.0 : tmp4_elvis_lhs);
@@ -9906,108 +10461,114 @@ function directoryOf(archive, season) {
     }
   }
   // Inline function 'kotlin.collections.map' call
-  var this_2 = plus_0(lastByTeam.z5(), signed.z5());
+  var this_3 = plus_1(lastByTeam.z5(), signed.z5());
   // Inline function 'kotlin.collections.mapTo' call
-  var destination_1 = ArrayList.e4(collectionSizeOrDefault(this_2, 10));
-  var _iterator__ex2g4s_8 = this_2.p3();
-  while (_iterator__ex2g4s_8.q3()) {
-    var item_1 = _iterator__ex2g4s_8.r3();
+  var destination_4 = ArrayList.e4(collectionSizeOrDefault(this_3, 10));
+  var _iterator__ex2g4s_11 = this_3.p3();
+  while (_iterator__ex2g4s_11.q3()) {
+    var item_1 = _iterator__ex2g4s_11.r3();
     var last_0 = lastByTeam.y5(item_1);
     var tmp0_elvis_lhs_0 = signed.y5(item_1);
     var lineup = tmp0_elvis_lhs_0 == null ? last(ensureNotNull(last_0).g1t_1).t1v(item_1).m1t_1 : tmp0_elvis_lhs_0;
-    var tmp_1 = archive.w1v_1.m1s_1.j4(item_1);
-    var tmp2_elvis_lhs_0 = last_0 == null ? null : last_0.d1t_1;
-    var tmp_2 = tmp2_elvis_lhs_0 == null ? 0.0 : tmp2_elvis_lhs_0;
+    var tmp1_safe_receiver = ownTeams.y5(item_1);
+    var tmp2_elvis_lhs_0 = tmp1_safe_receiver == null ? null : tmp1_safe_receiver.n1x_1;
+    var tmp_1 = tmp2_elvis_lhs_0 == null ? archive.w1v_1.m1s_1.j4(item_1) : tmp2_elvis_lhs_0;
+    var tmp4_elvis_lhs_0 = last_0 == null ? null : last_0.d1t_1;
+    var tmp_2 = tmp4_elvis_lhs_0 == null ? 0.0 : tmp4_elvis_lhs_0;
     // Inline function 'kotlin.collections.toTypedArray' call
     var tmp_3 = copyToArray(lineup);
-    var tmp3_elvis_lhs = gamesByTeam.y5(item_1);
-    var tmp_4 = tmp3_elvis_lhs == null ? 0 : tmp3_elvis_lhs;
+    var tmp5_elvis_lhs = gamesByTeam.y5(item_1);
+    var tmp_4 = tmp5_elvis_lhs == null ? 0 : tmp5_elvis_lhs;
     var tmp_5;
     // Inline function 'kotlin.collections.contains' call
     // Inline function 'kotlin.collections.containsKey' call
     if ((isInterface(signed, KtMap) ? signed : THROW_CCE()).w5(item_1)) {
       tmp_5 = true;
     } else {
-      tmp_5 = ensureNotNull(last_0).d1t_1 >= season.q1y_1;
+      tmp_5 = ensureNotNull(last_0).d1t_1 >= season.p1z_1;
     }
-    var tmp$ret$39 = new TeamView(item_1, tmp_1, tmp_2, tmp_3, tmp_4, tmp_5);
-    destination_1.f4(tmp$ret$39);
+    var tmp_6 = tmp_5;
+    // Inline function 'kotlin.collections.contains' call
+    // Inline function 'kotlin.collections.containsKey' call
+    var tmp$ret$53 = (isInterface(ownTeams, KtMap) ? ownTeams : THROW_CCE()).w5(item_1);
+    var tmp$ret$49 = new TeamView(item_1, tmp_1, tmp_2, tmp_3, tmp_4, tmp_6, tmp$ret$53);
+    destination_4.f4(tmp$ret$49);
   }
-  var teams = destination_1;
+  var teams = destination_4;
   // Inline function 'kotlin.collections.toTypedArray' call
-  var this_3 = archive.w1v_1.k1s_1;
-  var tmp_6 = copyToArray(this_3);
-  // Inline function 'kotlin.collections.toTypedArray' call
-  var this_4 = archive.w1v_1.n1s_1;
+  var this_4 = archive.w1v_1.k1s_1;
   var tmp_7 = copyToArray(this_4);
+  // Inline function 'kotlin.collections.toTypedArray' call
+  var this_5 = archive.w1v_1.n1s_1;
+  var tmp_8 = copyToArray(this_5);
   // Inline function 'kotlin.collections.sortedByDescending' call
   // Inline function 'kotlin.comparisons.compareByDescending' call
-  var tmp_8 = directoryOf$lambda;
-  var tmp$ret$46 = new sam$kotlin_Comparator$0(tmp_8);
+  var tmp_9 = directoryOf$lambda_0;
+  var tmp$ret$58 = new sam$kotlin_Comparator$0(tmp_9);
   // Inline function 'kotlin.collections.toTypedArray' call
-  var this_5 = sortedWith(teams, tmp$ret$46);
-  var tmp_9 = copyToArray(this_5);
+  var this_6 = sortedWith(teams, tmp$ret$58);
+  var tmp_10 = copyToArray(this_6);
   // Inline function 'kotlin.collections.sortedByDescending' call
-  var this_6 = players.a6();
+  var this_7 = players.a6();
   // Inline function 'kotlin.comparisons.compareByDescending' call
-  var tmp_10 = directoryOf$lambda_0;
-  var tmp$ret$49 = new sam$kotlin_Comparator$0(tmp_10);
+  var tmp_11 = directoryOf$lambda_1;
+  var tmp$ret$61 = new sam$kotlin_Comparator$0(tmp_11);
   // Inline function 'kotlin.collections.toTypedArray' call
-  var this_7 = sortedWith(this_6, tmp$ret$49);
-  var tmp_11 = copyToArray(this_7);
+  var this_8 = sortedWith(this_7, tmp$ret$61);
+  var tmp_12 = copyToArray(this_8);
   // Inline function 'kotlin.collections.filter' call
-  var tmp0_1 = archive.x1v_1;
+  var tmp0_2 = archive.x1v_1;
   // Inline function 'kotlin.collections.filterTo' call
-  var destination_2 = ArrayList.k4();
-  var _iterator__ex2g4s_9 = tmp0_1.p3();
-  while (_iterator__ex2g4s_9.q3()) {
-    var element_4 = _iterator__ex2g4s_9.r3();
-    if (element_4.f1t_1 >= 3) {
-      destination_2.f4(element_4);
-    }
-  }
-  // Inline function 'kotlin.collections.map' call
-  // Inline function 'kotlin.collections.mapTo' call
-  var destination_3 = ArrayList.e4(collectionSizeOrDefault(destination_2, 10));
-  var _iterator__ex2g4s_10 = destination_2.p3();
-  while (_iterator__ex2g4s_10.q3()) {
-    var item_2 = _iterator__ex2g4s_10.r3();
-    var tmp$ret$56 = seriesView(item_2);
-    destination_3.f4(tmp$ret$56);
-  }
-  // Inline function 'kotlin.collections.toTypedArray' call
-  var tmp_12 = copyToArray(destination_3);
-  // Inline function 'kotlin.collections.filter' call
-  var tmp0_2 = season.t1y_1;
-  // Inline function 'kotlin.collections.filterTo' call
-  var destination_4 = ArrayList.k4();
-  var _iterator__ex2g4s_11 = tmp0_2.p3();
-  while (_iterator__ex2g4s_11.q3()) {
-    var element_5 = _iterator__ex2g4s_11.r3();
-    if (!(first(element_5.p1y_1) === last(element_5.p1y_1))) {
-      destination_4.f4(element_5);
-    }
-  }
-  // Inline function 'kotlin.collections.map' call
-  // Inline function 'kotlin.collections.mapTo' call
-  var destination_5 = ArrayList.e4(collectionSizeOrDefault(destination_4, 10));
-  var _iterator__ex2g4s_12 = destination_4.p3();
+  var destination_5 = ArrayList.k4();
+  var _iterator__ex2g4s_12 = tmp0_2.p3();
   while (_iterator__ex2g4s_12.q3()) {
-    var item_3 = _iterator__ex2g4s_12.r3();
-    var tmp$ret$63 = fixtureView(item_3);
-    destination_5.f4(tmp$ret$63);
+    var element_7 = _iterator__ex2g4s_12.r3();
+    if (element_7.f1t_1 >= 3) {
+      destination_5.f4(element_7);
+    }
+  }
+  // Inline function 'kotlin.collections.map' call
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination_6 = ArrayList.e4(collectionSizeOrDefault(destination_5, 10));
+  var _iterator__ex2g4s_13 = destination_5.p3();
+  while (_iterator__ex2g4s_13.q3()) {
+    var item_2 = _iterator__ex2g4s_13.r3();
+    var tmp$ret$68 = seriesView(item_2);
+    destination_6.f4(tmp$ret$68);
   }
   // Inline function 'kotlin.collections.toTypedArray' call
-  var tmp_13 = copyToArray(destination_5);
+  var tmp_13 = copyToArray(destination_6);
+  // Inline function 'kotlin.collections.filter' call
+  var tmp0_3 = season.s1z_1;
+  // Inline function 'kotlin.collections.filterTo' call
+  var destination_7 = ArrayList.k4();
+  var _iterator__ex2g4s_14 = tmp0_3.p3();
+  while (_iterator__ex2g4s_14.q3()) {
+    var element_8 = _iterator__ex2g4s_14.r3();
+    if (!(first(element_8.o1z_1) === last(element_8.o1z_1))) {
+      destination_7.f4(element_8);
+    }
+  }
+  // Inline function 'kotlin.collections.map' call
+  // Inline function 'kotlin.collections.mapTo' call
+  var destination_8 = ArrayList.e4(collectionSizeOrDefault(destination_7, 10));
+  var _iterator__ex2g4s_15 = destination_7.p3();
+  while (_iterator__ex2g4s_15.q3()) {
+    var item_3 = _iterator__ex2g4s_15.r3();
+    var tmp$ret$75 = fixtureView(item_3);
+    destination_8.f4(tmp$ret$75);
+  }
+  // Inline function 'kotlin.collections.toTypedArray' call
+  var tmp_14 = copyToArray(destination_8);
   // Inline function 'kotlin.collections.sumOf' call
   var sum = 0;
-  var _iterator__ex2g4s_13 = archive.x1v_1.p3();
-  while (_iterator__ex2g4s_13.q3()) {
-    var element_6 = _iterator__ex2g4s_13.r3();
-    sum = sum + element_6.g1t_1.i4() | 0;
+  var _iterator__ex2g4s_16 = archive.x1v_1.p3();
+  while (_iterator__ex2g4s_16.q3()) {
+    var element_9 = _iterator__ex2g4s_16.r3();
+    sum = sum + element_9.g1t_1.i4() | 0;
   }
-  var tmp$ret$65 = sum;
-  return new DirectoryView(tmp_6, tmp_7, tmp_9, tmp_11, tmp_12, tmp_13, tmp$ret$65, season.q1y_1);
+  var tmp$ret$77 = sum;
+  return new DirectoryView(tmp_7, tmp_8, tmp_10, tmp_12, tmp_13, tmp_14, tmp$ret$77, season.p1z_1);
 }
 function seriesView(series) {
   // Inline function 'kotlin.collections.toTypedArray' call
@@ -10043,20 +10604,26 @@ function seriesView(series) {
 }
 function fixtureView(fixture) {
   // Inline function 'kotlin.collections.toTypedArray' call
-  var this_0 = fixture.p1y_1;
+  var this_0 = fixture.o1z_1;
   var tmp$ret$0 = copyToArray(this_0);
-  return new FixtureView(fixture.m1y_1, fixture.n1y_1, fixture.o1y_1, tmp$ret$0);
+  return new FixtureView(fixture.l1z_1, fixture.m1z_1, fixture.n1z_1, tmp$ret$0);
 }
 function displayName(name) {
   return substringBefore(name, ' (');
 }
-function directoryOf$lambda(a, b) {
+function directoryOf$lambda($ownPlayers, $archive) {
+  return (player) => {
+    var tmp0_elvis_lhs = $ownPlayers.y5(player);
+    return tmp0_elvis_lhs == null ? displayName($archive.w1v_1.l1s_1.j4(player)) : tmp0_elvis_lhs;
+  };
+}
+function directoryOf$lambda_0(a, b) {
   // Inline function 'kotlin.comparisons.compareValuesBy' call
   var tmp = b.lastDay;
   var tmp$ret$2 = a.lastDay;
   return compareValues(tmp, tmp$ret$2);
 }
-function directoryOf$lambda_0(a, b) {
+function directoryOf$lambda_1(a, b) {
   // Inline function 'kotlin.comparisons.compareValuesBy' call
   var tmp = b.games;
   var tmp$ret$2 = a.games;
@@ -10858,6 +11425,18 @@ initMetadataForClass(Archive, 'Archive');
 initMetadataForObject(ArchiveFormat, 'ArchiveFormat');
 initMetadataForCompanion(Library$Companion);
 initMetadataForClass(Library, 'Library');
+initMetadataForCompanion(ChampionCount$Companion);
+protoOf(ChampionCount$$serializer).o11 = typeParametersSerializers;
+initMetadataForObject(ChampionCount$$serializer, '$serializer', VOID, VOID, [GeneratedSerializer]);
+initMetadataForClass(ChampionCount, 'ChampionCount', VOID, VOID, VOID, VOID, VOID, {0: ChampionCount$$serializer$getInstance});
+initMetadataForCompanion(OwnPlayer$Companion);
+protoOf(OwnPlayer$$serializer).o11 = typeParametersSerializers;
+initMetadataForObject(OwnPlayer$$serializer, '$serializer', VOID, VOID, [GeneratedSerializer]);
+initMetadataForClass(OwnPlayer, 'OwnPlayer', VOID, VOID, VOID, VOID, VOID, {0: OwnPlayer$$serializer$getInstance});
+initMetadataForCompanion(OwnTeam$Companion);
+protoOf(OwnTeam$$serializer).o11 = typeParametersSerializers;
+initMetadataForObject(OwnTeam$$serializer, '$serializer', VOID, VOID, [GeneratedSerializer]);
+initMetadataForClass(OwnTeam, 'OwnTeam', VOID, VOID, VOID, VOID, VOID, {0: OwnTeam$$serializer$getInstance});
 initMetadataForClass(NameIndex, 'NameIndex');
 initMetadataForClass(Packer$sam$kotlin_Comparator$0, 'sam$kotlin_Comparator$0', VOID, VOID, [Comparator, FunctionAdapter]);
 initMetadataForClass(Packer, 'Packer', Packer);
@@ -11042,6 +11621,9 @@ Pairings$static_init_state = 1;
 properties_initialized_Simulation_kt_rlustl = 1;
 Catalog$static_init_state = 1;
 Library$static_init_state = 1;
+ChampionCount$Companion$instance = new ChampionCount$Companion();
+OwnPlayer$static_init_state = 1;
+OwnTeam$static_init_state = 1;
 GameRecord$Companion$instance = new GameRecord$Companion();
 FixtureRecord$Companion$instance = new FixtureRecord$Companion();
 SeasonRecord$static_init_state = 1;

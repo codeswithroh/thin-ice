@@ -137,3 +137,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.replay {
+  justify-self: start;
+}

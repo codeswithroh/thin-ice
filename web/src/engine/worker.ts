@@ -9,6 +9,7 @@ export type Call = { id: number } & (
   | { kind: 'brief'; request: BriefRequest }
   | { kind: 'forecast'; request: BriefRequest }
   | { kind: 'challenge'; request: ChallengeRequest }
+  | { kind: 'field'; teams: string }
   | { kind: 'update'; games: string; fixtures: string }
 )
 export type Reply = { id: number; result: DirectoryView | BriefView | ForecastView | ChallengeView } | { id: number; error: string }
@@ -33,6 +34,9 @@ const run = (ready: ThinIce, call: Call) => {
       return JSON.parse(ready.forecastJson(JSON.stringify(call.request)))
     case 'challenge':
       return JSON.parse(ready.challengeJson(JSON.stringify(call.request)))
+    case 'field':
+      ready.field(call.teams)
+      return readDirectory(ready)
     case 'update':
       ready.update(call.games, call.fixtures)
       return readDirectory(ready)

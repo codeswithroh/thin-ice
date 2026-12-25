@@ -7,6 +7,7 @@ export declare class ThinIce {
     forecastJson(requestJson: string): string;
     challengeJson(requestJson: string): string;
     update(gamesJson: string, fixturesJson: string): void;
+    field(teamsJson: string): void;
 }
 export declare namespace ThinIce {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */
@@ -259,13 +260,14 @@ export declare namespace BriefView {
     }
 }
 export declare class TeamView {
-    constructor(id: number, name: string, lastDay: number, players: Array<number>, games: number, current: boolean);
+    constructor(id: number, name: string, lastDay: number, players: Array<number>, games: number, current: boolean, own: boolean);
     get id(): number;
     get name(): string;
     get lastDay(): number;
     get players(): Array<number>;
     get games(): number;
     get current(): boolean;
+    get own(): boolean;
 }
 export declare namespace TeamView {
     /** @deprecated $metadata$ is used for internal purposes, please don't use it in your code, because it can be removed at any moment */

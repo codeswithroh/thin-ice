@@ -19,19 +19,30 @@ fun directoryOf(archive: Archive, season: Season): DirectoryView {
             }
         }
     }
+    val ownTeams = season.own.associateBy { it.id }
+    val ownPlayers = season.own.flatMap { it.playerNames().entries }.associate { it.key to it.value }
+    val playerName = { player: Int -> ownPlayers[player] ?: displayName(archive.catalog.players[player]) }
     val signed = season.rosters.filterKeys { (lastByTeam[it]?.day ?: 0.0) < season.asOf }
     val priorGames = season.priors.groupingBy { it.player }.fold(0) { total, prior -> total + prior.games }
     signed.forEach { [team, five] ->
         five.forEachIndexed { role, player ->
             val before = players[player]
             val games = (before?.games ?: 0) + (priorGames[player] ?: 0)
-            players[player] = PlayerView(player, displayName(archive.catalog.players[player]), role, team, games, before?.lastDay ?: 0.0)
+            players[player] = PlayerView(player, playerName(player), role, team, games, before?.lastDay ?: 0.0)
         }
     }
     val teams = (lastByTeam.keys + signed.keys).map { team ->
         val last = lastByTeam[team]
         val lineup = signed[team] ?: last!!.games.last().lineupOf(team).players
-        TeamView(team, archive.catalog.teams[team], last?.day ?: 0.0, lineup.toTypedArray(), gamesByTeam[team] ?: 0, team in signed || last!!.day >= season.asOf)
+        TeamView(
+            id = team,
+            name = ownTeams[team]?.name ?: archive.catalog.teams[team],
+            lastDay = last?.day ?: 0.0,
+            players = lineup.toTypedArray(),
+            games = gamesByTeam[team] ?: 0,
+            current = team in signed || last!!.day >= season.asOf,
+            own = team in ownTeams,
+        )
     }
     return DirectoryView(
         champions = archive.catalog.champions.toTypedArray(),

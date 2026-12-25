@@ -71,3 +71,8 @@
 .outline:hover {
   color: var(--sand-light);
 }
+
+.button:disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}

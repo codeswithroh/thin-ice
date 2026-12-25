@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { readScrimSheet, writeScrimSheet } from './scrimSheet'
+import { readScrimSheet, readTeamSheet, writeScrimSheet } from './scrimSheet'
 
 const player = (id: number, name: string, lastDay: number) => ({ id, name, lastDay, role: 0, team: 0, games: 50 })
 const roster = {
@@ -32,5 +32,12 @@ describe('scrim sheets', () => {
     const entries = [{ player: 3, champion: 1, games: 6 }]
     const names = { player: () => 'Blaber', champion: () => "K'Sante", team: () => '' }
     expect(read(writeScrimSheet(entries, names)).entries).toEqual(entries)
+  })
+
+  it('builds a team from its first five names', () => {
+    const { players, skipped } = readTeamSheet('player,champion,games\nAna,Wukong,9\nBo,ksante,3\nANA,J4,2\nCy,Wukong,1\nDee,Wukong,1\nEli,Wukong,1\nFay,Wukong,1', roster.champions)
+    expect(players.map(({ name }) => name)).toEqual(['Ana', 'Bo', 'Cy', 'Dee', 'Eli'])
+    expect(players[0].champions).toEqual([{ champion: 0, games: 9 }, { champion: 2, games: 2 }])
+    expect(skipped).toHaveLength(1)
   })
 })

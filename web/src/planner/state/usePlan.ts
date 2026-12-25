@@ -2,6 +2,7 @@ import type { SeriesView } from '@engine'
 import { useCallback, useMemo } from 'react'
 import { useLocation, useSearch } from 'wouter'
 import type { IndexedDirectory } from '@/engine/names'
+import { describeTeams } from '@/lib/ownTeams'
 import { nextFixture } from '@/lib/season'
 import { isDecided, readGames, writeGames, type GameEntry } from './entries'
 
@@ -54,12 +55,14 @@ export const readPlan = (search: string, { directory, teams }: IndexedDirectory)
   const series = integer(params.get('series'), PLANNING_AHEAD)
   const replay = directory.series.find(({ index, teams: sides }) => index === series && sides.includes(team))
   const upcoming = nextFixture(directory, team)
-  const opponent = replay?.teams.find((id) => id !== team) ?? integer(params.get('against'), upcoming?.teams.find((id) => id !== team) ?? usualOpponent(directory.series, team) ?? home)
+  const wanted = integer(params.get('against'), PLANNING_AHEAD)
+  const usual = upcoming?.teams.find((id) => id !== team) ?? usualOpponent(directory.series, team) ?? home
+  const opponent = replay?.teams.find((id) => id !== team) ?? (teams.has(wanted) ? wanted : usual)
   const usualLength = nextFixture(directory, team, opponent)?.bestOf ?? 5
   const bestOf = replay?.bestOf ?? (integer(params.get('bo'), usualLength) === 3 ? 3 : 5)
   return {
     team,
-    against: teams.has(opponent) ? opponent : home,
+    against: opponent,
     bestOf,
     series: replay ? series : PLANNING_AHEAD,
     blocks: Math.min(MAX_BLOCKS, Math.max(1, integer(params.get('blocks'), 6))),
@@ -71,6 +74,7 @@ export const readPlan = (search: string, { directory, teams }: IndexedDirectory)
 
 export const writePlan = ({ team, against, bestOf, series, blocks, view, swaps, games }: Plan) => {
   const params = new URLSearchParams({ team: String(team), against: String(against), bo: String(bestOf), blocks: String(blocks), view })
+  describeTeams(params, [team, against])
   if (series !== PLANNING_AHEAD) params.set('series', String(series))
   if (Object.keys(swaps).length) params.set('swap', writeSwaps(swaps))
   if (games.length) params.set('games', writeGames(games))
