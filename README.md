@@ -19,7 +19,7 @@ See who runs out of champions, when it happens, and what to practise before it d
 [![Built with IntelliJ IDEA](https://img.shields.io/badge/built_with-IntelliJ_IDEA-041545?style=flat-square&logo=intellijidea&logoColor=white)](AI_SHOWCASE.md)
 [![MIT licence](https://img.shields.io/badge/licence-MIT-f0481c?style=flat-square)](LICENSE)
 
-[Break the ice in 30 seconds](https://thin-ice-seven.vercel.app/break) · [Open the planner](https://thin-ice-seven.vercel.app/plan) · [How it works](docs/METHODOLOGY.md) · [How it was built](AI_SHOWCASE.md)
+[Watch the 90-second demo](https://youtu.be/4iX8Tvfo9YE) · [Break the ice in 30 seconds](https://thin-ice-seven.vercel.app/break) · [Open the planner](https://thin-ice-seven.vercel.app/plan) · [How it works](docs/METHODOLOGY.md) · [How it was built](AI_SHOWCASE.md)
 
 </div>
 
