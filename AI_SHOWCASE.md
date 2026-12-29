@@ -31,7 +31,7 @@ An agent marking its own work is a weak check, so IntelliJ IDEA ran its default 
 | Parameter that was always zero | 1 | Removed |
 | Property nobody used | 1 | Removed |
 | Destructuring and collection builder suggestions | 2 | Changed |
-| Fields "never used" | 67 | Kept. They are read from TypeScript or written to JSON, which IntelliJ can't see |
+| Fields "never used" | 67 | Kept, because TypeScript or JSON reads them and IntelliJ can't see that. True for 62. Five were dead, and we only found out later (section 5) |
 | Gradle module dependency hints | 5 | Kept. Kotlin Multiplatform adds these links itself |
 
 The formatter then found one file the agent had left untidy and fixed it.
@@ -42,7 +42,7 @@ After the changes we re-ran the tests and the whole study. `study.json` and `cas
 
 The first run reported **no problems at all**. That was suspicious, and wrong: IntelliJ had opened the folder without its Gradle modules, so it had nothing to resolve. Later a second run read cached copies of old files.
 
-We stopped trusting silence. We planted a file with an unused function, an unused parameter and a `var` that should be `val`, started IntelliJ from an empty cache, and accepted a clean report only after it caught all three. The script now always starts from an empty cache.
+We stopped trusting silence. We planted a file with an unused function, an unused parameter and a `var` that should be `val`, started IntelliJ from an empty cache, and accepted a clean report only after it caught all three. The script now always starts from an empty cache, plants [the same three mistakes](scripts/planted/Planted.kt) itself and fails if IntelliJ misses one. Run it on a copy without the Gradle build files and IntelliJ still reads all 41 files and reports nothing, but now the script stops.
 
 **Lesson:** test the reviewer before you believe the review.
 
@@ -78,7 +78,7 @@ We ran it with the kernel from the command line, not inside the IDE.
 
 An inspection that runs once goes stale. [JetBrains Qodana](.github/workflows/qodana.yml) now runs IntelliJ's inspections on GitHub for every push and fails the build on any new problem. [Kover](engine/build.gradle.kts) fails it if the engine tests cover less than 90% of lines. They cover 96% today, leaving out the study and data tools.
 
-The first Qodana run failed. Most of it was one false alarm: Qodana can't see that the web app reads fields the Kotlin code never does. Before silencing those we checked each name against the web app, and three fields really were dead. They are gone. The rest is listed in [`qodana.yaml`](qodana.yaml), by path, so the check still covers all other code.
+The first Qodana run failed. Most of it was one false alarm: Qodana can't see that the web app reads fields the Kotlin code never does. Before silencing those we checked each name against the web app, and three fields really were dead. They are gone. Going back to the first night's report, five of the 67 warnings we had kept were right: `debut`, `rating`, `thinAfter` and `lateChance` in two classes. No screen read them at the time. The rest is listed in [`qodana.yaml`](qodana.yaml), by path, so the check still covers all other code.
 
 ## 6. One model, two machines
 
