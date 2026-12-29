@@ -31,7 +31,7 @@ An agent marking its own work is a weak check, so IntelliJ IDEA ran its default 
 | Parameter that was always zero | 1 | Removed |
 | Property nobody used | 1 | Removed |
 | Destructuring and collection builder suggestions | 2 | Changed |
-| Fields "never used" | 67 | Kept, because TypeScript or JSON reads them and IntelliJ can't see that. True for 62. Five were dead, and we only found out later (section 5) |
+| Fields "never used" | 67 | Kept, because TypeScript or JSON reads them and IntelliJ can't see that. At least five were dead, and we only found out later (section 5) |
 | Gradle module dependency hints | 5 | Kept. Kotlin Multiplatform adds these links itself |
 
 The formatter then found one file the agent had left untidy and fixed it.
