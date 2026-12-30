@@ -2,6 +2,8 @@
 
 Thin Ice was directed by Rohit Purkait and written mostly by an AI agent, Claude Code. IntelliJ IDEA was first the reviewer, then the workbench. This page records what worked, what went wrong, and what the agent was not trusted with.
 
+The same story as an article: [IntelliJ found 0 problems in my AI agent's code. Three minutes later it found 93.](https://dev.to/codeswithroh/intellij-found-0-problems-in-my-ai-agents-code-three-minutes-later-it-found-93-19g8)
+
 ## Who did what
 
 | | Role |
